@@ -151,91 +151,47 @@ section[id] {
   border-top: 1px solid rgba(65, 87, 112, .55);
 }
 
-/* Se recupera el contenido y los botones que el estilo compacto ocultaba.
-   Los elementos y sus href siguen siendo los mismos del HTML existente. */
-.download-grid {
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  align-items: stretch;
-  gap: 18px !important;
-}
-
-.download-grid .download-card {
-  display: flex !important;
-  flex-direction: column;
-  width: auto !important;
-  min-height: 350px !important;
-  padding: 22px !important;
-  border: 1px solid rgba(65, 87, 112, .72) !important;
-  border-radius: 18px !important;
-  background: linear-gradient(145deg, rgba(16, 27, 40, .96), rgba(8, 12, 19, .98)) !important;
-  box-shadow: 0 12px 34px rgba(0, 0, 0, .24) !important;
-  animation: none !important;
-  transform: none !important;
-}
-
-.download-grid .download-card:hover {
-  border-color: rgba(0, 204, 255, .58) !important;
-  box-shadow: 0 18px 42px rgba(0, 0, 0, .36), 0 0 22px rgba(0, 204, 255, .07) !important;
-  transform: translateY(-3px) !important;
-}
-
-.download-card > :not(.download-icon) {
-  display: block !important;
-}
-
-.download-card .download-icon {
-  width: 62px !important;
-  height: 62px !important;
-  margin: 0 0 12px !important;
-  border-radius: 14px !important;
-  animation: none !important;
-}
-
-.download-card .tag {
-  align-self: flex-start;
-  margin-bottom: 2px;
-}
-
-.download-card h3 {
-  margin: 12px 0 8px;
-  font-size: clamp(22px, 2vw, 28px);
-  line-height: 1.05;
-}
-
-.download-card p {
-  max-width: 54ch;
-  line-height: 1.75;
-}
-
-.download-card .download-actions {
-  display: flex !important;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: auto;
-  padding-top: 20px;
-}
-
-.download-card .download-actions .btn {
-  display: inline-flex !important;
-  flex: 1 1 130px;
-  align-items: center;
+/* Descargas: solo iconos clicables, sin tarjetas ni texto visible. */
+.app-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(72px, 88px));
   justify-content: center;
-  min-height: 44px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  text-align: center;
+  justify-items: center;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 30px);
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.app-icon-link {
+  display: grid;
+  place-items: center;
+  width: 82px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: transform .18s ease, filter .18s ease;
+}
+
+.app-icon-link:hover {
+  transform: translateY(-3px);
+  filter: drop-shadow(0 0 9px rgba(0, 204, 255, .38));
+}
+
+.app-icon-link img {
+  display: block;
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 16px;
 }
 
 :focus-visible {
   outline: 3px solid var(--cyan, #00ccff);
   outline-offset: 4px;
-}
-
-@media (max-width: 980px) {
-  .download-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
 }
 
 @media (max-width: 720px) {
@@ -309,18 +265,18 @@ section[id] {
     padding: 19px;
   }
 
-  .download-grid {
-    grid-template-columns: 1fr !important;
-    gap: 13px !important;
+  .app-icon-grid {
+    grid-template-columns: repeat(auto-fit, minmax(64px, 76px));
+    gap: 14px;
   }
 
-  .download-grid .download-card {
-    min-height: 0 !important;
-    padding: 19px !important;
+  .app-icon-link {
+    width: 70px;
   }
 
-  .download-card .download-actions .btn {
-    flex-basis: 100%;
+  .app-icon-link img {
+    width: 62px;
+    height: 62px;
   }
 }
 
