@@ -1,4 +1,3 @@
-![Texto descriptivo](dcdcdc.png)
 🔗https://dcg0.github.io/El-laboratorio/
 🔗https://dcg0.github.io/El-laboratorio/
 <p>
