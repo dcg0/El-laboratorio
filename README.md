@@ -26,7 +26,6 @@ EL LABORATORIO DC
 
 EL LABORATORIO DC reúne proyectos de software, herramientas de diagnóstico automotriz, sistemas embebidos, aplicaciones Android, automatización y desarrollo tecnológico.
 
-![Texto descriptivo](dcdcdc.jpg)
 
 Contenido
 
