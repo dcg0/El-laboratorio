@@ -1,3 +1,9 @@
 .btn-blink{display:flex;justify-content:space-between;align-items:center;margin:16px;padding:14px 18px;font-family:inherit;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;color:#1a0f0f;background:#ff9a3c;border:2px solid #ff9a3c;border-radius:10px;animation:blink-5min 300s linear infinite}
 @keyframes blink-5min{0%{opacity:1;box-shadow:0 0 14px #ff9a3c}.15%{opacity:.35;box-shadow:none}.3%{opacity:1;box-shadow:0 0 14px #ff9a3c}.45%{opacity:.35;box-shadow:none}.6%{opacity:1;box-shadow:0 0 14px #ff9a3c}100%{opacity:1;box-shadow:0 0 14px #ff9a3c}}
 @media (prefers-reduced-motion:reduce){.btn-blink{animation:none}}
+
+
+.pocketgame-page-link{position:relative!important;justify-content:center!important;gap:10px!important;margin:10px 0!important;padding:11px 12px!important;color:#fff!important;background:linear-gradient(90deg,#e53935,#246bff,#f4c430,#e53935)!important;background-size:300% 100%!important;border-color:#fff!important;box-shadow:0 0 14px #246bff99!important;animation:pocketgameLinkBlink 1.35s ease-in-out infinite,pocketgameLinkColors 3s linear infinite!important}
+@keyframes pocketgameLinkBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.48;transform:scale(1.025)}}
+@keyframes pocketgameLinkColors{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@media(prefers-reduced-motion:reduce){.pocketgame-page-link{animation:none!important}}
