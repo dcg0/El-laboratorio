@@ -110,7 +110,8 @@ let tick=0;setInterval(()=>{tick++;const latValue=(25.6866+(48-cur.y)*0.0009).to
         const response=await fetch('assets/qrs/manifest.json',{cache:'no-store'});
         if(!response.ok)return;
         const manifest=await response.json();
-        const byTarget=new Map(manifest.map(item=>[item.target,item]));
+        const normalizeTarget=value=>value.replace(/\/+$/,'');
+        const byTarget=new Map(manifest.map(item=>[normalizeTarget(item.target),item]));
         const descriptions={
           'DC LINUX':'Descarga el QR para explorar el sistema operativo del laboratorio.',
           'DCTUNERSTUDIO #0':'Descarga el QR para tu entorno de diagnóstico y sintonización.',
@@ -139,7 +140,7 @@ let tick=0;setInterval(()=>{tick++;const latValue=(25.6866+(48-cur.y)*0.0009).to
           const content=card.querySelector('.project-content');
           const firstLink=card.querySelector('.project-content a.project-link[href]');
           if(!content||!firstLink||firstLink.getAttribute('href').startsWith('#'))return;
-          const target=new URL(firstLink.getAttribute('href'),window.location.href).href;
+          const target=normalizeTarget(new URL(firstLink.getAttribute('href'),window.location.href).href);
           const item=byTarget.get(target);
           if(!item||content.querySelector('.project-qr-download'))return;
           const wrap=document.createElement('div');
