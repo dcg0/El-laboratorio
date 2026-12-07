@@ -378,12 +378,19 @@ section[id] {
 .qr-nav-mark{
   display:grid;
   place-items:center;
-  width:25px;
-  height:25px;
-  border:1px solid currentColor;
-  border-radius:5px;
-  font:700 21px/1 Arial,sans-serif;
-  letter-spacing:-.12em;
+  width:42px;
+  height:42px;
+  overflow:hidden;
+  border:0;
+  border-radius:8px;
+  background:#07131d;
+  box-shadow:0 0 12px #00ccff28;
+}
+.qr-nav-mark img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
 }
 .qr-nav-label{
   font:700 9px 'DM Mono',monospace;
