@@ -140,3 +140,46 @@ let tick=0;setInterval(()=>{tick++;const latValue=(25.6866+(48-cur.y)*0.0009).to
         });
       }catch(error){console.warn('No se pudieron cargar los QR del catálogo',error)}
     })();
+
+    (async function(){
+      const toggle=document.getElementById('qr-nav-toggle');
+      const menu=document.getElementById('qr-download-menu');
+      const list=document.getElementById('qr-menu-list');
+      if(!toggle||!menu||!list)return;
+      let loaded=false;
+      async function loadQrMenu(){
+        if(loaded)return;
+        const response=await fetch('assets/qrs/manifest.json',{cache:'no-store'});
+        if(!response.ok)throw new Error('QR manifest unavailable');
+        const items=await response.json();
+        items.forEach(item=>{
+          const link=document.createElement('a');
+          link.className='qr-menu-item';
+          link.href=item.file;
+          link.download=item.download;
+          link.title='Descargar QR de '+item.name;
+          link.setAttribute('role','menuitem');
+          const image=document.createElement('img');
+          image.src=item.file;
+          image.alt='Miniatura QR de '+item.name;
+          image.width=48;
+          image.height=48;
+          const name=document.createElement('span');
+          name.textContent=item.name;
+          const mark=document.createElement('b');
+          mark.textContent='↓';
+          link.append(image,name,mark);
+          list.appendChild(link);
+        });
+        loaded=true;
+      }
+      async function openMenu(){
+        try{await loadQrMenu()}catch(error){console.warn('No se pudo cargar el menú QR',error);return}
+        menu.hidden=false;toggle.setAttribute('aria-expanded','true');
+      }
+      function closeMenu(){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}
+      toggle.addEventListener('click',event=>{event.stopPropagation();menu.hidden?openMenu():closeMenu()});
+      menu.addEventListener('click',event=>event.stopPropagation());
+      document.addEventListener('click',()=>{if(!menu.hidden)closeMenu()});
+      document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!menu.hidden)closeMenu()});
+    })();
