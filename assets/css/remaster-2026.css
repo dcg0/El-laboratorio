@@ -344,45 +344,38 @@ section[id] {
   min-height:460px;
 }
 
-/* Descarga global de todos los códigos QR. */
-.qr-zip-float{
-  position:fixed;
-  right:22px;
-  bottom:22px;
-  z-index:45;
+/* Acceso compacto a la descarga global junto al botón de GitHub. */
+.nav .qr-nav-button{
   display:inline-flex;
   align-items:center;
-  gap:10px;
-  min-height:52px;
-  padding:8px 15px 8px 9px;
-  border:1px solid #00ccff;
-  border-radius:999px;
-  background:linear-gradient(135deg,#071923f5,#111323f5);
-  color:#dffaff;
-  box-shadow:0 10px 28px #0009,0 0 20px #00ccff35;
-  font:700 10px 'DM Mono',monospace;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease;
+  justify-content:center;
+  gap:7px;
+  min-width:82px;
+  color:#7be5ff;
+  border-color:#00ccff;
+  background:rgba(0,204,255,.09);
 }
-.qr-zip-float span{
+.nav .qr-nav-button:hover,.nav .qr-nav-button:focus-visible{
+  color:#fff;
+  border-color:#7be5ff;
+  background:rgba(0,204,255,.2);
+  box-shadow:0 0 18px rgba(0,204,255,.2);
+}
+.qr-nav-mark{
   display:grid;
   place-items:center;
-  width:34px;
-  height:34px;
-  border:1px solid #16d4ff;
-  border-radius:50%;
-  background:#063246;
-  color:#7be5ff;
-  font-size:10px;
-  letter-spacing:0;
+  width:25px;
+  height:25px;
+  border:1px solid currentColor;
+  border-radius:5px;
+  font:700 21px/1 Arial,sans-serif;
+  letter-spacing:-.12em;
 }
-.qr-zip-float:hover,.qr-zip-float:focus-visible{
-  transform:translateY(-4px);
-  background:linear-gradient(135deg,#0a2d3d,#1a1830);
-  box-shadow:0 15px 34px #000b,0 0 28px #00ccff70;
+.qr-nav-label{
+  font:700 9px 'DM Mono',monospace;
+  letter-spacing:.08em;
 }
 @media(max-width:720px){
-  .qr-zip-float{right:14px;bottom:14px;min-height:48px;padding-right:12px;font-size:9px}
-  .qr-zip-float span{width:30px;height:30px}
+  .nav .qr-nav-button{justify-content:center;width:100%;margin-top:8px;padding:12px}
 }
+
