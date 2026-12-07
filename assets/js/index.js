@@ -132,11 +132,12 @@ let tick=0;setInterval(()=>{tick++;const latValue=(25.6866+(48-cur.y)*0.0009).to
           'LUCY':'Descarga el QR para tu asistente de inteligencia artificial.',
           '3DC':'Descarga el QR para conocer el proyecto de impresión 3D.',
           'POKETGAME':'Descarga el QR para compartir tu juego.',
-          'PLANeT-DC':'Descarga el QR para tu proyecto de monitoreo.'
+          'PLANeT-DC':'Descarga el QR para tu proyecto de monitoreo.',
+          'DC VS WIZZ':'Descarga el QR para compartir tu juego arcade.'
         };
         cards.forEach(card=>{
           const content=card.querySelector('.project-content');
-          const firstLink=card.querySelector('.project-content > a.project-link[href]');
+          const firstLink=card.querySelector('.project-content a.project-link[href]');
           if(!content||!firstLink||firstLink.getAttribute('href').startsWith('#'))return;
           const target=new URL(firstLink.getAttribute('href'),window.location.href).href;
           const item=byTarget.get(target);
