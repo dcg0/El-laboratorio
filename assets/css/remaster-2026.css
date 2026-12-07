@@ -490,3 +490,64 @@ section[id] {
   .nav .nav-icon-link{width:100%;justify-content:flex-start;gap:9px}
   .nav .nav-icon-link img{width:22px;height:22px;flex-basis:22px;border-radius:6px}
 }
+
+/* Reparación decorativa ocasional: no bloquea clics ni altera el layout. */
+.repair-spiders{
+  position:fixed;
+  inset:0;
+  z-index:35;
+  overflow:hidden;
+  pointer-events:none;
+}
+.repair-spider{
+  position:absolute;
+  top:0;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  width:max-content;
+  opacity:0;
+  filter:drop-shadow(0 0 5px #00ccff66);
+  will-change:transform,opacity;
+}
+.repair-spider-one{left:24%;animation:repairSpiderOne 120s linear infinite}
+.repair-spider-two{left:31%;animation:repairSpiderTwo 120s linear infinite}
+.repair-spider-mark{
+  display:block;
+  font-size:14px;
+  line-height:1;
+  filter:saturate(.75) contrast(1.1);
+}
+.repair-badge{
+  display:block;
+  padding:2px 3px;
+  border:1px solid #16d4ff99;
+  border-radius:3px;
+  background:#06131ddd;
+  color:#7be5ff;
+  font:700 6px/1 'DM Mono',monospace;
+  letter-spacing:.08em;
+  opacity:0;
+  box-shadow:0 0 8px #00ccff35;
+}
+.repair-spider-one .repair-badge{animation:repairBadgeOne 120s linear infinite}
+.repair-spider-two .repair-badge{animation:repairBadgeTwo 120s linear infinite}
+@keyframes repairSpiderOne{
+  0%,.8%{opacity:0;transform:translate3d(0,-34px,0) rotate(-8deg)}
+  1.2%{opacity:1}
+  6%{opacity:1;transform:translate3d(0,145px,0) rotate(4deg)}
+  22%{opacity:1;transform:translate3d(0,145px,0) rotate(-2deg)}
+  26%{opacity:0;transform:translate3d(340px,255px,0) rotate(25deg)}
+  100%{opacity:0;transform:translate3d(340px,255px,0) rotate(25deg)}
+}
+@keyframes repairSpiderTwo{
+  0%,11%{opacity:0;transform:translate3d(0,-38px,0) rotate(8deg)}
+  12%{opacity:1}
+  17%{opacity:1;transform:translate3d(0,150px,0) rotate(-4deg)}
+  22%{opacity:1;transform:translate3d(0,150px,0) rotate(3deg)}
+  26%{opacity:0;transform:translate3d(-340px,270px,0) rotate(-25deg)}
+  100%{opacity:0;transform:translate3d(-340px,270px,0) rotate(-25deg)}
+}
+@keyframes repairBadgeOne{0%,6%{opacity:0}7%,15.5%{opacity:1}15.6%,17.5%{opacity:0}18%,22%{opacity:1}22.1%,100%{opacity:0}}
+@keyframes repairBadgeTwo{0%,17%{opacity:0}18%,25%{opacity:1}26%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.repair-spiders{display:none}}
