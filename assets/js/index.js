@@ -102,3 +102,41 @@ let tick=0;setInterval(()=>{tick++;const latValue=(25.6866+(48-cur.y)*0.0009).to
     })();
     (async function(){const cnt=document.getElementById('projects-count');if(!cnt)return;const sleep=ms=>new Promise(r=>setTimeout(r,ms));const show=n=>cnt.textContent=String(n).padStart(2,'0');
     while(true){for(let n=9;n<=23;n++){show(n);await sleep(1100)}await sleep(10000);for(let n=23;n>=9;n--){show(n);await sleep(90)}await sleep(600)}})();
+
+    (async function(){
+      const cards=[...document.querySelectorAll('.project-grid .project-card')];
+      if(!cards.length)return;
+      try{
+        const response=await fetch('assets/qrs/manifest.json',{cache:'no-store'});
+        if(!response.ok)return;
+        const manifest=await response.json();
+        const byTarget=new Map(manifest.map(item=>[item.target,item]));
+        cards.forEach(card=>{
+          const content=card.querySelector('.project-content');
+          const firstLink=card.querySelector('.project-content > a.project-link[href]');
+          if(!content||!firstLink||firstLink.getAttribute('href').startsWith('#'))return;
+          const target=new URL(firstLink.getAttribute('href'),window.location.href).href;
+          const item=byTarget.get(target);
+          if(!item||content.querySelector('.project-qr-download'))return;
+          const wrap=document.createElement('div');
+          wrap.className='project-qr-download';
+          const link=document.createElement('a');
+          link.href=item.file;
+          link.download=item.download;
+          link.setAttribute('aria-label','Descargar código QR de '+item.name+' como imagen');
+          link.title='Descargar QR de '+item.name;
+          const image=document.createElement('img');
+          image.src=item.file;
+          image.alt='Código QR de '+item.name;
+          image.loading='lazy';
+          image.width=96;
+          image.height=96;
+          link.appendChild(image);
+          const label=document.createElement('span');
+          label.textContent='DESCARGAR QR · '+item.name;
+          link.appendChild(label);
+          wrap.appendChild(link);
+          content.appendChild(wrap);
+        });
+      }catch(error){console.warn('No se pudieron cargar los QR del catálogo',error)}
+    })();

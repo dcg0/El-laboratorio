@@ -1,0 +1,128 @@
+[
+  {
+    "name": "DC LINUX",
+    "file": "assets/qrs/qr-01-DC-LINUX.png",
+    "download": "DC-LINUX.png",
+    "target": "https://dc-linux-os.macaly.app/#ediciones"
+  },
+  {
+    "name": "DCTUNERSTUDIO #0",
+    "file": "assets/qrs/qr-02-DCTUNERSTUDIO-0.png",
+    "download": "DCTUNERSTUDIO-0.png",
+    "target": "https://dcg0.github.io/El-laboratorio/dctunerstudio0/"
+  },
+  {
+    "name": "DCTUNERSTUDIO #1",
+    "file": "assets/qrs/qr-03-DCTUNERSTUDIO-1.png",
+    "download": "DCTUNERSTUDIO-1.png",
+    "target": "https://dcg0.github.io/El-laboratorio/dctuner.html"
+  },
+  {
+    "name": "DCSCANNER",
+    "file": "assets/qrs/qr-04-DCSCANNER.png",
+    "download": "DCSCANNER.png",
+    "target": "https://dcg0.github.io/El-laboratorio/dcscanner.html"
+  },
+  {
+    "name": "DC-ELM327",
+    "file": "assets/qrs/qr-05-DC-ELM327.png",
+    "download": "DC-ELM327.png",
+    "target": "https://dcg0.github.io/El-laboratorio/dcelm327.html"
+  },
+  {
+    "name": "DC-ELM327 HC",
+    "file": "assets/qrs/qr-06-DC-ELM327-HC.png",
+    "download": "DC-ELM327-HC.png",
+    "target": "https://dcg0.github.io/El-laboratorio/hcelm327.html"
+  },
+  {
+    "name": "DC STUDIO RED",
+    "file": "assets/qrs/qr-07-DC-STUDIO-RED.png",
+    "download": "DC-STUDIO-RED.png",
+    "target": "https://dcg0.github.io/El-laboratorio/dctuner-red-edition.html"
+  },
+  {
+    "name": "DC STUDIO BLUE",
+    "file": "assets/qrs/qr-08-DC-STUDIO-BLUE.png",
+    "download": "DC-STUDIO-BLUE.png",
+    "target": "https://dcg0.github.io/DC-tuner-studio-site/"
+  },
+  {
+    "name": "ROJO",
+    "file": "assets/qrs/qr-09-ROJO.png",
+    "download": "ROJO.png",
+    "target": "https://rojo-taller.github.io/ROJO/"
+  },
+  {
+    "name": "S.I.D.C.",
+    "file": "assets/qrs/qr-10-S-I-D-C.png",
+    "download": "S-I-D-C.png",
+    "target": "https://suministrosintegralesdc.github.io/SolucionesintegralesDC/"
+  },
+  {
+    "name": "AlternaDC",
+    "file": "assets/qrs/qr-11-ALTERNADC.png",
+    "download": "ALTERNADC.png",
+    "target": "https://dcg0.github.io/El-laboratorio/alternadc.html"
+  },
+  {
+    "name": "DCSGPS",
+    "file": "assets/qrs/qr-12-DCSGPS.png",
+    "download": "DCSGPS.png",
+    "target": "https://dcg0.github.io/El-laboratorio/dcsgps.html"
+  },
+  {
+    "name": "DCESP32",
+    "file": "assets/qrs/qr-13-DCESP32.png",
+    "download": "DCESP32.png",
+    "target": "https://dcg0.github.io/El-laboratorio/dcesp32.html"
+  },
+  {
+    "name": "DCADMIN",
+    "file": "assets/qrs/qr-14-DCADMIN.png",
+    "download": "DCADMIN.png",
+    "target": "https://dcg0.github.io/El-laboratorio/admin.html"
+  },
+  {
+    "name": "SuperRASP",
+    "file": "assets/qrs/qr-15-SUPERRASP.png",
+    "download": "SUPERRASP.png",
+    "target": "https://dcg0.github.io/El-laboratorio/superrasp.html"
+  },
+  {
+    "name": "DCBOT",
+    "file": "assets/qrs/qr-16-DCBOT.png",
+    "download": "DCBOT.png",
+    "target": "https://dcg0.github.io/El-laboratorio/dcbot.html"
+  },
+  {
+    "name": "DCos",
+    "file": "assets/qrs/qr-17-DCOS.png",
+    "download": "DCOS.png",
+    "target": "https://dcg0.github.io/DC-laboratory/dcos.html"
+  },
+  {
+    "name": "LUCY",
+    "file": "assets/qrs/qr-18-LUCY.png",
+    "download": "LUCY.png",
+    "target": "https://dcg62572-svg.github.io/lucy/"
+  },
+  {
+    "name": "3DC",
+    "file": "assets/qrs/qr-19-3DC.png",
+    "download": "3DC.png",
+    "target": "https://dcg62572-svg.github.io/3DC/"
+  },
+  {
+    "name": "POKETGAME",
+    "file": "assets/qrs/qr-21-POKETGAME.png",
+    "download": "POKETGAME.png",
+    "target": "https://dcg0.github.io/Pocketgame/"
+  },
+  {
+    "name": "PLANeT-DC",
+    "file": "assets/qrs/qr-22-PLANET-DC.png",
+    "download": "PLANET-DC.png",
+    "target": "https://github.com/dcg022dc-prog/ojoDC"
+  }
+]

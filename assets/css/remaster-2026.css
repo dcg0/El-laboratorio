@@ -294,3 +294,52 @@ section[id] {
     transition-duration: .01ms !important;
   }
 }
+
+/* QR descargable de cada tarjeta: aparece debajo de todos sus enlaces. */
+.project-qr-download{
+  display:flex;
+  justify-content:center;
+  margin-top:16px;
+  padding-top:14px;
+  border-top:1px solid rgba(65,87,112,.55);
+}
+.project-qr-download a{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+  padding:7px 9px 8px;
+  border:1px solid rgba(22,212,255,.35);
+  border-radius:10px;
+  background:rgba(3,10,18,.72);
+  color:#8feaff;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background-color .2s ease;
+}
+.project-qr-download a:hover,.project-qr-download a:focus-visible{
+  transform:translateY(-3px);
+  border-color:var(--cyan,#16d4ff);
+  background:rgba(10,28,42,.95);
+  box-shadow:0 8px 22px rgba(0,0,0,.36),0 0 18px rgba(22,212,255,.18);
+}
+.project-qr-download img{
+  display:block;
+  width:74px;
+  height:74px;
+  padding:3px;
+  object-fit:contain;
+  border-radius:6px;
+  background:#fff;
+}
+.project-qr-download span{
+  font:600 8px 'DM Mono',monospace;
+  letter-spacing:.08em;
+  text-align:center;
+  text-transform:uppercase;
+}
+
+/* Las tarjetas con varios enlaces crecen para no recortar el QR. */
+.project-grid .project-card,
+.project-grid > .project-card:nth-child(1){
+  height:auto;
+  min-height:460px;
+}
