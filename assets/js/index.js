@@ -111,6 +111,29 @@ let tick=0;setInterval(()=>{tick++;const latValue=(25.6866+(48-cur.y)*0.0009).to
         if(!response.ok)return;
         const manifest=await response.json();
         const byTarget=new Map(manifest.map(item=>[item.target,item]));
+        const descriptions={
+          'DC LINUX':'Descarga el QR para explorar el sistema operativo del laboratorio.',
+          'DCTUNERSTUDIO #0':'Descarga el QR para tu entorno de diagnóstico y sintonización.',
+          'DCTUNERSTUDIO #1':'Descarga el QR para tu herramienta de diagnóstico automotriz.',
+          'DCSCANNER':'Descarga el QR para consultar y escanear datos del vehículo.',
+          'DC-ELM327':'Descarga el QR para tu herramienta de diagnóstico.',
+          'DC-ELM327 HC':'Descarga el QR para tu herramienta de diagnóstico automotriz.',
+          'DC STUDIO RED':'Descarga el QR para tu software de ajuste ECU.',
+          'DC STUDIO BLUE':'Descarga el QR para tu plataforma de telemetría.',
+          'ROJO':'Descarga el QR para tu tarjeta de presentación.',
+          'S.I.D.C.':'Descarga el QR para tu sistema integral de diagnóstico y control.',
+          'AlternaDC':'Descarga el QR para tu monitor de alternadores.',
+          'DCSGPS':'Descarga el QR para tu sistema de monitoreo de flotillas.',
+          'DCESP32':'Descarga el QR para tu proyecto con ESP32.',
+          'DCADMIN':'Descarga el QR para tu sistema de administración.',
+          'SuperRASP':'Descarga el QR para tu nube privada.',
+          'DCBOT':'Descarga el QR para tu bot de automatización.',
+          'DCos':'Descarga el QR para tu infraestructura de laboratorio.',
+          'LUCY':'Descarga el QR para tu asistente de inteligencia artificial.',
+          '3DC':'Descarga el QR para conocer el proyecto de impresión 3D.',
+          'POKETGAME':'Descarga el QR para compartir tu juego.',
+          'PLANeT-DC':'Descarga el QR para tu proyecto de monitoreo.'
+        };
         cards.forEach(card=>{
           const content=card.querySelector('.project-content');
           const firstLink=card.querySelector('.project-content > a.project-link[href]');
@@ -132,9 +155,17 @@ let tick=0;setInterval(()=>{tick++;const latValue=(25.6866+(48-cur.y)*0.0009).to
           image.width=96;
           image.height=96;
           link.appendChild(image);
-          const label=document.createElement('span');
-          label.textContent='DESCARGAR QR · '+item.name;
-          link.appendChild(label);
+          const copy=document.createElement('span');
+          copy.className='project-qr-copy';
+          const name=document.createElement('strong');
+          name.textContent=item.name;
+          const description=document.createElement('span');
+          description.textContent=descriptions[item.name]||'Descarga el QR para compartir este proyecto.';
+          copy.append(name,description);
+          const arrow=document.createElement('b');
+          arrow.className='project-qr-arrow';
+          arrow.textContent='↓';
+          link.append(copy,arrow);
           wrap.appendChild(link);
           content.appendChild(wrap);
         });

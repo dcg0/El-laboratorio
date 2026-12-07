@@ -295,46 +295,60 @@ section[id] {
   }
 }
 
-/* QR descargable de cada tarjeta: aparece debajo de todos sus enlaces. */
+/* QR descargable de cada tarjeta: miniatura a la izquierda y descripción a la derecha. */
 .project-qr-download{
-  display:flex;
-  justify-content:center;
   margin-top:16px;
   padding-top:14px;
   border-top:1px solid rgba(65,87,112,.55);
 }
 .project-qr-download a{
-  display:inline-flex;
-  flex-direction:column;
+  display:grid;
+  grid-template-columns:58px minmax(0,1fr) auto;
   align-items:center;
-  gap:7px;
-  padding:7px 9px 8px;
-  border:1px solid rgba(22,212,255,.35);
+  gap:11px;
+  min-width:0;
+  padding:7px 9px 7px 7px;
+  border:1px solid color-mix(in srgb,var(--card-accent,#16d4ff) 42%,#203b50);
   border-radius:10px;
   background:rgba(3,10,18,.72);
-  color:#8feaff;
+  color:#dffaff;
   transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background-color .2s ease;
 }
 .project-qr-download a:hover,.project-qr-download a:focus-visible{
-  transform:translateY(-3px);
-  border-color:var(--cyan,#16d4ff);
+  transform:translateY(-2px);
+  border-color:var(--card-accent,var(--cyan,#16d4ff));
   background:rgba(10,28,42,.95);
-  box-shadow:0 8px 22px rgba(0,0,0,.36),0 0 18px rgba(22,212,255,.18);
+  box-shadow:0 8px 22px rgba(0,0,0,.36),0 0 18px color-mix(in srgb,var(--card-accent,#16d4ff) 22%,transparent);
 }
 .project-qr-download img{
   display:block;
-  width:74px;
-  height:74px;
+  width:58px;
+  height:58px;
   padding:3px;
   object-fit:contain;
   border-radius:6px;
   background:#fff;
 }
-.project-qr-download span{
-  font:600 8px 'DM Mono',monospace;
+.project-qr-copy{display:grid;gap:3px;min-width:0}
+.project-qr-copy strong{
+  overflow:hidden;
+  color:var(--card-accent,#8feaff);
+  font:700 12px 'Barlow Condensed',sans-serif;
   letter-spacing:.08em;
-  text-align:center;
+  text-overflow:ellipsis;
   text-transform:uppercase;
+  white-space:nowrap;
+}
+.project-qr-copy span{
+  color:#9eb2c0;
+  font:500 9px/1.45 'DM Mono',monospace;
+}
+.project-qr-arrow{color:var(--card-accent,#7be5ff);font:700 17px/1 'DM Mono',monospace}
+
+@media(max-width:720px){
+  .project-qr-download a{grid-template-columns:54px minmax(0,1fr) auto;gap:9px;padding-right:8px}
+  .project-qr-download img{width:54px;height:54px}
+  .project-qr-copy span{font-size:8px}
 }
 
 /* Las tarjetas con varios enlaces crecen para no recortar el QR. */
