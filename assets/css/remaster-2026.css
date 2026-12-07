@@ -462,12 +462,12 @@ section[id] {
 }
 .nav .nav-icon-link img{
   display:block;
-  width:24px;
-  height:24px;
-  flex:0 0 24px;
+  width:18px;
+  height:18px;
+  flex:0 0 18px;
   object-fit:cover;
   border:1px solid #496076;
-  border-radius:6px;
+  border-radius:5px;
   background:#101824;
   box-shadow:0 0 10px #00ccff18;
   transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
@@ -480,5 +480,5 @@ section[id] {
 .nav .nav-icon-link span{line-height:1}
 @media(max-width:720px){
   .nav .nav-icon-link{width:100%;justify-content:flex-start;gap:9px}
-  .nav .nav-icon-link img{width:28px;height:28px;flex-basis:28px;border-radius:7px}
+  .nav .nav-icon-link img{width:22px;height:22px;flex-basis:22px;border-radius:6px}
 }
