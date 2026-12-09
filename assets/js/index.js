@@ -134,7 +134,8 @@ let tick=0;setInterval(()=>{tick++;const latValue=(25.6866+(48-cur.y)*0.0009).to
           '3DC':'Descarga el QR para conocer el proyecto de impresión 3D.',
           'POKETGAME':'Descarga el QR para compartir tu juego.',
           'PLANeT-DC':'Descarga el QR para tu proyecto de monitoreo.',
-          'DC VS WIZZ':'Descarga el QR para compartir tu juego arcade.'
+          'DC VS WIZZ':'Descarga el QR para compartir tu juego arcade.',
+          'DCNConect':'Descarga el QR para compartir tu herramienta de comunicación CNC.'
         };
         cards.forEach(card=>{
           const content=card.querySelector('.project-content');

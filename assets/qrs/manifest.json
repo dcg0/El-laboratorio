@@ -130,5 +130,11 @@
     "file": "assets/qrs/qr-22-PLANET-DC.png",
     "download": "PLANET-DC.png",
     "target": "https://github.com/dcg022dc-prog/ojoDC"
+  },
+  {
+    "name": "DCNConect",
+    "file": "assets/qrs/qr-23-DCNConect.png",
+    "download": "DCNConect.png",
+    "target": "https://dcg0.github.io/DCNConect/"
   }
 ]

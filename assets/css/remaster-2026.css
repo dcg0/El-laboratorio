@@ -344,11 +344,15 @@ section[id] {
   font:500 9px/1.45 'DM Mono',monospace;
 }
 .project-qr-arrow{color:var(--card-accent,#7be5ff);font:700 17px/1 'DM Mono',monospace}
+.dcnconect-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:auto;padding-top:6px}
+.dcnconect-actions .project-link{display:inline-flex;min-width:0;justify-content:center;align-items:center;gap:6px;min-height:38px;padding:7px 8px;border:1px solid color-mix(in srgb,var(--card-accent,#72b6ff) 48%,#203b50);border-radius:8px;text-align:center;text-decoration:none;line-height:1.25;font-size:10px}
 
 @media(max-width:720px){
   .project-qr-download a{grid-template-columns:54px minmax(0,1fr) auto;gap:9px;padding-right:8px}
   .project-qr-download img{width:54px;height:54px}
   .project-qr-copy span{font-size:8px}
+  .dcnconect-actions{gap:10px}
+  .dcnconect-actions .project-link{min-height:44px;font-size:11px}
 }
 
 /* Las tarjetas con varios enlaces crecen para no recortar el QR. */
