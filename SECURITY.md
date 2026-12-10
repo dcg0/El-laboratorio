@@ -35,4 +35,4 @@ El sitio no solicita contraseñas, claves API ni datos bancarios.
 
 ## Revisión del sitio
 
-La revisión estática del portal y sus páginas se documenta en [`docs/security-review-remastered.md`](docs/security-review-remastered.md). No equivale a una prueba de penetración, análisis dinámico de cada APK ni auditoría de los servicios externos enlazados.
+La revisión estática del portal y sus páginas se documenta en [`docs/security-audit-el-laboratorio-2026-11-22.md`](docs/security-audit-el-laboratorio-2026-11-22.md). No equivale a una prueba de penetración, análisis dinámico de cada APK ni auditoría de los servicios externos enlazados.

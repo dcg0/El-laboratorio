@@ -39,7 +39,7 @@ Videojuegos| Juegos, experimentos y demostraciones.
 Herramientas| Utilidades y proyectos experimentales.
 
 
-![Texto descriptivo](dcdcdc.png)
+![Texto descriptivo](dcdcdc.jpg)
 
 Plataforma
 
