@@ -2,7 +2,7 @@
 .dc-flying-bots-layer {
   position: fixed;
   inset: 0;
-  z-index: 46;
+  z-index: 100;
   overflow: hidden;
   pointer-events: none;
 }
@@ -22,8 +22,66 @@
   will-change: transform, opacity, filter;
 }
 
+.dc-flying-bot--small {
+  width: clamp(13px, 1.45vw, 18px);
+  max-height: 28px;
+}
+
 .dc-flying-bot.is-green-flash {
   animation: dcBotGreenFlash 560ms ease-out 1 both;
+}
+
+.dc-flying-bot.is-welding {
+  animation: dcBotWelderGlow 560ms steps(2, end) 1 both;
+}
+
+.dc-bot-weld-flash {
+  position: absolute;
+  z-index: 1;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 8%, #fff4a8 18%, #ffb52e 42%, #ff6a00 58%, transparent 76%);
+  filter: drop-shadow(0 0 5px #ff9d22);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(.2);
+  animation: dcBotWeldBurst 560ms ease-out 1 both;
+}
+
+.dc-bot-weld-flash::before,
+.dc-bot-weld-flash::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 17px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #fff9c4, #ffc247 62%, #ff6a00);
+  box-shadow: 0 0 5px #ffb52e;
+  content: '';
+}
+
+.dc-bot-weld-flash::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.dc-bot-weld-flash::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.dc-bot-weld-flash--letter {
+  filter: drop-shadow(0 0 7px #16d4ff) drop-shadow(0 0 5px #ff9d22);
+}
+
+@keyframes dcBotWelderGlow {
+  0%, 100% { filter: brightness(1) drop-shadow(0 0 2px #ffb52e); }
+  45% { filter: brightness(1.8) drop-shadow(0 0 7px #fff2a0); }
+}
+
+@keyframes dcBotWeldBurst {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.2) rotate(0); }
+  24% { opacity: 1; transform: translate(-50%, -50%) scale(1.2) rotate(25deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(.45) rotate(70deg); }
 }
 
 @keyframes dcBotGreenFlash {
@@ -47,5 +105,6 @@
 @media (prefers-reduced-motion: reduce) {
   .dc-flying-bots-layer { display: none !important; }
   .dc-flying-bot.is-green-flash,
+  .dc-flying-bot.is-welding,
   .dc-bot-card-flash::after { animation: none !important; }
 }
