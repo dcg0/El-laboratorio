@@ -1,0 +1,20 @@
+/* El robot acompaña el puntero sin interferir con los controles. */
+.dc-cursor-bot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483000;
+  width: 26px;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transition: opacity .2s ease;
+  will-change: transform;
+}
+
+.dc-cursor-bot.is-visible { opacity: 1; }
+
+@media (any-hover: none), (any-pointer: none), (prefers-reduced-motion: reduce) {
+  .dc-cursor-bot { display: none !important; }
+}
