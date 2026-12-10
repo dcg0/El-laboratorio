@@ -7,6 +7,7 @@
   const legacyLogo = document.querySelector('.site-header .brand img');
   const mainLogo = document.querySelector('.hero-card .hero-workshop-link img') || legacyLogo;
   const footerTitle = document.querySelector('.qrqr-end .repair-weld-title');
+  const qrPanel = document.querySelector('.qr-panel');
   if ((!cards.length && !footerTitle) || (!legacyLogo && !mainLogo) || typeof Element.prototype.animate !== 'function') return;
 
   const botSources = [1, 2, 3, 4].map((number) => `assets/flying-bots/robot-${number}.png`);
@@ -16,11 +17,12 @@
   ];
   const qrClearance = 12;
   const botSafeHalfSize = 22;
+  const interactiveSelector = 'a, button, input, select, textarea, summary, [role="button"], [tabindex]:not([tabindex="-1"])';
   const pause = (milliseconds) => new Promise((resolve) => window.setTimeout(resolve, milliseconds));
   const randomBetween = (minimum, maximum) => minimum + Math.random() * (maximum - minimum);
   const clamp = (value, minimum, maximum) => Math.min(Math.max(value, minimum), maximum);
   const qrImages = () => document.querySelectorAll(
-    '.project-qr-download img, .game-card-qr img, .qr-panel img, .qr-menu-item img',
+    '.project-qr-download img, .game-card-qr img, .qr-panel img, .qr-menu-item img, .qrqr-end img',
   );
   const isQrSafe = (x, y) => Array.from(qrImages()).every((image) => {
     const rect = image.getBoundingClientRect();
@@ -30,6 +32,28 @@
       || y + botSafeHalfSize + qrClearance < rect.top
       || y - botSafeHalfSize - qrClearance > rect.bottom;
   });
+  const documentRect = (rect) => ({
+    left: rect.left + window.scrollX,
+    right: rect.right + window.scrollX,
+    top: rect.top + window.scrollY,
+    bottom: rect.bottom + window.scrollY,
+  });
+  const pointOverlapsRect = (point, rect, padding) =>
+    point.x + padding > rect.left && point.x - padding < rect.right
+    && point.y + padding > rect.top && point.y - padding < rect.bottom;
+  const isDocumentPointQrSafe = (point) => Array.from(qrImages()).every((image) => {
+    const rect = image.getBoundingClientRect();
+    if (!rect.width || !rect.height) return true;
+    return !pointOverlapsRect(point, documentRect(rect), botSafeHalfSize + qrClearance);
+  });
+  const isCardWeldPointSafe = (card, point) => isDocumentPointQrSafe(point)
+    && Array.from(card.querySelectorAll(interactiveSelector)).every((element) => {
+      // El enlace visual ocupa toda la imagen de la última tarjeta, pero sus esquinas no contienen texto.
+      if (element.matches('.upcoming-visual')) return true;
+      const rect = element.getBoundingClientRect();
+      if (!rect.width || !rect.height) return true;
+      return !pointOverlapsRect(point, documentRect(rect), botSafeHalfSize + 5);
+    });
   const centerOf = (element, padding = 0) => {
     const rect = element.getBoundingClientRect();
     for (let attempt = 0; attempt < 32; attempt += 1) {
@@ -57,6 +81,75 @@
       frame = window.requestAnimationFrame(check);
     };
     check();
+    return () => window.cancelAnimationFrame(frame);
+  }
+  function smallBotCornerPoints(sideIndex) {
+    const halfSize = 8;
+    const preferredSides = sideIndex === 0 ? ['left', 'right'] : ['right', 'left'];
+    const yTop = 12;
+    const yBottom = Math.max(yTop, window.innerHeight - 12);
+    const cornerPoints = [
+      { key: 'top-left', side: 'left', x: halfSize, y: yTop },
+      { key: 'bottom-left', side: 'left', x: halfSize, y: yBottom },
+      { key: 'top-right', side: 'right', x: window.innerWidth - halfSize, y: yTop },
+      { key: 'bottom-right', side: 'right', x: window.innerWidth - halfSize, y: yBottom },
+    ];
+    const blockers = Array.from(document.querySelectorAll(
+      `${interactiveSelector}, img, .project-card, .repair-weld-title`,
+    )).filter((element) => {
+      const rect = element.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0
+        && rect.bottom > 0 && rect.top < window.innerHeight
+        && rect.right > 0 && rect.left < window.innerWidth;
+    });
+    const safe = cornerPoints.filter((point) => {
+      const clearOfContent = blockers.every((element) => {
+        const rect = element.getBoundingClientRect();
+        return !pointOverlapsRect(point, rect, halfSize + 1);
+      });
+      return clearOfContent && isQrSafe(point.x, point.y);
+    });
+
+    for (const side of preferredSides) {
+      const sidePoints = safe.filter((point) => point.side === side);
+      if (sidePoints.length) {
+        const preferredOrder = side === 'left' ? ['bottom-left', 'top-left'] : ['bottom-right', 'top-right'];
+        return sidePoints.sort((first, second) => preferredOrder.indexOf(first.key) - preferredOrder.indexOf(second.key));
+      }
+    }
+    return [];
+  }
+  function keepSmallBotsClear(bot) {
+    let frame = 0;
+    let lastCheck = 0;
+    const check = (now) => {
+      if (now - lastCheck >= 80) {
+        lastCheck = now;
+        const botRect = bot.getBoundingClientRect();
+        const qrOverlap = Array.from(qrImages()).some((image) => {
+          const rect = image.getBoundingClientRect();
+          return rect.width && rect.height
+            && botRect.right > rect.left - qrClearance
+            && botRect.left < rect.right + qrClearance
+            && botRect.bottom > rect.top - qrClearance
+            && botRect.top < rect.bottom + qrClearance;
+        });
+        const contentOverlap = Array.from(document.querySelectorAll(
+          `${interactiveSelector}, img, .project-card, .repair-weld-title`,
+        )).some((element) => {
+          if (element.closest('.dc-flying-bots-layer')) return false;
+          const rect = element.getBoundingClientRect();
+          return rect.width && rect.height
+            && botRect.right > rect.left - 2
+            && botRect.left < rect.right + 2
+            && botRect.bottom > rect.top - 2
+            && botRect.top < rect.bottom + 2;
+        });
+        bot.style.visibility = qrOverlap || contentOverlap ? 'hidden' : 'visible';
+      }
+      frame = window.requestAnimationFrame(check);
+    };
+    check(0);
     return () => window.cancelAnimationFrame(frame);
   }
   const isCardVisible = (card) => {
@@ -141,8 +234,8 @@
     return bot;
   }
 
-  function showWeldFlash(layer, point, kind) {
-    if (!isQrSafe(point.x, point.y)) return;
+  function showWeldFlash(layer, point, kind, safetyCheck = (target) => isQrSafe(target.x, target.y)) {
+    if (!safetyCheck(point)) return;
     const flash = document.createElement('span');
     flash.className = `dc-bot-weld-flash dc-bot-weld-flash--${kind}`;
     flash.setAttribute('aria-hidden', 'true');
@@ -152,47 +245,168 @@
     window.setTimeout(() => flash.remove(), 620);
   }
 
-  async function weldAt(layer, bot, point, kind) {
+  async function weldAt(layer, bot, point, kind, safetyCheck) {
     bot.classList.add('is-welding');
-    showWeldFlash(layer, point, kind);
+    showWeldFlash(layer, point, kind, safetyCheck);
     await pause(560);
     bot.classList.remove('is-welding');
   }
 
-  function logoCorners() {
-    if (!isFullyVisible(mainLogo)) return [];
-    const rect = mainLogo.getBoundingClientRect();
-    const insetX = Math.min(24, rect.width * .08);
-    const insetY = Math.min(24, rect.height * .08);
-    return [
-      { x: rect.left + insetX, y: rect.top + insetY },
-      { x: rect.right - insetX, y: rect.top + insetY },
-      { x: rect.right - insetX, y: rect.bottom - insetY },
-      { x: rect.left + insetX, y: rect.bottom - insetY },
-    ];
+  function createCardWelderLayer() {
+    const layer = document.createElement('div');
+    layer.className = 'dc-card-welder-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    layer.style.width = `${Math.max(document.documentElement.scrollWidth, window.innerWidth)}px`;
+    layer.style.height = `${Math.max(document.documentElement.scrollHeight, window.innerHeight)}px`;
+    document.body.appendChild(layer);
+    return layer;
   }
 
-  function footerLetterTargets() {
-    if (!footerTitle || !isElementVisible(footerTitle)) return [];
-    const walker = document.createTreeWalker(footerTitle, window.NodeFilter.SHOW_TEXT);
-    let textNode = walker.nextNode();
-    while (textNode && !textNode.nodeValue.toLocaleLowerCase().includes('laboratorio')) textNode = walker.nextNode();
-    if (!textNode) return [];
+  function cardsTopToBottom() {
+    return cards.slice().sort((first, second) => {
+      const firstRect = documentRect(first.getBoundingClientRect());
+      const secondRect = documentRect(second.getBoundingClientRect());
+      if (Math.abs(firstRect.top - secondRect.top) > 12) return firstRect.top - secondRect.top;
+      return firstRect.left - secondRect.left;
+    });
+  }
 
-    const wordStart = textNode.nodeValue.toLocaleLowerCase().indexOf('laboratorio');
-    return [0, 1].map((letterOffset) => {
-      const range = document.createRange();
-      range.setStart(textNode, wordStart + letterOffset);
-      range.setEnd(textNode, wordStart + letterOffset + 1);
-      const rect = range.getBoundingClientRect();
-      if (!rect.width || !rect.height) return null;
-      const weldPoint = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
-      return {
-        letter: letterOffset === 0 ? 'l' : 'a',
-        weldPoint,
-        botPoint: { x: weldPoint.x, y: weldPoint.y - 13 },
+  function safeCardCorners(card) {
+    const rect = card.getBoundingClientRect();
+    if (!rect.width || !rect.height) return [];
+    const pageRect = documentRect(rect);
+    const insetX = Math.min(18, rect.width * .08);
+    const insetY = Math.min(18, rect.height * .07);
+    return shuffle([
+      { x: pageRect.left + insetX, y: pageRect.top + insetY },
+      { x: pageRect.right - insetX, y: pageRect.top + insetY },
+      { x: pageRect.right - insetX, y: pageRect.bottom - insetY },
+      { x: pageRect.left + insetX, y: pageRect.bottom - insetY },
+    ]).filter((point) => isCardWeldPointSafe(card, point));
+  }
+
+  function keepCardWelderClear(bot) {
+    let frame = 0;
+    let lastCheck = 0;
+    const check = (now) => {
+      if (now - lastCheck >= 80) {
+        lastCheck = now;
+        const botRect = bot.getBoundingClientRect();
+        const qrOverlap = Array.from(qrImages()).some((image) => {
+          const rect = image.getBoundingClientRect();
+          return rect.width && rect.height
+            && botRect.right > rect.left - qrClearance
+            && botRect.left < rect.right + qrClearance
+            && botRect.bottom > rect.top - qrClearance
+            && botRect.top < rect.bottom + qrClearance;
+        });
+        bot.style.visibility = qrOverlap ? 'hidden' : 'visible';
+      }
+      frame = window.requestAnimationFrame(check);
+    };
+    check(0);
+    return () => window.cancelAnimationFrame(frame);
+  }
+
+  function cardPerimeterPoints(card) {
+    const rect = documentRect(card.getBoundingClientRect());
+    if (rect.right <= rect.left || rect.bottom <= rect.top) return [];
+
+    const cssRadius = parseFloat(window.getComputedStyle(card).borderTopLeftRadius) || 0;
+    const radius = clamp(cssRadius, 0, Math.min(rect.right - rect.left, rect.bottom - rect.top) / 2);
+    const points = [];
+    const addPoint = (point) => {
+      const previous = points[points.length - 1];
+      if (!previous || Math.hypot(point.x - previous.x, point.y - previous.y) > .1) points.push(point);
+    };
+    const lineTo = (end) => {
+      const start = points[points.length - 1];
+      const distance = Math.hypot(end.x - start.x, end.y - start.y);
+      const steps = Math.max(1, Math.ceil(distance / 18));
+      for (let step = 1; step <= steps; step += 1) {
+        const progress = step / steps;
+        addPoint({
+          x: start.x + (end.x - start.x) * progress,
+          y: start.y + (end.y - start.y) * progress,
+        });
+      }
+    };
+    const arcTo = (centerX, centerY, startDegrees, endDegrees) => {
+      if (!radius) return;
+      const steps = Math.max(2, Math.ceil(radius * Math.PI / 2 / 10));
+      for (let step = 1; step <= steps; step += 1) {
+        const angle = (startDegrees + (endDegrees - startDegrees) * step / steps) * Math.PI / 180;
+        addPoint({ x: centerX + Math.cos(angle) * radius, y: centerY + Math.sin(angle) * radius });
+      }
+    };
+
+    addPoint({ x: rect.left + radius, y: rect.top });
+    lineTo({ x: rect.right - radius, y: rect.top });
+    arcTo(rect.right - radius, rect.top + radius, -90, 0);
+    lineTo({ x: rect.right, y: rect.bottom - radius });
+    arcTo(rect.right - radius, rect.bottom - radius, 0, 90);
+    lineTo({ x: rect.left + radius, y: rect.bottom });
+    arcTo(rect.left + radius, rect.bottom - radius, 90, 180);
+    lineTo({ x: rect.left, y: rect.top + radius });
+    arcTo(rect.left + radius, rect.top + radius, 180, 270);
+    return points;
+  }
+
+  async function waitForVisiblePage() {
+    while (document.hidden) await pause(500);
+  }
+
+  function addHotWeldTrail(layer, start, end) {
+    const midpoint = { x: (start.x + end.x) / 2, y: (start.y + end.y) / 2 };
+    if (!isDocumentPointQrSafe(midpoint)) return;
+    const trail = document.createElement('span');
+    const distance = Math.hypot(end.x - start.x, end.y - start.y);
+    const angle = Math.atan2(end.y - start.y, end.x - start.x) * 180 / Math.PI;
+    trail.className = 'dc-card-weld-trail';
+    trail.setAttribute('aria-hidden', 'true');
+    trail.style.left = `${midpoint.x}px`;
+    trail.style.top = `${midpoint.y}px`;
+    trail.style.width = `${distance + 3}px`;
+    trail.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
+    layer.appendChild(trail);
+    window.setTimeout(() => trail.remove(), 1800);
+  }
+
+  function emitWeldSparks(layer, point) {
+    if (!isDocumentPointQrSafe(point)) return;
+    for (let index = 0; index < 3; index += 1) {
+      const spark = document.createElement('span');
+      spark.className = 'dc-card-weld-spark';
+      spark.setAttribute('aria-hidden', 'true');
+      spark.style.left = `${point.x}px`;
+      spark.style.top = `${point.y}px`;
+      spark.style.setProperty('--spark-x', `${randomBetween(-14, 14)}px`);
+      spark.style.setProperty('--spark-y', `${randomBetween(-20, -5)}px`);
+      spark.style.setProperty('--spark-color', Math.random() > .5 ? '#fff0a6' : '#ff8b22');
+      layer.appendChild(spark);
+      window.setTimeout(() => spark.remove(), 900);
+    }
+  }
+
+  async function weldCardPerimeter(layer, bot, points, initialState) {
+    let state = initialState;
+    bot.classList.add('is-welding');
+    for (let index = 1; index < points.length; index += 1) {
+      await waitForVisiblePage();
+      const point = points[index];
+      const target = {
+        ...point,
+        scale: .82,
+        rotation: Math.atan2(point.y - state.y, point.x - state.x) * 180 / Math.PI,
       };
-    }).filter(Boolean);
+      const distance = Math.hypot(point.x - state.x, point.y - state.y);
+      const previous = state;
+      state = await animateTransform(bot, previous, target, Math.max(200, distance / .034), 'linear');
+      addHotWeldTrail(layer, previous, point);
+      emitWeldSparks(layer, point);
+    }
+    bot.classList.remove('is-welding');
+    return state;
   }
 
   async function runCardBots(bots, states) {
@@ -250,121 +464,192 @@
     }));
   }
 
-  async function runSmallBots(layer, bots, states, logoReady) {
-    const corners = logoReady ? logoCorners() : [];
-    if (corners.length === 4) {
-      await Promise.all(bots.map(async (bot, botIndex) => {
-        const route = botIndex === 0 ? [0, 2] : [1, 3];
-        for (const cornerIndex of route) {
-          const current = states.get(bot);
-          const point = corners[cornerIndex];
-          const target = {
-            ...point,
-            scale: .82,
-            rotation: current.rotation + randomBetween(-28, 28),
-          };
-          const distance = Math.hypot(point.x - current.x, point.y - current.y);
-          const travelTime = Math.min(1450, Math.max(620, distance * 2.1));
-          states.set(bot, await animateTransform(bot, current, target, travelTime, 'cubic-bezier(.18, .72, .2, 1)'));
-          await weldAt(layer, bot, point, 'corner');
-        }
-      }));
-    }
+  async function runSmallBots(layer, bots, states, routes) {
+    await Promise.all(bots.map(async (bot) => {
+      const route = routes.get(bot) || [];
+      if (!route.length) {
+        await vanish(bot);
+        return;
+      }
 
-    const letterTargets = footerLetterTargets();
-    if (letterTargets.length === 2) {
-      await Promise.all(bots.map(async (bot, index) => {
-        const current = states.get(bot);
-        const target = letterTargets[index];
-        const approach = {
-          x: clamp(target.botPoint.x + (index === 0 ? -28 : 28), 18, window.innerWidth - 18),
-          y: Math.max(20, target.botPoint.y - 115),
+      let current = states.get(bot);
+      for (const point of route.slice(0, 3)) {
+        const target = {
+          ...point,
           scale: .82,
           rotation: current.rotation + randomBetween(-18, 18),
         };
-        states.set(bot, await animateTransform(bot, current, approach, 520, 'cubic-bezier(.18, .72, .2, 1)'));
-        const botPoint = { ...target.botPoint, scale: .82, rotation: approach.rotation + randomBetween(-12, 12) };
-        states.set(bot, await animateTransform(bot, approach, botPoint, 760, 'cubic-bezier(.18, .72, .2, 1)'));
-        await weldAt(layer, bot, target.weldPoint, 'letter');
-      }));
-    }
-
-    await Promise.all(bots.map(async (bot, index) => {
-      let current = states.get(bot);
-      if (letterTargets.length !== 2 && corners.length === 4) {
-        const bottom = {
-          x: clamp(current.x, 22, window.innerWidth - 22),
-          y: Math.max(22, window.innerHeight - 22),
-          scale: .82,
-          rotation: current.rotation,
-        };
-        states.set(bot, await animateTransform(bot, current, bottom, 520, 'ease-in-out'));
-        current = states.get(bot);
+        const distance = Math.hypot(point.x - current.x, point.y - current.y);
+        const travelTime = Math.min(780, Math.max(240, distance * .8));
+        current = await animateTransform(bot, current, target, travelTime, 'cubic-bezier(.18, .72, .2, 1)');
+        await weldAt(layer, bot, point, 'corner');
       }
-      const exit = {
-        x: index === 0 ? -28 : window.innerWidth + 28,
-        y: clamp(current.y + randomBetween(-18, 18), 18, window.innerHeight - 18),
-        scale: .55,
-        rotation: current.rotation + (index === 0 ? -24 : 24),
-      };
-      states.set(bot, await animateTransform(bot, current, exit, 720, 'cubic-bezier(.4, 0, .7, .2)'));
+
       await vanish(bot);
     }));
   }
 
-  async function runCycle() {
-    const visibleCards = cards.some(isCardVisible);
-    const logoReady = isFullyVisible(mainLogo);
-    const titleVisible = isElementVisible(footerTitle);
-    if (document.hidden || (!visibleCards && !logoReady && !titleVisible)) {
-      window.setTimeout(runCycle, 1800);
+  let cardWelderRunning = false;
+
+  async function runCardWelderCycle() {
+    if (cardWelderRunning || !cards.length) return;
+    cardWelderRunning = true;
+    const cardLayer = createCardWelderLayer();
+    const welder = createBot(
+      cardLayer,
+      smallBotSources[1],
+      'dc-flying-bot dc-flying-bot--small dc-flying-bot--card-welder',
+      1,
+    );
+    const stopContentGuard = keepCardWelderClear(welder);
+
+    try {
+      const firstCard = cards[0];
+      const lastCard = cards[cards.length - 1];
+      let state = null;
+      let cardIndex = 0;
+
+      while (true) {
+        await waitForVisiblePage();
+        const card = cardIndex === 0 ? firstCard : lastCard;
+        const points = cardPerimeterPoints(card);
+        if (points.length < 2) {
+          await pause(900);
+          continue;
+        }
+
+        const start = { ...points[0], scale: .82, rotation: state ? state.rotation : 0 };
+        if (!state) {
+          state = start;
+          await appear(welder, state);
+        } else {
+          const distance = Math.hypot(start.x - state.x, start.y - state.y);
+          const flightTime = Math.min(760, Math.max(320, distance * .14));
+          state = await animateTransform(welder, state, start, flightTime, 'cubic-bezier(.12, .8, .16, 1)');
+          emitWeldSparks(cardLayer, start);
+        }
+
+        state = await weldCardPerimeter(cardLayer, welder, points, state);
+        cardIndex = cards.length > 1 ? 1 - cardIndex : 0;
+      }
+    } catch (error) {
+      console.error('El bot soldador de tarjetas se reiniciará tras un error.', error);
+    } finally {
+      stopContentGuard();
+      cardLayer.remove();
+      cardWelderRunning = false;
+      window.setTimeout(runCardWelderCycle, 1200);
+    }
+  }
+
+  window.setTimeout(runCardWelderCycle, 1200);
+
+  let cycleRunning = false;
+  let cycleTimer = 0;
+  let lastCycleStart = 0;
+  let currentCycleRegion = '';
+  let pendingRegionCycle = false;
+
+  function visibleCycleRegion() {
+    if (cards.some(isCardVisible)) return 'cards';
+    if (isElementVisible(qrPanel)) return 'qr';
+    if (isElementVisible(footerTitle)) return 'footer';
+    if (isFullyVisible(mainLogo)) return 'hero';
+    return '';
+  }
+
+  function scheduleCycle(delay) {
+    window.clearTimeout(cycleTimer);
+    cycleTimer = window.setTimeout(() => {
+      cycleTimer = 0;
+      runCycle();
+    }, delay);
+  }
+
+  function requestCycleForVisibleRegion() {
+    const region = visibleCycleRegion();
+    if (!region || document.hidden) return;
+    if (cycleRunning) {
+      if (region !== currentCycleRegion) pendingRegionCycle = true;
       return;
     }
+    if (region === currentCycleRegion && Date.now() - lastCycleStart < 8000) return;
+    scheduleCycle(240);
+  }
 
-    const layer = document.createElement('div');
-    layer.className = 'dc-flying-bots-layer';
-    layer.setAttribute('aria-hidden', 'true');
-    const bots = visibleCards
-      ? botSources.map((source, index) => createBot(layer, source, 'dc-flying-bot', index))
-      : [];
-    const smallBots = logoReady || titleVisible
-      ? smallBotSources.map((source, index) => createBot(layer, source, 'dc-flying-bot dc-flying-bot--small', index))
-      : [];
-    document.body.appendChild(layer);
-    const stopQrGuards = [...bots, ...smallBots].map(keepQrCodesClear);
+  async function runCycle() {
+    if (cycleRunning) {
+      scheduleCycle(1800);
+      return;
+    }
+    const region = visibleCycleRegion();
+    const visibleCards = region === 'cards';
+    const logoReady = isFullyVisible(mainLogo);
+    const titleVisible = isElementVisible(footerTitle);
+    const qrVisible = isElementVisible(qrPanel);
+    if (document.hidden || !region) {
+      scheduleCycle(1800);
+      return;
+    }
+    cycleRunning = true;
+    currentCycleRegion = region;
+    lastCycleStart = Date.now();
+    let layer = null;
+    const stopQrGuards = [];
+    const stopSmallBotContentGuards = [];
 
-    const states = new Map();
-    const letterTargets = footerLetterTargets();
-    await Promise.all(smallBots.map(async (bot, index) => {
-      const logoRect = mainLogo.getBoundingClientRect();
-      const letterTarget = letterTargets[index];
-      const state = logoReady
-        ? {
-          x: clamp(logoRect.left + logoRect.width * (index === 0 ? .18 : .82), 24, window.innerWidth - 24),
-          y: clamp(logoRect.top + Math.min(18, logoRect.height * .05), 24, window.innerHeight - 24),
-          scale: .82,
-          rotation: index === 0 ? -12 : 12,
-        }
-        : {
-          x: letterTarget ? clamp(letterTarget.botPoint.x + (index === 0 ? -34 : 34), 24, window.innerWidth - 24) : window.innerWidth / 2,
-          y: letterTarget ? Math.max(24, letterTarget.botPoint.y - 132) : window.innerHeight / 2,
+    try {
+      layer = document.createElement('div');
+      layer.className = 'dc-flying-bots-layer';
+      layer.setAttribute('aria-hidden', 'true');
+      const bots = visibleCards
+        ? botSources.map((source, index) => createBot(layer, source, 'dc-flying-bot', index))
+        : [];
+      const smallBotPlans = !visibleCards && (logoReady || titleVisible || qrVisible)
+        ? smallBotSources.map((source, index) => ({ source, index, route: smallBotCornerPoints(index) }))
+          .filter((plan) => plan.route.length)
+        : [];
+      const smallBots = smallBotPlans.map((plan) => createBot(
+        layer,
+        plan.source,
+        'dc-flying-bot dc-flying-bot--small',
+        plan.index,
+      ));
+      document.body.appendChild(layer);
+      stopQrGuards.push(...bots.map(keepQrCodesClear));
+      stopSmallBotContentGuards.push(...smallBots.map(keepSmallBotsClear));
+      const smallBotRoutes = new Map(smallBots.map((bot, index) => [bot, smallBotPlans[index].route]));
+
+      const states = new Map();
+      await Promise.all(smallBots.map(async (bot, index) => {
+        const firstPoint = smallBotRoutes.get(bot)[0];
+        const state = {
+          ...firstPoint,
           scale: .82,
           rotation: index === 0 ? -12 : 12,
         };
-      states.set(bot, state);
-      await pause(index * 140);
-      await appear(bot, state);
-    }));
+        states.set(bot, state);
+        await pause(index * 140);
+        await appear(bot, state);
+      }));
 
-    await Promise.all([
-      bots.length ? runCardBots(bots, states) : Promise.resolve(),
-      smallBots.length ? runSmallBots(layer, smallBots, states, logoReady) : Promise.resolve(),
-    ]);
-
-    layer.remove();
-    stopQrGuards.forEach((stop) => stop());
-    window.setTimeout(runCycle, 60000);
+      await Promise.all([
+        bots.length ? runCardBots(bots, states) : Promise.resolve(),
+        smallBots.length ? runSmallBots(layer, smallBots, states, smallBotRoutes) : Promise.resolve(),
+      ]);
+    } finally {
+      if (layer) layer.remove();
+      stopQrGuards.forEach((stop) => stop());
+      stopSmallBotContentGuards.forEach((stop) => stop());
+      cycleRunning = false;
+      const nextRegion = visibleCycleRegion();
+      const rerunForRegionChange = pendingRegionCycle && nextRegion && nextRegion !== currentCycleRegion;
+      pendingRegionCycle = false;
+      scheduleCycle(rerunForRegionChange ? 240 : 60000);
+    }
   }
 
-  window.setTimeout(runCycle, 1200);
+  window.addEventListener('scroll', requestCycleForVisibleRegion, { passive: true });
+  window.addEventListener('resize', requestCycleForVisibleRegion, { passive: true });
+  scheduleCycle(1200);
 })();

@@ -7,6 +7,16 @@
   pointer-events: none;
 }
 
+.dc-card-welder-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  overflow: visible;
+  pointer-events: none;
+  user-select: none;
+}
+
 .dc-flying-bot {
   position: absolute;
   top: 0;
@@ -27,12 +37,50 @@
   max-height: 28px;
 }
 
+.dc-flying-bot--card-welder {
+  width: clamp(13px, 1.45vw, 18px);
+  max-height: 28px;
+}
+
 .dc-flying-bot.is-green-flash {
   animation: dcBotGreenFlash 560ms ease-out 1 both;
 }
 
 .dc-flying-bot.is-welding {
   animation: dcBotWelderGlow 560ms steps(2, end) 1 both;
+}
+
+.dc-flying-bot--card-welder.is-welding {
+  animation: dcBotWelderGlow 560ms steps(2, end) infinite;
+}
+
+.dc-card-weld-trail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #ff6a00 12%, #ffb52e 34%, #fff5b5 52%, #ff9d22 75%, transparent);
+  box-shadow: 0 0 4px #ffb52e, 0 0 8px #ff6a00;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: center;
+  animation: dcCardWeldTrailFade 1500ms ease-out forwards;
+}
+
+.dc-card-weld-spark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--spark-color, #ffb52e);
+  box-shadow: 0 0 5px var(--spark-color, #ffb52e);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: dcCardWeldSpark 820ms ease-out forwards;
 }
 
 .dc-bot-weld-flash {
@@ -76,6 +124,17 @@
 @keyframes dcBotWelderGlow {
   0%, 100% { filter: brightness(1) drop-shadow(0 0 2px #ffb52e); }
   45% { filter: brightness(1.8) drop-shadow(0 0 7px #fff2a0); }
+}
+
+@keyframes dcCardWeldTrailFade {
+  0% { opacity: .98; filter: brightness(1.55); }
+  35% { opacity: .82; filter: brightness(1.2); }
+  100% { opacity: 0; filter: brightness(.7); }
+}
+
+@keyframes dcCardWeldSpark {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--spark-x)), calc(-50% + var(--spark-y))) scale(.12); }
 }
 
 @keyframes dcBotWeldBurst {
