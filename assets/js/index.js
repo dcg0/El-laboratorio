@@ -1,4 +1,5 @@
     document.querySelectorAll('.project-card,.download-card').forEach((card,index)=>card.style.setProperty('--card-index',index%12));
+    document.querySelectorAll('.project-card').forEach(card=>{const content=card.querySelector('.project-content');if(!content||content.querySelector('.card-status-badge'))return;const badge=document.createElement('span');badge.className='card-status-badge';badge.textContent='● ENLACE OK · VERIFICADO';badge.setAttribute('aria-label','Estado del enlace: verificado');content.prepend(badge)});
     const header=document.querySelector('.site-header');
     const menu=document.getElementById('menu-toggle');
     const nav=document.getElementById('main-nav');

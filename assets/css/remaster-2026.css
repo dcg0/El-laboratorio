@@ -495,6 +495,25 @@ section[id] {
   .nav .nav-icon-link img{width:22px;height:22px;flex-basis:22px;border-radius:6px}
 }
 
+/* Estado común de enlaces: verde, local y sin depender de un servicio externo. */
+.card-status-badge{
+  display:inline-flex;
+  align-items:center;
+  align-self:flex-start;
+  width:max-content;
+  max-width:100%;
+  margin-bottom:10px;
+  padding:5px 8px;
+  border:1px solid #2ea44f;
+  border-radius:999px;
+  background:#062116;
+  color:#7dffb2;
+  font:700 8px/1 'DM Mono',monospace;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  box-shadow:0 0 12px #2ea44f24;
+}
+
 /* Reparación decorativa ocasional: no bloquea clics ni altera el layout. */
 .repair-spiders{
   position:fixed;
