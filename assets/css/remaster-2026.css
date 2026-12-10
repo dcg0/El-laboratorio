@@ -514,32 +514,47 @@ section[id] {
   box-shadow:0 0 12px #2ea44f24;
 }
 
-/* Reparación decorativa ocasional: no bloquea clics ni altera el layout. */
-.repair-spiders{
-  position:fixed;
-  inset:0;
-  z-index:35;
-  overflow:hidden;
-  pointer-events:none;
+/* Soldadores fijados a las letras del rótulo inferior: viajan con el texto al desplazarse. */
+.qrqr-end .repair-weld-title{
+  color:#fff;
+  position:relative;
+}
+.repair-weld-site{
+  position:relative;
+  display:inline-block;
 }
 .repair-spider{
   position:absolute;
-  top:0;
+  top:-34px;
+  left:50%;
+  z-index:2;
   display:flex;
-  align-items:center;
+  align-items:flex-end;
   gap:4px;
   width:max-content;
   opacity:0;
+  pointer-events:none;
   filter:drop-shadow(0 0 5px #00ccff66);
   will-change:transform,opacity;
 }
-.repair-spider-one{left:24%;animation:repairSpiderOne 120s linear infinite}
-.repair-spider-two{left:31%;animation:repairSpiderTwo 120s linear infinite}
+.repair-spider-one{animation:repairSpiderDrop 1.05s cubic-bezier(.18,.72,.2,1) .25s both}
+.repair-spider-two{animation:repairSpiderDrop 1.12s cubic-bezier(.18,.72,.2,1) .9s both}
 .repair-spider-mark{
   display:block;
-  font-size:14px;
-  line-height:1;
+  width:40px;
+  height:auto;
+  object-fit:contain;
   filter:saturate(.75) contrast(1.1);
+}
+.qrqr-end .repair-spider .repair-spider-mark{
+  width:40px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  border-radius:0;
+  opacity:1;
+  box-shadow:none;
+  animation:none;
 }
 .repair-badge{
   display:block;
@@ -550,31 +565,67 @@ section[id] {
   color:#7be5ff;
   font:700 6px/1 'DM Mono',monospace;
   letter-spacing:.08em;
-  opacity:0;
+  opacity:1;
   box-shadow:0 0 8px #00ccff35;
+  animation:repairBadgeGlow .8s ease-in-out infinite alternate;
 }
-.repair-spider-one .repair-badge{animation:repairBadgeOne 120s linear infinite}
-.repair-spider-two .repair-badge{animation:repairBadgeTwo 120s linear infinite}
-@keyframes repairSpiderOne{
-  0%,.8%{opacity:0;transform:translate3d(0,-34px,0) rotate(-8deg)}
-  1.2%{opacity:1}
-  6%{opacity:1;transform:translate3d(0,145px,0) rotate(4deg)}
-  22%{opacity:1;transform:translate3d(0,145px,0) rotate(-2deg)}
-  26%{opacity:0;transform:translate3d(340px,255px,0) rotate(25deg)}
-  100%{opacity:0;transform:translate3d(340px,255px,0) rotate(25deg)}
+.repair-sparks{
+  position:absolute;
+  left:calc(50% - 10px);
+  bottom:0;
+  width:20px;
+  height:30px;
+  pointer-events:none;
 }
-@keyframes repairSpiderTwo{
-  0%,11%{opacity:0;transform:translate3d(0,-38px,0) rotate(8deg)}
-  12%{opacity:1}
-  17%{opacity:1;transform:translate3d(0,150px,0) rotate(-4deg)}
-  22%{opacity:1;transform:translate3d(0,150px,0) rotate(3deg)}
-  26%{opacity:0;transform:translate3d(-340px,270px,0) rotate(-25deg)}
-  100%{opacity:0;transform:translate3d(-340px,270px,0) rotate(-25deg)}
+.repair-sparks::before{
+  content:"";
+  position:absolute;
+  top:-3px;
+  left:50%;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#fff5ae;
+  box-shadow:0 0 5px #fff5ae,0 0 12px #ff9d22,0 0 20px #ff6a00;
+  animation:repairWeldFlash .18s steps(2,end) infinite;
 }
-@keyframes repairBadgeOne{0%,6%{opacity:0}7%,15.5%{opacity:1}15.6%,17.5%{opacity:0}18%,22%{opacity:1}22.1%,100%{opacity:0}}
-@keyframes repairBadgeTwo{0%,17%{opacity:0}18%,25%{opacity:1}26%,100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.repair-spiders{display:none}}
-
+.repair-sparks i{
+  position:absolute;
+  top:0;
+  left:50%;
+  display:block;
+  width:2px;
+  height:5px;
+  border-radius:2px;
+  background:linear-gradient(180deg,#fff8bb,#ffc247 62%,#ff6a00);
+  box-shadow:0 0 5px #ffb52e;
+  opacity:0;
+  animation:repairSparkFall .72s linear infinite;
+}
+.repair-sparks i:nth-child(1){--spark-x:-9px;animation-delay:0s}
+.repair-sparks i:nth-child(2){--spark-x:7px;animation-delay:.12s}
+.repair-sparks i:nth-child(3){--spark-x:-4px;animation-delay:.24s}
+.repair-sparks i:nth-child(4){--spark-x:11px;animation-delay:.36s}
+.repair-sparks i:nth-child(5){--spark-x:-12px;animation-delay:.48s}
+.repair-sparks i:nth-child(6){--spark-x:3px;animation-delay:.6s}
+@keyframes repairSpiderDrop{
+  0%{opacity:0;transform:translate3d(-50%,-62px,0) rotate(-13deg) scale(.88)}
+  68%{opacity:1;transform:translate3d(-50%,4px,0) rotate(4deg) scale(1.04)}
+  84%{opacity:1;transform:translate3d(-50%,-2px,0) rotate(-2deg) scale(.99)}
+  100%{opacity:1;transform:translate3d(-50%,0,0) rotate(0) scale(1)}
+}
+@keyframes repairSparkFall{
+  0%{opacity:0;transform:translate3d(0,0,0) scale(.45)}
+  14%{opacity:1}
+  100%{opacity:0;transform:translate3d(var(--spark-x),29px,0) scale(.12)}
+}
+@keyframes repairWeldFlash{0%,100%{opacity:.45;transform:translateX(-50%) scale(.65)}50%{opacity:1;transform:translateX(-50%) scale(1.25)}}
+@keyframes repairBadgeGlow{to{box-shadow:0 0 12px #00ccff88;opacity:.75}}
+@media(prefers-reduced-motion:reduce){
+  .repair-spider{opacity:1;animation:none;transform:translate3d(-50%,0,0)}
+  .repair-badge{animation:none;opacity:1}
+  .repair-sparks,.repair-sparks::before,.repair-sparks i{animation:none;visibility:hidden}
+}
 
 /* Barra superior de solo imágenes: conserva los destinos y nombres accesibles. */
 .site-header .star-count{display:none}
