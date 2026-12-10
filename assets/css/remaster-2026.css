@@ -537,8 +537,8 @@ section[id] {
   filter:drop-shadow(0 0 5px #00ccff66);
   will-change:transform,opacity;
 }
-.repair-spider-one{animation:repairSpiderDrop 1.05s cubic-bezier(.18,.72,.2,1) .25s both}
-.repair-spider-two{animation:repairSpiderDrop 1.12s cubic-bezier(.18,.72,.2,1) .9s both}
+.repair-spider-one{left:calc(50% - clamp(62px,calc(40vw - 66px),90px));animation:repairSpiderDrop 1.05s cubic-bezier(.18,.72,.2,1) .25s both}
+.repair-spider-two{left:calc(50% + clamp(62px,calc(40vw - 66px),90px));animation:repairSpiderDrop 1.12s cubic-bezier(.18,.72,.2,1) .9s both}
 .repair-spider-mark{
   display:block;
   width:40px;
