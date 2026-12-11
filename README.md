@@ -1,5 +1,4 @@
 🔗https://dcg0.github.io/El-laboratorio/
-🔗https://dcg0.github.io/El-laboratorio/
 <p>
   <a href="https://github.com/dcg0/El-laboratorio/actions/workflows/security.yml">
     <img src="https://github.com/dcg0/El-laboratorio/actions/workflows/security.yml/badge.svg" alt="Security checks">
