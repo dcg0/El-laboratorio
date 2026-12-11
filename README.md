@@ -24,24 +24,7 @@ EL LABORATORIO DC
 
 🔗https://dcg0.github.io/El-laboratorio/
 
-EL LABORATORIO DC reúne proyectos de software, herramientas de diagnóstico automotriz, sistemas embebidos, aplicaciones Android, automatización y desarrollo tecnológico.
-
-
-Contenido
-
-Área| Descripción
-Diagnóstico automotriz| Herramientas OBD2, ELM327 y diagnóstico electrónico.
-Sistemas embebidos| Proyectos ESP32 y dispositivos electrónicos.
-Aplicaciones| Software y herramientas para Android.
-Automatización| Sistemas, interfaces y utilidades automatizadas.
-Desarrollo web| Portales, interfaces y aplicaciones web.
-Videojuegos| Juegos, experimentos y demostraciones.
-Herramientas| Utilidades y proyectos experimentales.
-
-
-![Texto descriptivo](dcdcdc.jpg)
-
-Plataforma
+EL LABORATORIO DC reúne proyectos de software, herramientas de diagnóstico automotriz, sistemas embebidos, aplicaciones Android, automatización y desarrollo 
 
 EL LABORATORIO DC utiliza tecnologías de desarrollo web, programación, electrónica y sistemas digitales para construir y mantener sus proyectos.
 
