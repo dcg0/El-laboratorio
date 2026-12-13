@@ -719,6 +719,22 @@ section[id] {
   }
   .site-header .nav .qr-nav-wrap{display:flex;width:48px;height:48px;align-items:center}
   .site-header .nav .qr-nav-mark{width:42px;height:42px}
+  .site-header .nav.open > .nav-icon-link[href="https://dcg0.github.io/Escritorio-DC/"]{order:1}
+  .site-header .nav.open > .nav-icon-link[href="#descargas"]{order:2}
+  .site-header .nav.open > .nav-icon-link[href="DC_Laboratorio_ideas_que_se_vuelven_sistema.pptx"]{order:3}
+  .site-header .nav.open > .nav-icon-link[href="DC_Laboratorio_ideas_que_se_vuelven_sistema.pdf"]{order:4}
+  .site-header .nav.open > .nav-icon-link[href="#proyectos"]{order:5}
+  .site-header .nav.open > .nav-icon-link[href="#servicios"]{order:6}
+  .site-header .nav.open > .nav-icon-link[href="https://share.google/3XJjNepVyFeXvtr6F"]{order:7}
+  .site-header .nav.open > .nav-icon-link[href="#contacto"]{order:8}
+  .site-header .nav.open > .qr-nav-wrap{order:9}
+  .site-header .nav.open > .github-image-button{order:10}
+}
+
+@media(max-width:720px){
+  .hero>.hero-card{margin-bottom:0}
+  .hero>.mini-term{order:0;margin-top:-12px}
+  .hero>.hero-copy{order:1}
 }
 
 /* En escritorio conserva el pulso inicial de las tarjetas sin repetirlo indefinidamente. */

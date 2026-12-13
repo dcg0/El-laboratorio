@@ -6,6 +6,15 @@
     window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>18),{passive:true});
     menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
     nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
+    const miniTerm=document.querySelector('.mini-term'),heroCard=document.querySelector('.hero-card');
+    if(miniTerm&&heroCard){
+      const desktopSlot=document.createComment('mini-term desktop position'),mobileSlot=document.createComment('mini-term mobile position');
+      miniTerm.before(desktopSlot);heroCard.after(mobileSlot);
+      const mobileLayout=window.matchMedia('(max-width: 720px)');
+      const placeMiniTerm=()=>{(mobileLayout.matches?mobileSlot:desktopSlot).after(miniTerm)};
+      placeMiniTerm();
+      if(mobileLayout.addEventListener)mobileLayout.addEventListener('change',placeMiniTerm);else mobileLayout.addListener(placeMiniTerm);
+    }
     const reveal=document.querySelectorAll('.reveal');
     if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.1});reveal.forEach(item=>observer.observe(item));}else reveal.forEach(item=>item.classList.add('visible'));
     (function(){const main=document.getElementById('play-main'),heroMusic=document.getElementById('hero-music'),audio=document.getElementById('musica-fondo');if(!main||!audio)return;function sync(){const playing=!audio.paused;heroMusic.classList.toggle('is-playing',playing);main.classList.toggle('is-playing',playing);const symbol=main.querySelector('.music-play-symbol');if(symbol)symbol.textContent=playing?'❚❚':'▶';main.setAttribute('aria-pressed',String(playing));main.setAttribute('aria-label',playing?'Pausar música de Lucy':'Reproducir música de Lucy')}function toggle(){if(audio.paused)audio.play().catch(()=>{});else audio.pause();sync()}main.addEventListener('click',toggle);audio.addEventListener('play',sync);audio.addEventListener('pause',sync);audio.addEventListener('ended',sync);sync()})();
@@ -35,71 +44,133 @@ let tick=0;setInterval(()=>{tick++;const latValue=(25.6866+(48-cur.y)*0.0009).to
       const input=document.getElementById('mini-term-command');
       const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
       const MAX=10;
-      const logo=[' ######    #####',' ##   ##  ##  ##',' ##   ##  ##  ',' ##   ##  ##  ##',' ###### 🐧#####'];
-      const specs=['OS: DC Linux OS 13 (Debian 13)','CPU: TR PRO 9995WX · 96C/192T','GPU: RTX PRO 6000 Blackwell · 96GB','RAM: 512GB DDR5 ECC · User: root'];
+      const PROMPT='dc-lablratory ~$ ';
+      const logo=[' ######    #####',' ##   ##  ##  ##',' ##   ##  ##  ',' ##   ##  ##  ##',' ######  #####'];
+      const specs=['OS: DC-Linux-OS','CPU: TR PRO 9995WX · 96C/192T','GPU: RTX PRO 6000 Blackwell · 96GB','RAM: 512GB DDR5 ECC · User: root'];
+      const cardPrograms=[
+        {short:'DC LINUX',code:['const sistema = { distro: "Debian 13", escritorio: "KDE Plasma",','  kernel: "6.12", arquitectura: "x86_64", estado: "operativo" };','console.table(sistema);']},
+        {short:'TUNER STUDIO #0',code:['// DC TUNER STUDIO · ECU SNAPSHOT','const vehiculo = {','  rpm: 2480, velocidad_kmh: 78, carga_pct: 63,','  refrigerante_c: 92, presion_kpa: 398,','  lambda: 0.98, avance_deg: 21.5, torque_nm: 247,','  bateria_v: 13.9, dtc: []','};','console.table(vehiculo);','const curvaNm = [184, 221, 247, 239];','console.log("TORQUE Nm:", curvaNm);']},
+        {short:'TUNER STUDIO #1',code:['const mapaEncendido = [','  { rpm: 900, avance_deg: 10.2 },','  { rpm: 2200, avance_deg: 18.4 },','  { rpm: 3400, avance_deg: 25.1 }','];','console.table(mapaEncendido);']},
+        {short:'DC SCANNER',code:['const escaneo = { protocolo: "OBD-II", monitores: 8,','  dtc: [], bateria_v: 13.8, estado: "listo" };','console.table(escaneo);']},
+        {short:'DC-ELM327',code:['const pid = { rpm: 1840, velocidad_kmh: 68,','  refrigerante_c: 91, carga_pct: 52,','  presion_kpa: 101, dtc: [] };','console.table(pid);']},
+        {short:'ELM327 HC',code:['const sensoresHC = { enlace: "Bluetooth SPP/BLE",','  sensores_activos: 6, dtc: 0, panel: "conectado" };','console.table(sensoresHC);']},
+        {short:'DC STUDIO RED',code:['const taller = { perfil: "ROJO", alternador_v: 13.8,','  temperatura_c: 86, sistema: "ECU + energía" };','console.table(taller);']},
+        {short:'DC STUDIO BLUE',code:['const telemetria = { bus: "CAN", rpm: 2100,','  tps_pct: 24, lambda: 1.01, mapa: "VE" };','console.table(telemetria);']},
+        {short:'ROJO',code:['const motorVW = { arquitectura: "bóxer", cilindros: 4,','  temperatura_c: 86, taller: "ROJO", estado: "listo" };','console.table(motorVW);']},
+        {short:'S.I.D.C.',code:['const control = { modulos: ["diagnóstico", "automatización"],','  alarmas_activas: 0, procesos: 4, estado: "estable" };','console.table(control);']},
+        {short:'AlternaDC',code:['const energia = { alternador_a_v: 14.1,','  alternador_b_v: 13.9, luces: "automático",','  diferencia_v: 0.2, estado: "balanceado" };','console.table(energia);']},
+        {short:'DC-SGPS',code:['const flota = [','  { unidad: "DC-01", velocidad_kmh: 62, señal_pct: 98 },','  { unidad: "DC-02", velocidad_kmh: 48, señal_pct: 94 },','  { unidad: "DC-03", velocidad_kmh: 0, señal_pct: 100 }','];','console.table(flota);']},
+        {short:'DCESP32',code:['const placa = { modelo: "ESP32", protocolo: "OBD-II",','  pantallas: 7, entradas_analogicas: 6,','  enlace: "ELM327", estado: "conectado" };','console.table(placa);']},
+        {short:'DCADMIN',code:['const resumen = { clientes: 128, facturas_pendientes: 2,','  articulos: 846, inventario_bajo: 3,','  ventas_hoy_mxn: 18450 };','console.table(resumen);']},
+        {short:'SuperRASP',code:['const servidor = { uptime: "24/7", servicios: ["VPN",','  "almacenamiento", "bloqueo DNS"], consumo_w: 8.4 };','console.table(servidor);']},
+        {short:'DCBOT',code:['const bot = { canal: "WhatsApp", comandos: 18,','  tareas: ["descargas", "stickers", "asistencia"],','  estado: "en línea" };','console.table(bot);']},
+        {short:'DCos',code:['const cluster = { nodos: 3, despliegues_activos: 5,','  uso_cpu_pct: 28, estado: "operativo" };','console.table(cluster);']},
+        {short:'LUCY',code:['const lucy = { idiomas: ["es", "en"], canales: ["chat",','  "voz"], memoria: "contextual", estado: "lista" };','console.table(lucy);']},
+        {short:'3DC',code:['const impresora = { ejes: 3, volumen_mm: "220×220×250",','  material: "PLA", boquilla_mm: 0.4, capa_mm: 0.2 };','console.table(impresora);']},
+        {short:'DC VS WIZZ',code:['const partida = { juego: "DC vs Wizz", ronda: 3,','  jugador: "DC", rival: "Wizz", marcador: "2 - 1" };','console.table(partida);']},
+        {short:'POKETGAME',code:['const partida = { juego: "PoketGame", nivel: 8,','  energia: 92, combo: 17, mejor_tiempo_s: 42.8 };','console.table(partida);']},
+        {short:'PLANeT-DC',code:['const planeta = { vista: "Tierra", capa: "relieve",','  zoom: 4, rotacion: "activa", satelites: 12 };','console.table(planeta);']},
+        {short:'DCNConect',code:['const cnc = { equipo: "Fadal", enlace: "serial",','  baudrate: 9600, buffer_tx: 128, estado: "listo" };','console.table(cnc);']},
+        {short:'EN DESARROLLO',code:['const proyecto = { fase: "diseño", siguiente: "integración",','  avance_pct: 72, estado: "en preparación" };','console.table(proyecto);']}
+      ];
       let interactiveMode=false;
       let monitorTimer=null;
-      function put(line){const lines=body.textContent?body.textContent.split('\n'):[];lines.push(line);body.textContent=lines.slice(-MAX).join('\n')}
-      async function typeCmd(command){if(interactiveMode)return false;put('root@dc-linux:~# '+command);await sleep(700);return !interactiveMode}
+      let outputLines=[];
+      function renderLines(lines,scrollToTop=false){
+        outputLines=lines.slice();
+        body.replaceChildren();
+        body.dataset.view='output';
+        for(const line of outputLines){
+          const row=document.createElement('span');
+          row.className='mini-term-line';
+          if(line.startsWith(PROMPT)){
+            const user=document.createElement('span');
+            user.className='mini-term-line-prompt-name';
+            user.textContent='dc-lablratory';
+            const path=document.createElement('span');
+            path.className='mini-term-line-prompt-path';
+            path.textContent=' ~$';
+            row.append(user,path,document.createTextNode(' '+line.slice(PROMPT.length)));
+          }else row.textContent=line;
+          body.appendChild(row);
+        }
+        body.scrollTop=scrollToTop?0:body.scrollHeight;
+      }
+      function put(line){renderLines([...outputLines,line].slice(-MAX))}
+      async function typeCmd(command){if(interactiveMode)return false;put(PROMPT+command);await sleep(700);return !interactiveMode}
       const bar=(percent,width)=>{const filled=Math.round(percent/100*width);return '['+'|'.repeat(filled)+' '.repeat(width-filled)+']'};
       const rnd=(min,max)=>Math.round(min+Math.random()*(max-min));
       function stopMonitor(){if(monitorTimer!==null){clearInterval(monitorTimer);monitorTimer=null}}
+      function getCards(){return [...document.querySelectorAll('.project-grid .project-card')]}
+      function cardName(card,index){return cardPrograms[index]?.short||card.querySelector('h3')?.textContent.trim()||card.querySelector('.tag')?.textContent.trim()||card.querySelector('img')?.alt||`PROYECTO ${index+1}`}
+      function showMenu(){
+        const cards=getCards();
+        const lines=[PROMPT+'menu','const proyectos = [',...cards.map((card,index)=>`  "${String(index+1).padStart(2,'0')} ${cardName(card,index)}",`),'];','console.table(proyectos);',`// Elige un número del 1 al ${cards.length}.`];
+        renderLines(lines,true);
+        body.dataset.view='menu';
+      }
+      function showCard(index){
+        const cards=getCards();
+        const card=cards[index-1];
+        if(!card){renderLines([PROMPT+String(index),'// Número fuera del menú. Escribe menu para ver las tarjetas.'],true);return}
+        const config=cardPrograms[index-1]||{code:[`const proyecto = { nombre: "${cardName(card,index-1)}", estado: "listo" };`,'console.table(proyecto);']};
+        const heading=card.querySelector('h3')?.textContent.trim()||config.short;
+        renderLines([PROMPT+String(index),`// ${heading} · MODULE REPORT`,...config.code,'// Para ver todas las tarjetas: menu'],true);
+      }
       async function fastfetch(){
         if(interactiveMode)return;
-        body.textContent='';
+        renderLines([]);
         if(!await typeCmd('fastfetch'))return;
         for(const line of [...logo,...specs]){if(interactiveMode)return;put(line);await sleep(300)}
         if(!interactiveMode)await sleep(2600)
       }
       async function htop(){
         if(interactiveMode)return;
-        body.textContent='';
+        renderLines([]);
         if(!await typeCmd('htop'))return;
         const end=Date.now()+8000;
         while(Date.now()<end&&!interactiveMode){
           const cpu=[rnd(20,80),rnd(10,70),rnd(15,60),rnd(5,50)];
-          body.textContent=['CPU00-23 '+bar(cpu[0],9)+' '+cpu[0]+'%','CPU24-47 '+bar(cpu[1],9)+' '+cpu[1]+'%','CPU48-71 '+bar(cpu[2],9)+' '+cpu[2]+'%','CPU72-95 '+bar(cpu[3],9)+' '+cpu[3]+'%','MEM 82G/512G DDR5 ECC','GPU RTX PRO 6000 · '+rnd(20,65)+'%','PID USER CPU% COMMAND','1042 root 12.0 dc-shell','1187 root  4.2 fastfetch'].join('\n');
+          renderLines(['CPU00-23 '+bar(cpu[0],9)+' '+cpu[0]+'%','CPU24-47 '+bar(cpu[1],9)+' '+cpu[1]+'%','CPU48-71 '+bar(cpu[2],9)+' '+cpu[2]+'%','CPU72-95 '+bar(cpu[3],9)+' '+cpu[3]+'%','MEM 82G/512G DDR5 ECC','GPU RTX PRO 6000 · '+rnd(20,65)+'%','PID USER CPU% COMMAND','1042 root 12.0 dc-shell','1187 root  4.2 fastfetch']);
           await sleep(900)
         }
       }
       async function scan(){
         if(interactiveMode)return;
-        body.textContent='';
+        renderLines([]);
         if(!await typeCmd('./dc-elm327 --scan'))return;
-        const messages=['[ok] Bluetooth SPP conectado','[rx] 010C RPM 1820','[rx] 010D VEL 42 km/h','[rx] 0105 TEMP 88 C','[ok] DTC: ninguno','[rx] 012F COMB 64 %','[ok] Datos en vivo activos'];
+        const messages=['[ok] Adaptador ELM327 · Bluetooth SPP activo','[rx] 010C RPM 1840','[rx] 010D VEL 68 km/h','[rx] 0105 TEMP 91 C','[ok] DTC: 0','[rx] 012F COMB 62 %','[ok] Flujo OBD-II activo'];
         for(const message of messages){if(interactiveMode)return;put(message);await sleep(620)}
         if(!interactiveMode)await sleep(2200)
       }
-      function showFastfetch(command){
-        stopMonitor();interactiveMode=true;
-        body.textContent=['root@dc-linux:~# '+command,...logo,...specs].join('\n')
-      }
+      function showFastfetch(command){stopMonitor();interactiveMode=true;renderLines([PROMPT+command,...logo,...specs])}
       function startMonitor(command){
         stopMonitor();interactiveMode=true;
-        function render(){
+        function update(){
           const cpu=Array.from({length:4},()=>rnd(4,92));
           const average=Math.round(cpu.reduce((sum,value)=>sum+value,0)/cpu.length);
-          const label=command==='htop'?'HTOP · DATOS SIMULADOS':'DCMON · DATOS SIMULADOS';
-          body.textContent=['root@dc-linux:~# '+command,label,'CPU AVG '+bar(average,8)+' '+average+'%','CPU00-23 '+bar(cpu[0],8)+' '+cpu[0]+'%','CPU24-47 '+bar(cpu[1],8)+' '+cpu[1]+'%','CPU48-71 '+bar(cpu[2],8)+' '+cpu[2]+'%','CPU72-95 '+bar(cpu[3],8)+' '+cpu[3]+'%','MEM 82G/512G · GPU '+rnd(20,65)+'%','Actualizado '+new Date().toLocaleTimeString('es-MX',{hour12:false}),'help · exit'].join('\n')
+          const label=command==='htop'?'HTOP · SYSTEM MONITOR':'DCMON · PERFORMANCE';
+          renderLines([PROMPT+command,label,'CPU AVG '+bar(average,8)+' '+average+'%','CPU00-23 '+bar(cpu[0],8)+' '+cpu[0]+'%','CPU24-47 '+bar(cpu[1],8)+' '+cpu[1]+'%','CPU48-71 '+bar(cpu[2],8)+' '+cpu[2]+'%','CPU72-95 '+bar(cpu[3],8)+' '+cpu[3]+'%','MEM 82G/512G · GPU '+rnd(20,65)+'%','Actualizado '+new Date().toLocaleTimeString('es-MX',{hour12:false}),'help · menu · exit']);
         }
-        render();monitorTimer=setInterval(render,1000)
+        update();monitorTimer=setInterval(update,1000)
       }
       function runCommand(raw){
         const command=raw.trim().toLowerCase();
         if(!command)return;
         interactiveMode=true;stopMonitor();
+        if(/^\d+$/.test(command)){showCard(Number(command));return}
+        if(command==='menu'){showMenu();return}
         if(command==='fastfetch'||command==='neofetch'){showFastfetch(command);return}
         if(command==='htop'||command==='top'||command==='dcmon'){startMonitor(command);return}
-        if(command==='help'||command==='?'){body.textContent=['root@dc-linux:~# help','Comandos disponibles:','fastfetch · neofetch','htop · top · dcmon','whoami · uname -a','clear · exit','CPU/GPU: uso simulado en vivo'].join('\n');return}
-        if(command==='whoami'){body.textContent='root@dc-linux:~# whoami\nroot';return}
-        if(command==='uname -a'){body.textContent='root@dc-linux:~# uname -a\nLinux dc-linux 6.12.0-amd64 x86_64 GNU/Linux';return}
-        if(command==='clear'){body.textContent='';return}
-        if(command==='exit'){body.textContent='root@dc-linux:~# exit\nTerminal demo pausada. Recarga para reanudar la animación.';return}
-        body.textContent='root@dc-linux:~# '+command+'\nComando no disponible. Escribe help.'
+        if(command==='help'||command==='?'){renderLines([PROMPT+'help','Comandos disponibles:','fastfetch · neofetch','htop · top · dcmon','whoami · uname -a','menu · ver todas las tarjetas','1–24 · ejecutar la tarjeta elegida','clear · exit','CPU/GPU · htop · dcmon · monitor']);return}
+        if(command==='whoami'){renderLines([PROMPT+'whoami','root']);return}
+        if(command==='uname -a'){renderLines([PROMPT+'uname -a','Linux dc-linux 6.12.0-amd64 x86_64 GNU/Linux']);return}
+        if(command==='clear'){renderLines([]);return}
+        if(command==='exit'){renderLines([PROMPT+'exit','Terminal pausada. Recarga para iniciar de nuevo.']);return}
+        renderLines([PROMPT+command,'Comando no disponible. Escribe help o menu.']);
       }
       if(form&&input)form.addEventListener('submit',event=>{event.preventDefault();const command=input.value;input.value='';runCommand(command)});
-      if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){showFastfetch('fastfetch');return}
-      while(!interactiveMode){await fastfetch();if(interactiveMode)return;await htop();if(interactiveMode)return;await scan()}
+      showMenu();
     })();
     (async function(){const cnt=document.getElementById('projects-count');if(!cnt)return;const sleep=ms=>new Promise(r=>setTimeout(r,ms));const show=n=>cnt.textContent=String(n).padStart(2,'0');
     while(true){for(let n=9;n<=23;n++){show(n);await sleep(1100)}await sleep(10000);for(let n=23;n>=9;n--){show(n);await sleep(90)}await sleep(600)}})();
