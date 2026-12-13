@@ -745,15 +745,20 @@ section[id] {
 
 @media (min-width: 981px) {
   .site-header .nav > .nav-icon-link[href="https://dcg0.github.io/Escritorio-DC/"]{order:1}
-  .site-header .nav > .nav-icon-link[href="DC_Laboratorio_ideas_que_se_vuelven_sistema.pptx"]{order:2}
-  .site-header .nav > .nav-icon-link[href="#descargas"]{order:3}
-  .site-header .nav > .nav-icon-link[href="#proyectos"]{order:4}
-  .site-header .nav > .nav-icon-link[href="DC_Laboratorio_ideas_que_se_vuelven_sistema.pdf"]{order:5}
-  .site-header .nav > .nav-icon-link[href="#servicios"]{order:6}
+  .site-header .nav > .nav-icon-link[href="#descargas"]{order:2}
+  .site-header .nav > .nav-icon-link[href="DC_Laboratorio_ideas_que_se_vuelven_sistema.pptx"]{order:3}
+  .site-header .nav > .nav-icon-link[href="DC_Laboratorio_ideas_que_se_vuelven_sistema.pdf"]{order:4}
+  .site-header .nav > .nav-icon-link[href="#servicios"]{order:5}
+  .site-header .nav > .nav-icon-link[href="#proyectos"]{order:6}
   .site-header .nav > .nav-icon-link[href="https://share.google/3XJjNepVyFeXvtr6F"]{order:7}
   .site-header .nav > .nav-icon-link[href="#contacto"]{order:8}
   .site-header .nav > .qr-nav-wrap{order:9}
   .site-header .nav > .github-image-button{order:10}
+  .site-header .nav > .nav-icon-link[href="dcos.html"]{order:11}
+}
+
+@media (max-width: 980px) {
+  .site-header .nav > .nav-icon-link[href="dcos.html"]{display:none !important}
 }
 
 @media(max-width:720px){
