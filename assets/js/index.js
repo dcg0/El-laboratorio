@@ -142,7 +142,8 @@ let tick=0;setInterval(()=>{tick++;const latValue=(25.6866+(48-cur.y)*0.0009).to
           const content=card.querySelector('.project-content');
           const firstLink=card.querySelector('.project-content a.project-link[href]');
           if(!content||!firstLink||firstLink.getAttribute('href').startsWith('#'))return;
-          const target=normalizeTarget(new URL(firstLink.getAttribute('href'),window.location.href).href);
+          const previewBase=window.location.hostname==='dcg0.github.io'?window.location.href:'https://dcg0.github.io/El-laboratorio/';
+          const target=normalizeTarget(new URL(firstLink.getAttribute('href'),previewBase).href);
           const item=byTarget.get(target);
           if(!item||content.querySelector('.project-qr-download'))return;
           const wrap=document.createElement('div');
@@ -217,4 +218,48 @@ let tick=0;setInterval(()=>{tick++;const latValue=(25.6866+(48-cur.y)*0.0009).to
       menu.addEventListener('click',event=>event.stopPropagation());
       document.addEventListener('click',()=>{if(!menu.hidden)closeMenu()});
       document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!menu.hidden)closeMenu()});
+    })();
+    (function(){
+      const selector=document.getElementById('music-selector');
+      if(!selector)return;
+      const tracks=[...selector.querySelectorAll('[data-music-track]')];
+      const main=document.getElementById('play-main');
+      const audio=document.getElementById('musica-fondo');
+      const counter=selector.querySelector('.music-selector-count b');
+      const sources={original:'lucy-electronic-original.mp3','space-city':'assets/audio/space-city.mp3','cool-city':'assets/audio/cool-city.mp3'};
+      let selected='original';
+      if(!tracks.length||!main||!audio)return;
+      function syncTrack(){
+        const index=tracks.findIndex(button=>button.dataset.musicTrack===selected);
+        if(counter)counter.textContent=String(index+1).padStart(2,'0');
+        tracks.forEach(button=>{
+          const active=button.dataset.musicTrack===selected;
+          const playing=active&&!audio.paused;
+          const title=button.querySelector('.music-selector-copy strong')?.textContent.trim()||'pista';
+          button.classList.toggle('is-playing',playing);
+          button.setAttribute('aria-pressed',String(active));
+          button.setAttribute('aria-label',(playing?'Pausar ':'Reproducir ')+title);
+          const credit=button.dataset.trackCredit||'Pista original';
+          const state=button.querySelector('.music-selector-state');
+          const control=button.querySelector('.music-selector-control');
+          if(state)state.textContent=playing?(button.dataset.musicTrack==='original'?'En reproducción':'En reproducción · '+credit.replace('CC0 · ','')):credit;
+          if(control)control.textContent=playing?'Ⅱ':'▶';
+        });
+      }
+      tracks.forEach(button=>button.addEventListener('click',()=>{
+        const id=button.dataset.musicTrack;
+        if(!sources[id])return;
+        if(id!==selected){
+          selected=id;
+          audio.src=sources[id];
+          audio.load();
+          audio.play().catch(()=>{});
+        }else if(audio.paused)audio.play().catch(()=>{});
+        else audio.pause();
+        syncTrack();
+      }));
+      audio.addEventListener('play',syncTrack);
+      audio.addEventListener('pause',syncTrack);
+      audio.addEventListener('ended',syncTrack);
+      syncTrack();
     })();

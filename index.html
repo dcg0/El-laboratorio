@@ -256,9 +256,12 @@
 </style>
 <link rel="stylesheet" href="assets/css/project-card-expand.css">
 <style>.apk-download-link{animation:apkRemasterBlink 1s steps(2,start) infinite;}@keyframes apkRemasterBlink{0%,100%{opacity:.45}50%{opacity:1;text-shadow:0 0 12px currentColor}}</style><style>
-@keyframes dcvswizz-link-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-.game-card .game-card-actions .project-link { animation: dcvswizz-link-blink 1s steps(1, end) infinite; }
-@media (prefers-reduced-motion: reduce) { .game-card .game-card-actions .project-link { animation: none; } }
+.game-card .card-status-badge { display: none; }
+@media (min-width: 981px) { .game-card .game-card-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.game-card .dcvswizz-production-mobile-download, .game-card .dcvswizz-production-mobile-note { display: none; } @media (max-width: 980px) { .game-card .card-status-badge { display: flex; } .game-card .apk-release-badge, .game-card .dcvswizz-release-download, .game-card .dcvswizz-release-page { display: none; } .game-card .dcvswizz-production-mobile-download { display: inline-flex; } .game-card .dcvswizz-macaly-page { display: inline-flex; } .game-card .dcvswizz-production-mobile-note { display: block; } .game-card .project-qr-download { display: block; } }
+@keyframes dcvswizz-accent-blink { 0%, 49% { background-color: #ff9a3c; box-shadow: 0 0 7px #ff9a3c; } 50%, 100% { background-color: #ffd166; box-shadow: 0 0 10px #ffd166; } }
+.game-card .game-card-actions .dcvswizz-download-accent { display: inline-block; flex: 0 0 7px; width: 7px; height: 7px; border-radius: 50%; background-color: #ff9a3c; box-shadow: 0 0 7px #ff9a3c; animation: dcvswizz-accent-blink 1s steps(1, end) infinite; }
+@media (prefers-reduced-motion: reduce) { .game-card .dcvswizz-download-accent { animation: none; } }
 </style>
 
 <link rel="stylesheet" href="assets/css/remaster-2026.css?v=20261210-spider-weld">
@@ -266,6 +269,98 @@
 <script defer src="assets/js/flying-bots.js"></script>
 <link rel="stylesheet" href="assets/css/cursor-bot.css">
 <script defer src="assets/js/cursor-bot.js"></script>
+<style>
+/* Ajustes solo para escritorio: el diseño móvil existente queda intacto. */
+@media (min-width: 981px) {
+  .shell {
+    width: min(92%, 1440px);
+  }
+
+  .hero {
+    min-height: 0;
+    align-items: start;
+    grid-template-columns: minmax(0, 1.03fr) minmax(0, .97fr);
+    gap: clamp(44px, 5vw, 82px);
+    padding: 68px 0 78px;
+  }
+
+  .section {
+    padding-block: clamp(84px, 7vw, 108px);
+  }
+
+  .section-head {
+    margin-bottom: 38px;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 1.4vw, 22px);
+  }
+
+  .project-grid > .project-card,
+  .project-grid > .project-card.featured,
+  .project-grid > .project-card:nth-child(-n+2) {
+    grid-column: span 1;
+    width: auto;
+  }
+
+  .project-grid > .project-card:nth-child(2) {
+    transform: none;
+  }
+
+  .project-grid > .project-card:nth-child(2):hover {
+    transform: translateY(-7px);
+  }
+}
+
+@media (min-width: 1440px) {
+  .project-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+</style>
+<style>
+/* Selector de tres pistas autorizado para escritorio y móvil. */
+.music-selector{display:none}
+
+  .music-selector-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .music-selector-heading-copy{display:grid;gap:4px}
+  .music-selector-heading-copy>span{color:#ffae57;font:500 8px 'DM Mono',monospace;letter-spacing:.15em;text-transform:uppercase}
+  .music-selector-heading h2{margin:0;color:#edf4fb;font:600 13px 'DM Mono',monospace;letter-spacing:.03em;text-transform:uppercase}
+  .music-selector-count{color:#8998a8;font:500 9px 'DM Mono',monospace;letter-spacing:.08em}
+  .music-selector-count b{color:#ff9a35;font-weight:500}
+  .music-selector-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .music-selector-track{position:relative;display:flex;min-width:0;min-height:131px;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:11px 7px 10px;border:1px solid #2c3948;border-radius:9px;background:linear-gradient(160deg,#121a23,#090c12);color:#edf4fb;text-align:center;cursor:pointer;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease}
+  .music-selector-track:hover:not(:disabled){transform:translateY(-2px);border-color:#ff8a00;box-shadow:0 7px 20px #0007,0 0 16px #ff8a001e}
+  .music-selector-track:focus-visible{outline:2px solid #ffad59;outline-offset:3px}
+  .music-selector-track[aria-pressed="true"]{border-color:#ff8a00;background:linear-gradient(160deg,#1c1a17,#0d0e13);box-shadow:inset 0 0 18px #ff8a0010,0 0 17px #ff8a001c}
+  .music-selector-art{position:relative;display:block;width:52px;height:52px;flex:0 0 auto;overflow:hidden;border:1px solid #ff8a00;border-radius:50%;background:repeating-radial-gradient(circle at center,#292a30 0 2px,#101116 3px 5px);box-shadow:inset 0 0 13px #000,0 0 12px #ff8a0028}
+  .music-selector-art::before{position:absolute;inset:7px;border-radius:50%;background:url("icono-rola-naranja.png") center/cover no-repeat;box-shadow:0 0 8px #ff8a0055;content:""}
+  .music-selector-art::after{position:absolute;top:50%;left:50%;width:4px;height:4px;border:1px solid #fff9;border-radius:50%;background:#111;content:"";transform:translate(-50%,-50%)}
+  .music-selector-copy{display:grid;min-width:0;gap:4px}
+  .music-selector-copy strong{display:-webkit-box;overflow:hidden;min-height:2.5em;color:#ecf4fb;font:600 10px/1.3 'DM Mono',monospace;letter-spacing:.025em;text-overflow:ellipsis;text-transform:uppercase;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+  .music-selector-copy small{color:#94a2b1;font:500 8px/1.35 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+  .music-selector-control{position:absolute;top:8px;right:8px;color:#8e9cac;font:500 10px 'DM Mono',monospace}
+  .music-selector-track[aria-pressed="true"] .music-selector-control,.music-selector-track[aria-pressed="true"] .music-selector-copy small{color:#ffac55}
+  .music-selector-track.is-playing .music-selector-art{animation:musicSelectorDiscSpin 7s linear infinite}
+  .music-selector-track:disabled{border-style:dashed;opacity:.72;cursor:not-allowed}
+  .music-selector-track:disabled .music-selector-copy small{color:#8a94a1}
+  @keyframes musicSelectorDiscSpin{to{transform:rotate(360deg)}}
+
+@media (min-width:981px){
+  .hero-music{display:none}
+  .music-selector{display:block;width:min(100%,680px);margin-top:22px;padding:15px;border:1px solid #29394b;border-radius:12px;background:linear-gradient(145deg,#0d1721,#100e13 70%);box-shadow:0 12px 34px #0007,0 0 24px #ff8a0010}
+}
+@media (max-width:980px){
+  .music-selector{display:block;width:min(100%,680px);margin-top:14px;padding:12px;border:1px solid #29394b;border-radius:12px;background:linear-gradient(145deg,#0d1721,#100e13 70%);box-shadow:0 12px 34px #0007,0 0 24px #ff8a0010}
+  .music-selector-list{gap:6px}
+  .music-selector-track{min-height:116px;gap:6px;padding:9px 4px}
+  .music-selector-art{width:44px;height:44px}
+  .music-selector-copy strong{font-size:9px}
+  .music-selector-copy small{font-size:7px}
+}
+@media (prefers-reduced-motion:reduce){.music-selector-track.is-playing .music-selector-art{animation:none}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -277,7 +372,7 @@
 </header>
 <main id="contenido">
 <section class="hero shell">
-<div class="hero-copy reveal"><p class="eyebrow"><i></i> DC LABORATORY / DIGITAL WORKSHOP</p><h1>Ideas que<br/><span>se vuelven</span><br/>sistema.</h1><p>Software, telemetría, automatización e inteligencia aplicada para convertir problemas complejos en herramientas que funcionan.</p><div class="actions"><a class="btn btn-primary" href="#proyectos">Explorar proyectos <span>↓</span></a><a class="btn btn-ghost" href="#contacto">Hablar con DC <span>↗</span></a></div><div class="hero-music" id="hero-music"><button aria-label="Reproducir música de Lucy en SoundCloud" aria-pressed="false" class="music-play" id="play-main" type="button"><img alt="" class="music-play-image" decoding="async" height="1079" src="icono-rola-naranja.png" width="1077"/></button><div class="music-copy"><strong>Lucy electronic original</strong><span>DC Laboratory · pista original</span></div><div aria-hidden="true" class="music-bars"><i></i><i></i><i></i><i></i><i></i></div></div><div class="mini-term" role="region" aria-label="Terminal interactiva simulada DC Linux OS"><div class="mini-term-bar"><i></i><i></i><i></i><span>root@dc-linux: ~</span></div><pre id="mini-term-body" aria-label="Salida de la terminal simulada"></pre><form class="mini-term-input" id="mini-term-form" autocomplete="off" spellcheck="false"><label for="mini-term-command">root:$</label><input id="mini-term-command" name="command" type="text" maxlength="48" placeholder="help" autocomplete="off" spellcheck="false" aria-label="Comando de terminal; escribe help para ver opciones"/><button type="submit" aria-label="Ejecutar comando">↵</button></form></div><div class="hero-meta"><span><i class="pulse"></i> Activo / 2026</span><span>Open source</span><span>Hecho en México</span></div></div>
+<div class="hero-copy reveal"><p class="eyebrow"><i></i> DC LABORATORY / DIGITAL WORKSHOP</p><h1>Ideas que<br/><span>se vuelven</span><br/>sistema.</h1><p>Software, telemetría, automatización e inteligencia aplicada para convertir problemas complejos en herramientas que funcionan.</p><div class="actions"><a class="btn btn-primary" href="#proyectos">Explorar proyectos <span>↓</span></a><a class="btn btn-ghost" href="#contacto">Hablar con DC <span>↗</span></a></div><div class="hero-music" id="hero-music"><button aria-label="Reproducir música de Lucy en SoundCloud" aria-pressed="false" class="music-play" id="play-main" type="button"><img alt="" class="music-play-image" decoding="async" height="1079" src="icono-rola-naranja.png" width="1077"/></button><div class="music-copy"><strong>Lucy electronic original</strong><span>DC Laboratory · pista original</span></div><div aria-hidden="true" class="music-bars"><i></i><i></i><i></i><i></i><i></i></div></div><div class="music-selector" id="music-selector" role="group" aria-labelledby="music-selector-title"><div class="music-selector-heading"><div class="music-selector-heading-copy"><span>Lucy · sonido del laboratorio</span><h2 id="music-selector-title">Elige una pista</h2></div><span class="music-selector-count"><b>01</b> / 03</span></div><div class="music-selector-list"><button aria-label="Reproducir Lucy electronic original" aria-pressed="true" class="music-selector-track" data-music-track="original" id="music-selector-original" type="button"><span aria-hidden="true" class="music-selector-art"></span><span class="music-selector-copy"><strong>Lucy electronic original</strong><small class="music-selector-state">Pista original</small></span><span aria-hidden="true" class="music-selector-control">▶</span></button><button aria-label="Reproducir Space City" aria-pressed="false" class="music-selector-track" data-music-track="space-city" data-track-credit="CC0 · MintoDog" id="music-selector-space-city" title="CC0 1.0 · MintoDog" type="button"><span aria-hidden="true" class="music-selector-art"></span><span class="music-selector-copy"><strong>Space City</strong><small class="music-selector-state">CC0 · MintoDog</small></span><span aria-hidden="true" class="music-selector-control">▶</span></button><button aria-label="Reproducir Cool City" aria-pressed="false" class="music-selector-track" data-music-track="cool-city" data-track-credit="CC0 · MintoDog" id="music-selector-cool-city" title="CC0 1.0 · MintoDog" type="button"><span aria-hidden="true" class="music-selector-art"></span><span class="music-selector-copy"><strong>Cool City</strong><small class="music-selector-state">CC0 · MintoDog</small></span><span aria-hidden="true" class="music-selector-control">▶</span></button></div></div><div class="mini-term" role="region" aria-label="Terminal interactiva simulada DC Linux OS"><div class="mini-term-bar"><i></i><i></i><i></i><span>root@dc-linux: ~</span></div><pre id="mini-term-body" aria-label="Salida de la terminal simulada"></pre><form class="mini-term-input" id="mini-term-form" autocomplete="off" spellcheck="false"><label for="mini-term-command">root:$</label><input id="mini-term-command" name="command" type="text" maxlength="48" placeholder="help" autocomplete="off" spellcheck="false" aria-label="Comando de terminal; escribe help para ver opciones"/><button type="submit" aria-label="Ejecutar comando">↵</button></form></div><div class="hero-meta"><span><i class="pulse"></i> Activo / 2026</span><span>Open source</span><span>Hecho en México</span></div></div>
 <div aria-label="Panel visual de proyectos DC Laboratory" class="hero-card reveal"><div class="hero-chrome"><span>DC / SYSTEM OVERVIEW</span><b></b></div><a class="hero-workshop-link" href="https://dcg0.github.io/taller3d/" aria-label="Entrar al taller 3D de DC Laboratory"><picture class="webp-picture"><source type="image/webp" srcset="logo-cover-480.webp 480w, logo-cover-800.webp 800w, logo-cover.webp 1080w" sizes="(max-width: 600px) 92vw, (max-width: 1000px) 60vw, 45vw"><img alt="Logotipo de DC Laboratory usado como portada principal de El Laboratorio" decoding="async" fetchpriority="high" height="1008" loading="eager" src="logo.png" width="1080"/></picture></a><div class="chip chip-top"><small>PROJECTS ONLINE</small><strong id="projects-count">09</strong><em>+2 en desarrollo</em></div><div class="chip chip-bottom"><small>BUILD STATUS</small><strong><i class="pulse"></i> READY</strong></div></div>
 </section>
 <section aria-label="Resumen de DC Laboratory" class="stats shell"><div class="stat"><b>01</b><span>Software a medida</span></div><div class="stat"><b>02</b><span>Automotriz / ECU</span></div><div class="stat"><b>03</b><span>IA y automatización</span></div><div class="stat"><b>04</b><span>Web · móvil · desktop</span></div></section>
@@ -302,7 +397,7 @@
 <article class="project-card reveal tone-purple"><img alt="DCos plataforma de datos" class="project-image" decoding="async" height="1440" loading="lazy" src="dcos-hero.png" width="2560"/><div class="project-content"><span class="tag tag-purple">INFRASTRUCTURE</span><h3>DCos</h3><p>Orquestación y gestión de centros de datos, despliegue y monitoreo centralizado.</p><a class="project-link" href="https://dcg0.github.io/DC-laboratory/dcos.html">Abrir página del producto <span>↗</span></a><a class="project-link" href="https://dcos.io" target="_blank" rel="noopener noreferrer">Documentación oficial <span>↗</span></a><a class="project-link" href="https://github.com/dcos/dcos" target="_blank" rel="noopener noreferrer">Repositorio GitHub <span>↗</span></a><div class="repo-badges" aria-label="Insignia del repositorio GitHub"><a class="repo-badge" href="https://github.com/dcos/dcos" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/GitHub-dcos%2Fdcos-181717?style=flat-square&logo=github&logoColor=white" alt="Repositorio GitHub: dcos/dcos" loading="lazy" height="20"></a></div></div></article>
 <article class="project-card reveal tone-purple"><picture class="webp-picture"><source type="image/webp" srcset="lucy.optimized-480.webp 480w, lucy.optimized-800.webp 800w, lucy.optimized-1280.webp 1280w" sizes="(max-width: 600px) 92vw, (max-width: 1000px) 60vw, 45vw"><img alt="LUCY inteligencia artificial" class="project-image" decoding="async" height="948" loading="lazy" src="lucy.png" width="1659"/></picture><div class="project-content"><span class="tag tag-purple">ARTIFICIAL INTELLIGENCE</span><h3>LUCY</h3><p>IA híbrida para organización, comunicación, soporte y soluciones online u offline.</p><a class="project-link" href="https://dcg62572-svg.github.io/lucy/" target="_blank" rel="noopener noreferrer">Abrir página del producto <span>↗</span></a><a class="project-link" href="https://zteze6039-hub.github.io/lucy/" target="_blank" rel="noopener noreferrer">Visitar página prototipo APK <span>↗</span></a></div></article>
 <article class="project-card reveal tone-orange"><img alt="3DC, crea tu impresora 3D" class="project-image" decoding="async" height="404" loading="lazy" src="3DC.jpg" width="720"/><div class="project-content"><span class="tag tag-green">MAKER / 3D</span><h3>3DC</h3><p>Crea tu propia impresora 3D y descubre el proyecto 3DC.</p><a class="project-link" href="https://dcg62572-svg.github.io/3DC/" target="_blank" rel="noopener noreferrer">Abrir página del proyecto <span>↗</span></a></div></article>
-<article class="project-card reveal tone-orange game-card"><img alt="DC vs Wizz" class="project-image" decoding="async" height="730" loading="lazy" src="dcvswizz-card-new.png?v=c77f753" width="1080"/><div class="project-content game-teaser-content"><div class="game-card-actions"><a class="project-link apk-download-link" href="https://github.com/dcg0/El-laboratorio/releases/download/v1.3.1-dc-vs-wizz-release/DCvsWizz.apk" download="DCvsWizz.apk" target="_blank" rel="noopener noreferrer">DC vs Wizz</a><a class="project-link" href="https://dc-vs-wiz.macaly.app/" target="_blank" rel="noopener noreferrer">Abrir la página con la app remasterizada</a></div><p class="game-apk-note" style="margin:4px 0 0;font-size:10px;line-height:1.35;color:#ffcf9f">v1.3.1 · Firma nueva: no actualiza instalaciones con otra firma. Instalación/ejecución en Android no verificada. SHA-256: <code style="overflow-wrap:anywhere;color:inherit">bf7644e5ec1ed7ab1466d866aecdf10e3f9b5a3d6a3366e04797eb8f9b4f91f6</code> · <a href="https://github.com/dcg0/El-laboratorio/releases/download/v1.3.1-dc-vs-wizz-release/DCvsWizz.apk.sha256" download="DCvsWizz.apk.sha256" target="_blank" rel="noopener noreferrer">checksum</a></p><div class="project-qr-download"><a href="assets/qrs/qr-20-DC-VS-WIZZ.png" download="DC-VS-WIZZ.png" aria-label="Descargar código QR de DC VS WIZZ como imagen" title="Descargar QR de DC VS WIZZ"><img src="assets/qrs/qr-20-DC-VS-WIZZ.png" alt="Código QR de DC VS WIZZ" loading="lazy" width="96" height="96"><span class="project-qr-copy"><strong>DC VS WIZZ</strong><span>Descarga el QR para compartir tu juego arcade.</span></span><b class="project-qr-arrow">↓</b></a></div></div></article><article class="project-card reveal tone-orange"><img alt="Portada de PoketGame, Laboratorio DC" class="project-image" decoding="async" height="505" loading="lazy" src="poketgame-cover.jpg" width="854"/><div class="project-content"><span class="tag">JUEGO · LABORATORIO DC</span><h3>POKETGAME</h3><p>Una experiencia de juego creada para el Laboratorio DC.</p><a class="project-link pocketgame-page-link" href="https://dcg0.github.io/Pocketgame/" target="_blank" rel="noopener noreferrer">ABRIR PÁGINA COMPLETA <span>↗</span></a><a class="project-link" href="https://poketgame.macaly.app" target="_blank" rel="noopener noreferrer">Abrir demo <span>↗</span></a><a class="project-link" href="https://github.com/dcg0/Poketgame/releases/download/v1.2.2/PoketGame-1.2.2.apk" target="_blank" rel="noopener noreferrer">Abrir juego PoketGame2 <span>↓</span></a></div></article>
+<article class="project-card reveal tone-orange game-card"><img alt="DC vs Wizz" class="project-image" decoding="async" height="730" loading="lazy" src="dcvswizz-card-new.png?v=c77f753" width="1080"/><div class="project-content game-teaser-content"><span class="apk-release-badge">Versión 1.3.1</span><div class="game-card-actions"><a class="project-link apk-download-link dcvswizz-production-mobile-download" href="https://github.com/dcg0/El-laboratorio/releases/download/v1.3.1-dc-vs-wizz-release/DCvsWizz.apk" download="DCvsWizz.apk" target="_blank" rel="noopener noreferrer">DC vs Wizz</a><a class="project-link dcvswizz-release-download" href="https://github.com/dcg0/El-laboratorio/releases/download/v1.3.1-dc-vs-wizz-release/DCvsWizz.apk" download="DCvsWizz.apk" target="_blank" rel="noopener noreferrer"><span class="dcvswizz-download-accent" aria-hidden="true"></span>Descargar APK Android</a><a class="project-link dcvswizz-release-page" href="https://github.com/dcg0/El-laboratorio/releases/tag/v1.3.1-dc-vs-wizz-release" target="_blank" rel="noopener noreferrer">Ver Release oficial</a><a class="project-link dcvswizz-macaly-page" href="https://dc-vs-wiz.macaly.app/" target="_blank" rel="noopener noreferrer">Abrir la página con la app remasterizada</a></div><p class="game-apk-note dcvswizz-production-mobile-note" style="margin:4px 0 0;font-size:10px;line-height:1.35;color:#ffcf9f">v1.3.1 · Firma nueva: no actualiza instalaciones con otra firma. Instalación/ejecución en Android no verificada. SHA-256: <code style="overflow-wrap:anywhere;color:inherit">bf7644e5ec1ed7ab1466d866aecdf10e3f9b5a3d6a3366e04797eb8f9b4f91f6</code> · <a href="https://github.com/dcg0/El-laboratorio/releases/download/v1.3.1-dc-vs-wizz-release/DCvsWizz.apk.sha256" download="DCvsWizz.apk.sha256" target="_blank" rel="noopener noreferrer">checksum</a></p><div class="project-qr-download"><a href="assets/qrs/qr-20-DC-VS-WIZZ.png" download="DC-VS-WIZZ.png" aria-label="Descargar código QR de DC VS WIZZ como imagen" title="Descargar QR de DC VS WIZZ"><img src="assets/qrs/qr-20-DC-VS-WIZZ.png" alt="Código QR de DC VS WIZZ" loading="lazy" width="96" height="96"><span class="project-qr-copy"><strong>DC VS WIZZ</strong><span>Descarga el QR para compartir tu juego arcade.</span></span><b class="project-qr-arrow">↓</b></a></div></div></article><article class="project-card reveal tone-orange"><img alt="Portada de PoketGame, Laboratorio DC" class="project-image" decoding="async" height="505" loading="lazy" src="poketgame-cover.jpg" width="854"/><div class="project-content"><span class="tag">JUEGO · LABORATORIO DC</span><h3>POKETGAME</h3><p>Una experiencia de juego creada para el Laboratorio DC.</p><a class="project-link pocketgame-page-link" href="https://dcg0.github.io/Pocketgame/" target="_blank" rel="noopener noreferrer">ABRIR PÁGINA COMPLETA <span>↗</span></a><a class="project-link" href="https://poketgame.macaly.app" target="_blank" rel="noopener noreferrer">Abrir demo <span>↗</span></a><a class="project-link" href="https://github.com/dcg0/Poketgame/releases/download/v1.2.2/PoketGame-1.2.2.apk" target="_blank" rel="noopener noreferrer">Abrir juego PoketGame2 <span>↓</span></a></div></article>
 <article class="project-card tone-purple reveal"><picture class="webp-picture"><img alt="PLANeT-DC, globo terrestre visto desde órbita" class="project-image" decoding="async" height="1440" loading="lazy" src="planet-dc-hero.png" width="2560"/></picture><div class="project-content"><span class="tag tag-purple">GEO · EARTH VIEW</span><h3>PLANeT-DC</h3><p>Exploración visual del planeta con una experiencia tipo globo terrestre, inspirada en mapas globales y observación de la Tierra desde el espacio.</p><a class="project-link" href="https://github.com/dcg022dc-prog/ojoDC" target="_blank" rel="noopener noreferrer">Abrir repositorio <span>↗</span></a><div class="repo-badges" aria-label="Insignia del repositorio GitHub"><a class="repo-badge" href="https://github.com/dcg022dc-prog/ojoDC" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/GitHub-dcg022dc--prog%2FojoDC-181717?style=flat-square&logo=github&logoColor=white" alt="Repositorio GitHub: dcg022dc-prog/ojoDC" loading="lazy" height="20"></a></div></div></article><article class="project-card reveal tone-blue dcnconect-card"><img alt="DCNConect, comunicación serial CNC Fadal" class="project-image" decoding="async" height="639" loading="lazy" src="assets/dcnconect-cover.png" width="1080"/><div class="project-content"><span class="tag">CNC · COMUNICACIÓN SERIAL</span><h3>DCNConect</h3><p>Herramienta de comunicación serial para máquinas CNC Fadal y soluciones de control del Laboratorio DC.</p><div class="dcnconect-actions"><a class="project-link" href="https://dcg0.github.io/DCNConect/" target="_blank" rel="noopener noreferrer">Abrir página <span>↗</span></a><a class="project-link" href="https://dcg0.github.io/DCNConect/" target="_blank" rel="noopener noreferrer">Descarga <span>↓</span></a></div><div class="project-qr-download"><a href="assets/qrs/qr-23-DCNConect.png" download="DCNConect.png" aria-label="Descargar código QR de DCNConect como imagen" title="Descargar QR de DCNConect"><img src="assets/qrs/qr-23-DCNConect.png" alt="Código QR de DCNConect" loading="lazy" width="96" height="96"><span class="project-qr-copy"><strong>DCNConect</strong><span>Descarga el QR para compartir tu herramienta CNC.</span></span><b class="project-qr-arrow">↓</b></a></div></div></article><article class="project-card tone-black reveal upcoming-card"><a aria-label="Abrir enlace" class="upcoming-visual" href="https://mmesudo.github.io/agentedclucy/" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">?</span></a><div class="project-content"><span class="tag">EN DESARROLLO</span><h3>¿PRÓXIMAMENTE?</h3><p>Una nueva iniciativa de DC Laboratory está en preparación. Pronto compartiremos más detalles.</p><a class="project-link" href="#contacto">Mantente al tanto<span>↗</span></a></div></article>
 </div>
 <p id="project-card-expand-help" class="project-card-hint"><strong>Interacción:</strong> doble clic o doble toque en una tarjeta para ampliarla. Haz clic fuera o pulsa Esc para cerrarla.</p>

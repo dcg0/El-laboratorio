@@ -15,6 +15,8 @@
     'assets/flying-bots/robot-small-a.png',
     'assets/flying-bots/robot-small-b.png',
   ];
+  const desktopMedia = window.matchMedia('(min-width: 981px)');
+  const isDesktop = () => desktopMedia.matches;
   const qrClearance = 12;
   const botSafeHalfSize = 22;
   const interactiveSelector = 'a, button, input, select, textarea, summary, [role="button"], [tabindex]:not([tabindex="-1"])';
@@ -65,23 +67,38 @@
     }
     return { x: rect.left + rect.width / 2, y: rect.top + Math.min(rect.height * .2, 48) };
   };
+  const scheduleGuardCheck = (check) => isDesktop()
+    ? { type: 'timeout', id: window.setTimeout(() => check(window.performance.now()), 100) }
+    : { type: 'frame', id: window.requestAnimationFrame(check) };
+  const cancelGuardCheck = (scheduled) => {
+    if (!scheduled) return;
+    if (scheduled.type === 'timeout') window.clearTimeout(scheduled.id);
+    else window.cancelAnimationFrame(scheduled.id);
+  };
   function keepQrCodesClear(bot) {
-    let frame = 0;
-    const check = () => {
-      const botRect = bot.getBoundingClientRect();
-      const overlapsQr = Array.from(qrImages()).some((image) => {
-        const qrRect = image.getBoundingClientRect();
-        return qrRect.width && qrRect.height
-          && botRect.right > qrRect.left - qrClearance
-          && botRect.left < qrRect.right + qrClearance
-          && botRect.bottom > qrRect.top - qrClearance
-          && botRect.top < qrRect.bottom + qrClearance;
-      });
-      bot.style.visibility = overlapsQr ? 'hidden' : 'visible';
-      frame = window.requestAnimationFrame(check);
+    let scheduled = null;
+    let lastCheck = -Infinity;
+    const check = (now) => {
+      // En escritorio basta una comprobación frecuente; móvil conserva cada frame.
+      if (!isDesktop() || now - lastCheck >= 100) {
+        lastCheck = now;
+        const botRect = bot.getBoundingClientRect();
+        // El margen extra oculta el robot antes de alcanzar un QR entre comprobaciones.
+        const clearance = isDesktop() ? 200 : qrClearance;
+        const overlapsQr = Array.from(qrImages()).some((image) => {
+          const qrRect = image.getBoundingClientRect();
+          return qrRect.width && qrRect.height
+            && botRect.right > qrRect.left - clearance
+            && botRect.left < qrRect.right + clearance
+            && botRect.bottom > qrRect.top - clearance
+            && botRect.top < qrRect.bottom + clearance;
+        });
+        bot.style.visibility = overlapsQr ? 'hidden' : 'visible';
+      }
+      scheduled = scheduleGuardCheck(check);
     };
-    check();
-    return () => window.cancelAnimationFrame(frame);
+    check(0);
+    return () => cancelGuardCheck(scheduled);
   }
   function smallBotCornerPoints(sideIndex) {
     const halfSize = 8;
@@ -120,7 +137,7 @@
     return [];
   }
   function keepSmallBotsClear(bot) {
-    let frame = 0;
+    let scheduled = null;
     let lastCheck = 0;
     const check = (now) => {
       if (now - lastCheck >= 80) {
@@ -147,10 +164,10 @@
         });
         bot.style.visibility = qrOverlap || contentOverlap ? 'hidden' : 'visible';
       }
-      frame = window.requestAnimationFrame(check);
+      scheduled = scheduleGuardCheck(check);
     };
     check(0);
-    return () => window.cancelAnimationFrame(frame);
+    return () => cancelGuardCheck(scheduled);
   }
   const isCardVisible = (card) => {
     const rect = card.getBoundingClientRect();
@@ -286,7 +303,7 @@
   }
 
   function keepCardWelderClear(bot) {
-    let frame = 0;
+    let scheduled = null;
     let lastCheck = 0;
     const check = (now) => {
       if (now - lastCheck >= 80) {
@@ -302,10 +319,10 @@
         });
         bot.style.visibility = qrOverlap ? 'hidden' : 'visible';
       }
-      frame = window.requestAnimationFrame(check);
+      scheduled = scheduleGuardCheck(check);
     };
     check(0);
-    return () => window.cancelAnimationFrame(frame);
+    return () => cancelGuardCheck(scheduled);
   }
 
   function cardPerimeterPoints(card) {
@@ -435,7 +452,9 @@
           rotation: current.rotation + randomBetween(-24, 24),
         };
         const distance = Math.hypot(point.x - current.x, point.y - current.y);
-        const travelTime = Math.min(1550, Math.max(850, distance * 1.35));
+        const travelTime = isDesktop()
+          ? Math.min(2400, Math.max(1300, distance * 2))
+          : Math.min(1550, Math.max(850, distance * 1.35));
         states.set(bot, await animateTransform(bot, current, target, travelTime, 'cubic-bezier(.22, .68, .2, 1)'));
 
         card.classList.remove('dc-bot-card-flash');
@@ -490,9 +509,10 @@
   }
 
   let cardWelderRunning = false;
+  let cardWelderTimer = 0;
 
   async function runCardWelderCycle() {
-    if (cardWelderRunning || !cards.length) return;
+    if (cardWelderRunning || !cards.length || isDesktop()) return;
     cardWelderRunning = true;
     const cardLayer = createCardWelderLayer();
     const welder = createBot(
@@ -509,7 +529,7 @@
       let state = null;
       let cardIndex = 0;
 
-      while (true) {
+      while (!isDesktop()) {
         await waitForVisiblePage();
         const card = cardIndex === 0 ? firstCard : lastCard;
         const points = cardPerimeterPoints(card);
@@ -538,11 +558,20 @@
       stopContentGuard();
       cardLayer.remove();
       cardWelderRunning = false;
-      window.setTimeout(runCardWelderCycle, 1200);
+      scheduleCardWelderCycle();
     }
   }
 
-  window.setTimeout(runCardWelderCycle, 1200);
+  function scheduleCardWelderCycle() {
+    if (isDesktop() || cardWelderRunning || cardWelderTimer) return;
+    cardWelderTimer = window.setTimeout(() => {
+      cardWelderTimer = 0;
+      runCardWelderCycle();
+    }, 1200);
+  }
+
+  scheduleCardWelderCycle();
+  window.addEventListener('resize', scheduleCardWelderCycle, { passive: true });
 
   let cycleRunning = false;
   let cycleTimer = 0;
@@ -603,11 +632,12 @@
       layer.className = 'dc-flying-bots-layer';
       layer.setAttribute('aria-hidden', 'true');
       const bots = visibleCards
-        ? botSources.map((source, index) => createBot(layer, source, 'dc-flying-bot', index))
+        ? (isDesktop() ? botSources.slice(0, 1) : botSources).map((source, index) => createBot(layer, source, 'dc-flying-bot', index))
         : [];
       const smallBotPlans = !visibleCards && (logoReady || titleVisible || qrVisible)
         ? smallBotSources.map((source, index) => ({ source, index, route: smallBotCornerPoints(index) }))
           .filter((plan) => plan.route.length)
+          .slice(0, isDesktop() ? 1 : smallBotSources.length)
         : [];
       const smallBots = smallBotPlans.map((plan) => createBot(
         layer,
