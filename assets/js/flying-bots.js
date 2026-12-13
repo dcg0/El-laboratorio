@@ -67,9 +67,8 @@
     }
     return { x: rect.left + rect.width / 2, y: rect.top + Math.min(rect.height * .2, 48) };
   };
-  const scheduleGuardCheck = (check) => isDesktop()
-    ? { type: 'timeout', id: window.setTimeout(() => check(window.performance.now()), 100) }
-    : { type: 'frame', id: window.requestAnimationFrame(check) };
+  const scheduleGuardCheck = (check) =>
+    ({ type: 'timeout', id: window.setTimeout(() => check(window.performance.now()), 100) });
   const cancelGuardCheck = (scheduled) => {
     if (!scheduled) return;
     if (scheduled.type === 'timeout') window.clearTimeout(scheduled.id);
@@ -79,12 +78,11 @@
     let scheduled = null;
     let lastCheck = -Infinity;
     const check = (now) => {
-      // En escritorio basta una comprobación frecuente; móvil conserva cada frame.
+      // El margen anticipa el movimiento entre comprobaciones sin tapar los QR.
       if (!isDesktop() || now - lastCheck >= 100) {
         lastCheck = now;
         const botRect = bot.getBoundingClientRect();
-        // El margen extra oculta el robot antes de alcanzar un QR entre comprobaciones.
-        const clearance = isDesktop() ? 200 : qrClearance;
+        const clearance = isDesktop() ? 200 : 150;
         const overlapsQr = Array.from(qrImages()).some((image) => {
           const qrRect = image.getBoundingClientRect();
           return qrRect.width && qrRect.height
@@ -143,13 +141,14 @@
       if (now - lastCheck >= 80) {
         lastCheck = now;
         const botRect = bot.getBoundingClientRect();
+        const clearance = isDesktop() ? qrClearance : 100;
         const qrOverlap = Array.from(qrImages()).some((image) => {
           const rect = image.getBoundingClientRect();
           return rect.width && rect.height
-            && botRect.right > rect.left - qrClearance
-            && botRect.left < rect.right + qrClearance
-            && botRect.bottom > rect.top - qrClearance
-            && botRect.top < rect.bottom + qrClearance;
+            && botRect.right > rect.left - clearance
+            && botRect.left < rect.right + clearance
+            && botRect.bottom > rect.top - clearance
+            && botRect.top < rect.bottom + clearance;
         });
         const contentOverlap = Array.from(document.querySelectorAll(
           `${interactiveSelector}, img, .project-card, .repair-weld-title`,
@@ -309,6 +308,12 @@
       if (now - lastCheck >= 80) {
         lastCheck = now;
         const botRect = bot.getBoundingClientRect();
+        if (document.hidden || botRect.bottom < -100 || botRect.top > window.innerHeight + 100
+          || botRect.right < -100 || botRect.left > window.innerWidth + 100) {
+          bot.style.visibility = 'hidden';
+          scheduled = scheduleGuardCheck(check);
+          return;
+        }
         const qrOverlap = Array.from(qrImages()).some((image) => {
           const rect = image.getBoundingClientRect();
           return rect.width && rect.height
@@ -679,7 +684,15 @@
     }
   }
 
-  window.addEventListener('scroll', requestCycleForVisibleRegion, { passive: true });
-  window.addEventListener('resize', requestCycleForVisibleRegion, { passive: true });
+  let regionCheckTimer = 0;
+  function queueRegionCheck() {
+    if (regionCheckTimer) return;
+    regionCheckTimer = window.setTimeout(() => {
+      regionCheckTimer = 0;
+      requestCycleForVisibleRegion();
+    }, 100);
+  }
+  window.addEventListener('scroll', queueRegionCheck, { passive: true });
+  window.addEventListener('resize', queueRegionCheck, { passive: true });
   scheduleCycle(1200);
 })();

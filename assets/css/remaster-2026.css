@@ -132,6 +132,12 @@ section[id] {
   box-shadow: 0 12px 34px rgba(0, 0, 0, .22);
 }
 
+/* Mantiene los efectos, sin animar secciones que no se ven. */
+.performance-paused,
+.performance-paused * {
+  animation-play-state: paused !important;
+}
+
 .project-grid .project-card:hover {
   border-color: rgba(0, 204, 255, .55);
   box-shadow: 0 20px 46px rgba(0, 0, 0, .35), 0 0 24px rgba(0, 204, 255, .07);
@@ -432,6 +438,7 @@ section[id] {
   letter-spacing:.1em;
 }
 .qr-menu-head span{color:#6cddff;font-size:8px}
+.qr-menu-close{display:none}
 .qr-menu-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .qr-menu-item,.qr-menu-all{
   display:flex;
@@ -461,6 +468,7 @@ section[id] {
 @media(max-width:720px){
   .qr-nav-wrap{display:block}
   .qr-download-menu{position:fixed;top:88px;right:12px;width:min(350px,calc(100vw - 24px));max-height:calc(100vh - 108px)}
+  .qr-menu-close{display:inline-flex;align-items:center;border:1px solid #2b8caf;border-radius:6px;background:#07121c;color:#dffaff;padding:4px 7px;font:700 9px 'DM Mono',monospace;cursor:pointer}
   .qr-menu-list{grid-template-columns:1fr 1fr}
 }
 
@@ -749,6 +757,12 @@ section[id] {
 
 /* Desktop Wizz: links stay still; only the colored dot animates. */
 @media (min-width: 981px) {
+  .game-card {
+    height: auto;
+    min-height: 0;
+    align-self: start;
+  }
+
   .game-card .game-card-actions .project-link {
     animation: none !important;
     opacity: 1 !important;
