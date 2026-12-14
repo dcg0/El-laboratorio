@@ -767,6 +767,15 @@ section[id] {
   .hero>.hero-copy{order:1}
 }
 
+@media (max-width: 980px) {
+  /* Evita que la capa decorativa de soldadura ensanche el viewport. */
+  .dc-card-welder-layer { max-width: 100vw; overflow: hidden !important; }
+}
+
+@media (min-width: 721px) and (max-width: 980px) {
+  .hero-card .chip-top { right: -18px; }
+}
+
 /* En escritorio conserva el pulso inicial de las tarjetas sin repetirlo indefinidamente. */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .project-card,
