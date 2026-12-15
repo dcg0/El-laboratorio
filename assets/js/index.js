@@ -68,6 +68,12 @@ syncMap()})();
       if(!body)return;
       const form=document.getElementById('mini-term-form');
       const input=document.getElementById('mini-term-command');
+      const menuPanel=document.createElement('div');
+      menuPanel.id='mini-term-menu';
+      menuPanel.className='mini-term-menu';
+      menuPanel.hidden=true;
+      menuPanel.setAttribute('aria-label','Menú de comandos y tarjetas del laboratorio');
+      body.before(menuPanel);
       const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
       const MAX=10;
       const PROMPT='dc-lablratory ~$ ';
@@ -92,9 +98,9 @@ syncMap()})();
         {short:'DCBOT',code:['const bot = { canal: "WhatsApp", comandos: 18,','  tareas: ["descargas", "stickers", "asistencia"],','  estado: "en línea" };','console.table(bot);']},
         {short:'DCos',code:['const cluster = { nodos: 3, despliegues_activos: 5,','  uso_cpu_pct: 28, estado: "operativo" };','console.table(cluster);']},
         {short:'LUCY',code:['const lucy = { idiomas: ["es", "en"], canales: ["chat",','  "voz"], memoria: "contextual", estado: "lista" };','console.table(lucy);']},
-        {short:'3DC',code:['const impresora = { ejes: 3, volumen_mm: "220×220×250",','  material: "PLA", boquilla_mm: 0.4, capa_mm: 0.2 };','console.table(impresora);']},
-        {short:'DC VS WIZZ',code:['const partida = { juego: "DC vs Wizz", ronda: 3,','  jugador: "DC", rival: "Wizz", marcador: "2 - 1" };','console.table(partida);']},
         {short:'POKETGAME',code:['const partida = { juego: "PoketGame", nivel: 8,','  energia: 92, combo: 17, mejor_tiempo_s: 42.8 };','console.table(partida);']},
+        {short:'DC VS WIZZ',code:['const partida = { juego: "DC vs Wizz", ronda: 3,','  jugador: "DC", rival: "Wizz", marcador: "2 - 1" };','console.table(partida);']},
+        {short:'3DC',code:['const impresora = { ejes: 3, volumen_mm: "220×220×250",','  material: "PLA", boquilla_mm: 0.4, capa_mm: 0.2 };','console.table(impresora);']},
         {short:'PLANeT-DC',code:['const planeta = { vista: "Tierra", capa: "relieve",','  zoom: 4, rotacion: "activa", satelites: 12 };','console.table(planeta);']},
         {short:'DCNConect',code:['const cnc = { equipo: "Fadal", enlace: "serial",','  baudrate: 9600, buffer_tx: 128, estado: "listo" };','console.table(cnc);']},
         {short:'EN DESARROLLO',code:['const proyecto = { fase: "diseño", siguiente: "integración",','  avance_pct: 72, estado: "en preparación" };','console.table(proyecto);']}
@@ -102,8 +108,12 @@ syncMap()})();
       let interactiveMode=false;
       let monitorTimer=null;
       let outputLines=[];
+      let selectedCardIndex=0;
+      let activeSelectedCard=null;
+      let selectedCardTimer=null;
       function renderLines(lines,scrollToTop=false){
         outputLines=lines.slice();
+        menuPanel.hidden=true;
         body.replaceChildren();
         body.dataset.view='output';
         for(const line of outputLines){
@@ -131,17 +141,80 @@ syncMap()})();
       function cardName(card,index){return cardPrograms[index]?.short||card.querySelector('h3')?.textContent.trim()||card.querySelector('.tag')?.textContent.trim()||card.querySelector('img')?.alt||`PROYECTO ${index+1}`}
       function showMenu(){
         const cards=getCards();
-        const lines=[PROMPT+'menu','const proyectos = [',...cards.map((card,index)=>`  "${String(index+1).padStart(2,'0')} ${cardName(card,index)}",`),'];','console.table(proyectos);',`// Elige un número del 1 al ${cards.length}.`];
-        renderLines(lines,true);
+        renderLines([],true);
         body.dataset.view='menu';
+        menuPanel.replaceChildren();
+        const head=document.createElement('div');
+        head.className='mini-term-menu-head';
+        const title=document.createElement('strong');
+        title.className='mini-term-menu-title';
+        title.textContent='MENU';
+        const count=document.createElement('span');
+        count.className='mini-term-menu-count';
+        count.textContent=`DC LAB · ${String(cards.length).padStart(2,'0')} TARJETAS`;
+        head.append(title,count);
+        menuPanel.append(head);
+        const grid=document.createElement('div');
+        grid.className='mini-term-menu-grid';
+        const addColumn=(label,detail='')=>{
+          const column=document.createElement('section');
+          column.className='mini-term-menu-column';
+          const heading=document.createElement('div');
+          heading.className='mini-term-menu-label';
+          const name=document.createElement('span');name.textContent=label;
+          const note=document.createElement('span');note.textContent=detail;
+          heading.append(name,note);
+          const list=document.createElement('div');list.className='mini-term-menu-scroll';
+          column.append(heading,list);grid.append(column);return list;
+        };
+        const commandList=addColumn('COMANDOS');
+        const commands=[['fastfetch','fastfetch'],['neofetch','neofetch'],['htop','htop'],['top','top'],['dcmon','dcmon'],['whoami','whoami'],['uname -a','uname -a'],['CPU/GPU','htop'],['monitor','monitor'],['help','help'],['clear','clear'],['exit','exit']];
+        commands.forEach(([label,command])=>{
+          const button=document.createElement('button');
+          button.type='button';button.className='mini-term-menu-item';button.textContent=label;
+          button.addEventListener('click',()=>runCommand(command));
+          commandList.append(button);
+        });
+        const cardList=addColumn('PÁGINAS / TARJETAS',`01–${String(cards.length).padStart(2,'0')}`);
+        cards.forEach((card,index)=>{
+          const name=cardName(card,index);
+          const button=document.createElement('button');
+          button.type='button';button.className='mini-term-menu-item mini-term-menu-item--card';
+          button.setAttribute('aria-label',`Abrir tarjeta ${index+1}: ${name}`);
+          button.title=`${String(index+1).padStart(2,'0')} · ${name}`;
+          const number=document.createElement('span');number.className='mini-term-menu-number';number.textContent=String(index+1).padStart(2,'0');
+          const label=document.createElement('span');label.className='mini-term-menu-name';label.textContent=name;
+          button.append(number,label);
+          button.addEventListener('click',()=>showCard(index+1));
+          cardList.append(button);
+        });
+        menuPanel.append(grid);
+        const hint=document.createElement('p');
+        hint.className='mini-term-menu-hint';
+        const hintRange=document.createElement('span');hintRange.textContent=`1–${cards.length}`;
+        hint.append(document.createTextNode('Elige una tarjeta o escribe '),hintRange,document.createTextNode(' · menu · help'));
+        menuPanel.append(hint);
+        menuPanel.hidden=false;
+      }
+      function navigateToCard(card,index){
+        if(activeSelectedCard)activeSelectedCard.classList.remove('terminal-selected');
+        activeSelectedCard=card;
+        selectedCardIndex=index;
+        card.classList.add('terminal-selected');
+        input?.blur();
+        const targetTop=card.getBoundingClientRect().top+window.scrollY-window.innerHeight/3;
+        window.scrollTo({top:Math.max(0,targetTop),behavior:'instant'});
+        window.clearTimeout(selectedCardTimer);
+        selectedCardTimer=window.setTimeout(()=>{card.classList.remove('terminal-selected');if(activeSelectedCard===card)activeSelectedCard=null},5000);
       }
       function showCard(index){
         const cards=getCards();
         const card=cards[index-1];
-        if(!card){renderLines([PROMPT+String(index),'// Número fuera del menú. Escribe menu para ver las tarjetas.'],true);return}
+        if(!card){renderLines([PROMPT+String(index),`// Número fuera del menú. Elige una tarjeta del 1 al ${cards.length}. Escribe menu para verlas.`],true);return}
         const config=cardPrograms[index-1]||{code:[`const proyecto = { nombre: "${cardName(card,index-1)}", estado: "listo" };`,'console.table(proyecto);']};
         const heading=card.querySelector('h3')?.textContent.trim()||config.short;
-        renderLines([PROMPT+String(index),`// ${heading} · MODULE REPORT`,...config.code,'// Para ver todas las tarjetas: menu'],true);
+        renderLines([PROMPT+String(index),`// ABRIENDO TARJETA ${String(index).padStart(2,'0')}/${cards.length} · ${heading}`,...config.code,'// menu · anterior · siguiente · help'],true);
+        navigateToCard(card,index);
       }
       async function fastfetch(){
         if(interactiveMode)return;
@@ -184,11 +257,17 @@ syncMap()})();
         const command=raw.trim().toLowerCase();
         if(!command)return;
         interactiveMode=true;stopMonitor();
+        const pageMatch=command.match(/^(?:ir(?:\s+a)?|pagina|página|page|tarjeta)\s+(\d+)$/);
+        if(pageMatch){showCard(Number(pageMatch[1]));return}
         if(/^\d+$/.test(command)){showCard(Number(command));return}
-        if(command==='menu'){showMenu();return}
+        if(command==='menu'||command==='tarjetas'||command==='proyectos'||command==='ver tarjetas'||command==='ver todas las tarjetas'){showMenu();return}
+        if(command==='siguiente'||command==='next'){const cards=getCards();showCard(selectedCardIndex?selectedCardIndex%cards.length+1:1);return}
+        if(command==='anterior'||command==='prev'||command==='previous'){const cards=getCards();showCard(selectedCardIndex?((selectedCardIndex-2+cards.length)%cards.length)+1:cards.length);return}
         if(command==='fastfetch'||command==='neofetch'){showFastfetch(command);return}
         if(command==='htop'||command==='top'||command==='dcmon'){startMonitor(command);return}
-        if(command==='help'||command==='?'){renderLines([PROMPT+'help','Comandos disponibles:','fastfetch · neofetch','htop · top · dcmon','whoami · uname -a','menu · ver todas las tarjetas','1–24 · ejecutar la tarjeta elegida','clear · exit','CPU/GPU · htop · dcmon · monitor']);return}
+        if(command==='monitor'){startMonitor('dcmon');return}
+        if(command==='cpu/gpu'||command==='cpu gpu'){startMonitor('htop');return}
+        if(command==='help'||command==='?'){const cards=getCards();renderLines([PROMPT+'help','Comandos disponibles:','fastfetch · neofetch · htop · top · dcmon','whoami · uname -a · CPU/GPU · monitor','menu · tarjetas · proyectos · ver todas las tarjetas',`1–${cards.length} · página 1 · tarjeta 1 · ir a 1`,'anterior · siguiente','clear · exit · help']);return}
         if(command==='whoami'){renderLines([PROMPT+'whoami','root']);return}
         if(command==='uname -a'){renderLines([PROMPT+'uname -a','Linux dc-linux 6.12.0-amd64 x86_64 GNU/Linux']);return}
         if(command==='clear'){renderLines([]);return}
@@ -196,6 +275,7 @@ syncMap()})();
         renderLines([PROMPT+command,'Comando no disponible. Escribe help o menu.']);
       }
       if(form&&input)form.addEventListener('submit',event=>{event.preventDefault();const command=input.value;input.value='';runCommand(command)});
+      menuPanel.addEventListener('keydown',event=>{if(event.key==='Escape'){input?.focus()}});
       showMenu();
     })();
     (async function(){const cnt=document.getElementById('projects-count');if(!cnt)return;const sleep=ms=>new Promise(r=>setTimeout(r,ms));const show=n=>cnt.textContent=String(n).padStart(2,'0');
