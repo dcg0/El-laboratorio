@@ -325,7 +325,7 @@ syncMap()})();
       const main=document.getElementById('play-main');
       const audio=document.getElementById('musica-fondo');
       const counter=selector.querySelector('.music-selector-count b');
-      const sources={original:'lucy-electronic-original.mp3','space-city':'assets/audio/space-city.mp3','cool-city':'assets/audio/cool-city.mp3'};
+      const sources={original:'lucy-electronic-original.mp3','space-city':'assets/audio/space-city.mp3','cool-city':'assets/audio/cool-city.mp3',refresh:'assets/audio/refresh.mp3',thejump:'assets/audio/thejump.mp3',flex:'assets/audio/flex.mp3'};
       let selected='original';
       if(!tracks.length||!main||!audio)return;
       function syncTrack(){
