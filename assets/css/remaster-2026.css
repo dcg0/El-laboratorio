@@ -644,6 +644,7 @@ section[id] {
 .site-header .nav{gap:clamp(8px,1.2vw,16px)}
 .site-header .nav .nav-icon-link,
 .site-header .nav .github-image-button,
+.site-header .nav .kaggle-image-button,
 .site-header .nav .qr-nav-button{
   display:inline-grid;
   place-items:center;
@@ -684,7 +685,8 @@ section[id] {
   white-space:nowrap;
   border:0;
 }
-.site-header .nav .github-image-button img{
+.site-header .nav .github-image-button img,
+.site-header .nav .kaggle-image-button img{
   display:block;
   width:42px;
   height:42px;
@@ -701,6 +703,8 @@ section[id] {
 .site-header .nav .nav-icon-link:focus-visible,
 .site-header .nav .github-image-button:hover,
 .site-header .nav .github-image-button:focus-visible,
+.site-header .nav .kaggle-image-button:hover,
+.site-header .nav .kaggle-image-button:focus-visible,
 .site-header .nav .qr-nav-button:hover,
 .site-header .nav .qr-nav-button:focus-visible{
   transform:translateY(-1px);
@@ -722,6 +726,7 @@ section[id] {
   }
   .site-header .nav .nav-icon-link,
   .site-header .nav .github-image-button,
+  .site-header .nav .kaggle-image-button,
   .site-header .nav .qr-nav-button{
     width:48px;
     height:48px;
@@ -739,8 +744,9 @@ section[id] {
   .site-header .nav.open > .nav-icon-link[href="#proyectos"]{order:6}
   .site-header .nav.open > .nav-icon-link[href="https://share.google/3XJjNepVyFeXvtr6F"]{order:7}
   .site-header .nav.open > .nav-icon-link[href="#contacto"]{order:8}
-  .site-header .nav.open > .qr-nav-wrap{order:9}
-  .site-header .nav.open > .github-image-button{order:10}
+  .site-header .nav.open > .github-image-button{order:9}
+  .site-header .nav.open > .kaggle-image-button{order:10}
+  .site-header .nav.open > .qr-nav-wrap{order:11}
 }
 
 @media (min-width: 721px) {
@@ -752,8 +758,9 @@ section[id] {
   .site-header .nav > .nav-icon-link[href="#proyectos"]{order:6}
   .site-header .nav > .nav-icon-link[href="https://share.google/3XJjNepVyFeXvtr6F"]{order:7}
   .site-header .nav > .nav-icon-link[href="#contacto"]{order:8}
-  .site-header .nav > .qr-nav-wrap{order:9}
-  .site-header .nav > .github-image-button{order:10}
+  .site-header .nav > .github-image-button{order:9}
+  .site-header .nav > .kaggle-image-button{order:10}
+  .site-header .nav > .qr-nav-wrap{order:11}
   .site-header .nav > .nav-icon-link[href="dcos.html"]{display:none !important}
 }
 
