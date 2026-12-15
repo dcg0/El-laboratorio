@@ -357,8 +357,18 @@ syncMap()})();
         else audio.pause();
         syncTrack();
       }));
+      function playNextTrack(){
+        const currentIndex=tracks.findIndex(button=>button.dataset.musicTrack===selected);
+        const nextTrack=tracks[(currentIndex+1)%tracks.length];
+        if(!nextTrack)return;
+        selected=nextTrack.dataset.musicTrack;
+        audio.src=sources[selected];
+        audio.load();
+        audio.play().catch(()=>{});
+        syncTrack();
+      }
       audio.addEventListener('play',syncTrack);
       audio.addEventListener('pause',syncTrack);
-      audio.addEventListener('ended',syncTrack);
+      audio.addEventListener('ended',playNextTrack);
       syncTrack();
     })();
