@@ -1,0 +1,45 @@
+/* Focused UI overrides: Build Status indicator and Lab3D hero link. */
+.chip-bottom {
+  padding: 8px 10px;
+}
+
+.chip-bottom small {
+  font-size: 8px;
+}
+
+.chip-bottom strong {
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.chip-bottom .pulse {
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  animation: build-status-dot-cycle 10s steps(1, end) infinite;
+}
+
+@keyframes build-status-dot-cycle {
+  0%, 49.999% {
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+  }
+  50%, 79.999% {
+    background: #ffb000;
+    box-shadow: 0 0 10px #ffb000;
+  }
+  80%, 99.999% {
+    background: var(--red);
+    box-shadow: 0 0 10px var(--red);
+  }
+  100% {
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+  }
+}
+
+.hero-workshop-link::after {
+  padding: 7px 9px;
+  font-size: 8px;
+  opacity: 0.5;
+}
