@@ -279,7 +279,7 @@ syncMap()})();
       showMenu();
     })();
     (async function(){const cnt=document.getElementById('projects-count');if(!cnt)return;const sleep=ms=>new Promise(r=>setTimeout(r,ms));const show=n=>cnt.textContent=String(n).padStart(2,'0');
-    while(true){for(let n=9;n<=23;n++){show(n);await sleep(1100)}await sleep(10000);for(let n=23;n>=9;n--){show(n);await sleep(90)}await sleep(600)}})();
+    while(true){for(let n=9;n<=37;n++){show(n);await sleep(1100)}await sleep(10000);for(let n=37;n>=9;n--){show(n);await sleep(90)}await sleep(600)}})();
 
     (async function(){
       const cards=[...document.querySelectorAll('.project-grid .project-card')];
