@@ -21,7 +21,7 @@
     'assets/images/logo-cycle-replacements/replacement-02.jpg',
     'assets/images/logo-cycle-replacements/replacement-03.jpg',
     'assets/images/logo-cycle-replacements/replacement-04.jpg?v=20261216-approved-11-12-14-15',
-    'assets/images/logo-cycle-replacements/replacement-05.jpg?v=20261216-approved-11-12-14-15',
+    'assets/images/logo-cycle-replacements/replacement-05-user.png?v=20261216-user-preferred-12',
     'assets/images/logo-cycle-replacements/replacement-07.png?v=20261216-approved-11-12-14-15',
     'assets/images/logo-cycle-replacements/replacement-08.jpg?v=20261216-approved-11-12-14-15',
     'assets/images/logo-cycle-replacements/replacement-09-remaster-1080x1008.png',
