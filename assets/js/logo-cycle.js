@@ -9,30 +9,25 @@
   logo.removeAttribute('srcset');
   // El principal ya usa el mismo marco 1080×1008 que los alternos.
   const principal = logo.getAttribute('src') || 'logo.png';
-  // Omite las diez marcadas, conserva las demás y agrega las 18 nuevas.
+  // Omite las imágenes marcadas, conserva las demás y agrega las 18 nuevas.
   const alternates = [
     'assets/images/logo-cycle-preview/logo-01.png',
     'assets/images/logo-cycle-preview/logo-02.png',
     'assets/images/logo-cycle-preview/logo-06.png',
     'assets/images/logo-cycle-preview/logo-07.png',
     'assets/images/logo-cycle-preview/logo-08.png',
-    'assets/images/logo-cycle-preview/logo-09.png',
     'assets/images/logo-cycle-preview/logo-12.png',
     'assets/images/logo-cycle-replacements/replacement-01.jpg',
     'assets/images/logo-cycle-replacements/replacement-02.jpg',
     'assets/images/logo-cycle-replacements/replacement-03.jpg',
     'assets/images/logo-cycle-replacements/replacement-04.jpg',
     'assets/images/logo-cycle-replacements/replacement-05.jpg',
-    'assets/images/logo-cycle-replacements/replacement-06.png',
     'assets/images/logo-cycle-replacements/replacement-07.png',
     'assets/images/logo-cycle-replacements/replacement-08.jpg',
     'assets/images/logo-cycle-replacements/replacement-09.png',
     'assets/images/logo-cycle-replacements/replacement-10.png',
-    'assets/images/logo-cycle-replacements/replacement-11.jpg',
-    'assets/images/logo-cycle-replacements/replacement-12.jpg',
     'assets/images/logo-cycle-replacements/replacement-13.jpg',
     'assets/images/logo-cycle-replacements/replacement-14.jpg',
-    'assets/images/logo-cycle-replacements/replacement-15.jpg',
     'assets/images/logo-cycle-replacements/replacement-16.jpg',
     'assets/images/logo-cycle-replacements/replacement-17.jpg',
     'assets/images/logo-cycle-replacements/replacement-18.jpg',
