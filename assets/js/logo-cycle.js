@@ -9,8 +9,10 @@
   logo.removeAttribute('srcset');
   // El principal ya usa el mismo marco 1080×1008 que los alternos.
   const principal = logo.getAttribute('src') || 'logo.png';
-  const alternates = Array.from({ length: 18 }, (_, i) =>
-    `assets/images/logo-cycle-preview/logo-${String(i + 1).padStart(2, '0')}.png${i === 3 ? '?rev=20261215-1835' : ''}`
+  const alternateNumbers = Array.from({ length: 18 }, (_, i) => i + 1)
+    .filter(number => number !== 4);
+  const alternates = alternateNumbers.map(number =>
+    `assets/images/logo-cycle-preview/logo-${String(number).padStart(2, '0')}.png`
   );
 
   // Precarga las imágenes para que cada aparición de 1 s comience sin retraso.
