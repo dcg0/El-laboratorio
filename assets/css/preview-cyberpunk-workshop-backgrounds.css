@@ -22,7 +22,7 @@
 #contacto.contact::before {
   inset: 0;
   z-index: -2;
-  background: url("../images/cyber-network-lab-original.jpg") center / cover no-repeat;
+  background: url("../images/performance/cyber-network-lab-original.webp") center / cover no-repeat;
   opacity: 0.34;
   filter: saturate(1.12) contrast(1.06);
 }

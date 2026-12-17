@@ -18,7 +18,7 @@
 }
 
 .cyber-bg-layer::before {
-  background-image: url("../images/cyber-network-lab-original.jpg");
+  background-image: url("../images/performance/cyber-network-lab-original.webp");
   background-position: center top;
   background-repeat: no-repeat;
   background-size: cover;

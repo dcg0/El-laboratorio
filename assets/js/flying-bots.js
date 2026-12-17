@@ -576,9 +576,6 @@
     }, 1200);
   }
 
-  scheduleCardWelderCycle();
-  window.addEventListener('resize', scheduleCardWelderCycle, { passive: true });
-
   let footerRepairRunning = false;
   let footerRepairTimer = 0;
   let lastFooterRepairStart = 0;
@@ -734,11 +731,12 @@
     }
     const region = visibleCycleRegion();
     const visibleCards = region === 'cards';
-    const logoReady = isFullyVisible(mainLogo);
-    const titleVisible = isElementVisible(footerTitle);
-    const qrVisible = isElementVisible(qrPanel);
     if (document.hidden || !region) {
       scheduleCycle(1800);
+      return;
+    }
+    if (region !== 'cards' && region !== 'footer') {
+      scheduleCycle(60000);
       return;
     }
     cycleRunning = true;
@@ -746,7 +744,6 @@
     lastCycleStart = Date.now();
     let layer = null;
     const stopQrGuards = [];
-    const stopSmallBotContentGuards = [];
 
     try {
       layer = document.createElement('div');
@@ -755,44 +752,17 @@
       const bots = visibleCards
         ? (isDesktop() ? botSources.slice(0, 1) : botSources).map((source, index) => createBot(layer, source, 'dc-flying-bot', index))
         : [];
-      const smallBotPlans = !visibleCards && region !== 'footer' && (logoReady || titleVisible || qrVisible)
-        ? smallBotSources.map((source, index) => ({ source, index, route: smallBotCornerPoints(index) }))
-          .filter((plan) => plan.route.length)
-          .slice(0, isDesktop() ? 1 : smallBotSources.length)
-        : [];
-      const smallBots = smallBotPlans.map((plan) => createBot(
-        layer,
-        plan.source,
-        'dc-flying-bot dc-flying-bot--small',
-        plan.index,
-      ));
       document.body.appendChild(layer);
       stopQrGuards.push(...bots.map(keepQrCodesClear));
-      stopSmallBotContentGuards.push(...smallBots.map(keepSmallBotsClear));
-      const smallBotRoutes = new Map(smallBots.map((bot, index) => [bot, smallBotPlans[index].route]));
 
       const states = new Map();
-      await Promise.all(smallBots.map(async (bot, index) => {
-        const firstPoint = smallBotRoutes.get(bot)[0];
-        const state = {
-          ...firstPoint,
-          scale: .82,
-          rotation: index === 0 ? -12 : 12,
-        };
-        states.set(bot, state);
-        await pause(index * 140);
-        await appear(bot, state);
-      }));
-
       await Promise.all([
         bots.length ? runCardBots(bots, states) : Promise.resolve(),
-        smallBots.length ? runSmallBots(layer, smallBots, states, smallBotRoutes) : Promise.resolve(),
         region === 'footer' ? runFooterRepairSequence() : Promise.resolve(),
       ]);
     } finally {
       if (layer) layer.remove();
       stopQrGuards.forEach((stop) => stop());
-      stopSmallBotContentGuards.forEach((stop) => stop());
       cycleRunning = false;
       const nextRegion = visibleCycleRegion();
       const rerunForRegionChange = pendingRegionCycle && nextRegion && nextRegion !== currentCycleRegion;
