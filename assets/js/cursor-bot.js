@@ -6,12 +6,17 @@
 
   const mouseAvailable = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.documentElement;
   const bot = document.createElement('img');
   bot.className = 'dc-cursor-bot';
-  bot.src = 'assets/cursor-bot.png';
+  bot.src = 'assets/cursor-bot-alt.png';
   bot.alt = '';
   bot.draggable = false;
   bot.setAttribute('aria-hidden', 'true');
+
+  const HOLD_ARROW = 'dc-cursor-hold-arrow';
+  const HOLD_HAND = 'dc-cursor-hold-hand';
+  const CONTACT_INTERVAL = 5000;
 
   let started = false;
   let frame = 0;
@@ -20,21 +25,36 @@
   let y = 0;
   let targetX = 0;
   let targetY = 0;
+  let contactStartedAt = null;
+  let activeCursor = null;
 
   const paint = () => {
     bot.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
   };
 
+  function setCursor(cursorClass) {
+    if (activeCursor === cursorClass) return;
+    root.classList.remove(HOLD_ARROW, HOLD_HAND);
+    if (cursorClass) root.classList.add(cursorClass);
+    activeCursor = cursorClass;
+  }
+
   function stop() {
-    cancelAnimationFrame(frame);
+    if (frame) cancelAnimationFrame(frame);
     frame = 0;
     lastTime = 0;
+    contactStartedAt = null;
+    setCursor(null);
     started = false;
     bot.classList.remove('is-visible');
   }
 
   function fly(time) {
-    if (!started || document.hidden) return stop();
+    if (!started || document.hidden) {
+      stop();
+      return;
+    }
+
     if (!lastTime) lastTime = time;
     const seconds = Math.min((time - lastTime) / 1000, .05);
     lastTime = time;
@@ -47,11 +67,28 @@
       x += dx / distance * step;
       y += dy / distance * step;
       paint();
-      frame = requestAnimationFrame(fly);
     } else {
-      frame = 0;
-      lastTime = 0;
+      x = targetX;
+      y = targetY;
+      paint();
     }
+
+    // Contact is the pointer hotspot entering the visible bot's bounds.
+    const halfWidth = bot.offsetWidth / 2;
+    const halfHeight = bot.offsetHeight / 2;
+    const touching = Math.abs(targetX - x) <= halfWidth && Math.abs(targetY - y) <= halfHeight;
+    if (!touching) {
+      contactStartedAt = null;
+      setCursor(null);
+    } else {
+      if (contactStartedAt === null) contactStartedAt = time;
+      const stage = Math.floor((time - contactStartedAt) / CONTACT_INTERVAL) - 1;
+      if (stage >= 0) setCursor(stage % 2 === 0 ? HOLD_ARROW : HOLD_HAND);
+    }
+
+    // Keep sampling while the bot is visible so the contact timer can elapse
+    // even when the pointer and bot stop moving.
+    frame = requestAnimationFrame(fly);
   }
 
   document.addEventListener('pointermove', (event) => {

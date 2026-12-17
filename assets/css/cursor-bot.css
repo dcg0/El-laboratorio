@@ -4,7 +4,7 @@
   top: 0;
   left: 0;
   z-index: 2147483000;
-  width: 26px;
+  width: 48px;
   height: auto;
   pointer-events: none;
   user-select: none;
@@ -14,6 +14,17 @@
 }
 
 .dc-cursor-bot.is-visible { opacity: 1; }
+
+/* Los recursos se sirven a 48 px para mantenerse dentro del límite nativo. */
+html.dc-cursor-hold-arrow,
+html.dc-cursor-hold-arrow * {
+  cursor: url("../cursor-hold-arrow.png") 0 0, auto !important;
+}
+
+html.dc-cursor-hold-hand,
+html.dc-cursor-hold-hand * {
+  cursor: url("../cursor-hold-hand.png") 2 2, auto !important;
+}
 
 @media (any-hover: none), (any-pointer: none), (prefers-reduced-motion: reduce) {
   .dc-cursor-bot { display: none !important; }

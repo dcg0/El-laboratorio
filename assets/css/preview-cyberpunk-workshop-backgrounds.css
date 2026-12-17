@@ -1,0 +1,92 @@
+/* Vista previa local: fondos ciberpunk translúcidos para What We Build y Open Channel. */
+#servicios.services,
+#contacto.contact {
+  position: relative;
+  isolation: isolate;
+}
+
+#servicios.services {
+  background: transparent;
+}
+
+#servicios.services::before,
+#contacto.contact::before,
+#servicios.services::after,
+#contacto.contact::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+#servicios.services::before,
+#contacto.contact::before {
+  inset: 0;
+  z-index: -2;
+  background: url("../images/cyber-network-lab-original.jpg") center / cover no-repeat;
+  opacity: 0.34;
+  filter: saturate(1.12) contrast(1.06);
+}
+
+#contacto.contact::before {
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+}
+
+#servicios.services::after,
+#contacto.contact::after {
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 9, 16, 0.66) 0%,
+    rgba(6, 9, 16, 0.46) 48%,
+    rgba(6, 9, 16, 0.68) 100%
+  );
+}
+
+#contacto.contact::after {
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+}
+
+#servicios .shell,
+#contacto.contact > * {
+  position: relative;
+  z-index: 1;
+}
+
+#servicios .service {
+  background: rgba(8, 11, 18, 0.72);
+  border-color: rgba(75, 111, 145, 0.66);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32), inset 0 0 32px rgba(0, 204, 255, 0.045);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+#servicios .service .svc-bg picture:first-of-type img {
+  opacity: 0.42;
+}
+
+#servicios .service .svc-bg::after {
+  background: linear-gradient(180deg, rgba(6, 10, 19, 0.36) 0%, rgba(6, 10, 19, 0.8) 100%);
+}
+
+@media (max-width: 700px) {
+  #servicios.services::before,
+  #contacto.contact::before {
+    background-position: 48% center;
+    opacity: 0.28;
+  }
+
+  #servicios.services::after,
+  #contacto.contact::after {
+    background: linear-gradient(
+      180deg,
+      rgba(6, 9, 16, 0.68) 0%,
+      rgba(6, 9, 16, 0.48) 44%,
+      rgba(6, 9, 16, 0.72) 100%
+    );
+  }
+}
