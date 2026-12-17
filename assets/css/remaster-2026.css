@@ -650,6 +650,26 @@ section[id] {
 .repair-sparks i:nth-child(4){--spark-x:11px;animation-delay:.36s}
 .repair-sparks i:nth-child(5){--spark-x:-12px;animation-delay:.48s}
 .repair-sparks i:nth-child(6){--spark-x:3px;animation-delay:.6s}
+.repair-spider .repair-sparks{visibility:hidden}
+.repair-spider.is-being-repaired{
+  filter:drop-shadow(0 0 12px #16d4ff);
+  animation:repairWelderShake .16s ease-in-out infinite alternate;
+}
+.repair-spider.is-being-repaired .repair-sparks{visibility:visible}
+.repair-spider.is-launched-up{animation:repairLaunchUp .9s cubic-bezier(.2,.78,.22,1) forwards}
+.repair-spider.is-launched-side{animation:repairLaunchSide .9s cubic-bezier(.2,.78,.22,1) forwards}
+@keyframes repairWelderShake{
+  from{transform:translate3d(-50%,0,0) rotate(-3deg) scale(1)}
+  to{transform:translate3d(-50%,0,0) rotate(3deg) scale(1.03)}
+}
+@keyframes repairLaunchUp{
+  from{opacity:1;transform:translate3d(-50%,0,0) rotate(0) scale(1)}
+  to{opacity:0;transform:translate3d(-50%,-120vh,0) rotate(-38deg) scale(.45)}
+}
+@keyframes repairLaunchSide{
+  from{opacity:1;transform:translate3d(-50%,0,0) rotate(0) scale(1)}
+  to{opacity:0;transform:translate3d(calc(-50% + 120vw),0,0) rotate(64deg) scale(.45)}
+}
 @keyframes repairSpiderDrop{
   0%{opacity:0;transform:translate3d(-50%,-62px,0) rotate(-13deg) scale(.88)}
   68%{opacity:1;transform:translate3d(-50%,4px,0) rotate(4deg) scale(1.04)}

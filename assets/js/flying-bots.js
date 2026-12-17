@@ -7,6 +7,7 @@
   const legacyLogo = document.querySelector('.site-header .brand img');
   const mainLogo = document.querySelector('.hero-card .hero-workshop-link img') || legacyLogo;
   const footerTitle = document.querySelector('.qrqr-end .repair-weld-title');
+  const footerQr = document.querySelector('.qrqr-end > a > img');
   const qrPanel = document.querySelector('.qr-panel');
   if ((!cards.length && !footerTitle) || (!legacyLogo && !mainLogo) || typeof Element.prototype.animate !== 'function') return;
 
@@ -578,6 +579,90 @@
   scheduleCardWelderCycle();
   window.addEventListener('resize', scheduleCardWelderCycle, { passive: true });
 
+  let footerRepairRunning = false;
+  let footerRepairCompleted = false;
+
+  function footerQrPoint() {
+    const rect = documentRect(footerQr.getBoundingClientRect());
+    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  }
+
+  function repairMarkPoint(spider) {
+    const mark = spider.querySelector('.repair-spider-mark') || spider;
+    const rect = documentRect(mark.getBoundingClientRect());
+    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  }
+
+  async function repairFooterSpider(layer, helper, spider) {
+    const endAt = window.performance.now() + 3000;
+    spider.classList.add('is-being-repaired');
+    helper.classList.add('is-welding');
+    while (window.performance.now() < endAt) {
+      showWeldFlash(layer, repairMarkPoint(spider), 'letter', () => true);
+      await pause(Math.min(520, Math.max(0, endAt - window.performance.now())));
+    }
+    helper.classList.remove('is-welding');
+    spider.classList.remove('is-being-repaired');
+  }
+
+  async function runFooterRepairSequence() {
+    if (footerRepairRunning || footerRepairCompleted || !footerQr || !footerTitle) return;
+    const firstSpider = footerTitle.querySelector('.repair-spider-one');
+    const secondSpider = footerTitle.querySelector('.repair-spider-two');
+    if (!firstSpider || !secondSpider) return;
+
+    footerRepairRunning = true;
+    let layer = null;
+    try {
+      await waitForVisiblePage();
+      layer = createCardWelderLayer();
+      const helper = createBot(
+        layer,
+        'assets/cursor-bot-alt.png',
+        'dc-flying-bot dc-footer-repair-bot',
+        0,
+      );
+      let state = { ...footerQrPoint(), scale: .22, rotation: 0 };
+      await appear(helper, state);
+
+      const flyTo = async (spider, rotation) => {
+        const point = repairMarkPoint(spider);
+        const target = { ...point, scale: .72, rotation };
+        const distance = Math.hypot(target.x - state.x, target.y - state.y);
+        const duration = Math.min(1500, Math.max(620, distance * 1.6));
+        state = await animateTransform(helper, state, target, duration, 'cubic-bezier(.18, .72, .2, 1)');
+      };
+
+      await flyTo(firstSpider, -12);
+      await repairFooterSpider(layer, helper, firstSpider);
+      firstSpider.classList.add('is-launched-up');
+
+      await flyTo(secondSpider, 12);
+      await repairFooterSpider(layer, helper, secondSpider);
+      secondSpider.classList.add('is-launched-side');
+      footerRepairCompleted = true;
+
+      const home = footerQrPoint();
+      const returnDistance = Math.hypot(home.x - state.x, home.y - state.y);
+      const returnDuration = Math.min(1500, Math.max(620, returnDistance * 1.6));
+      state = await animateTransform(
+        helper,
+        state,
+        { ...home, scale: .22, rotation: state.rotation + 360 },
+        returnDuration,
+        'cubic-bezier(.18, .72, .2, 1)',
+      );
+      await vanish(helper);
+    } catch (error) {
+      console.error('La secuencia de reparación del pie se interrumpió.', error);
+    } finally {
+      firstSpider.classList.remove('is-being-repaired');
+      secondSpider.classList.remove('is-being-repaired');
+      if (layer) layer.remove();
+      footerRepairRunning = false;
+    }
+  }
+
   let cycleRunning = false;
   let cycleTimer = 0;
   let lastCycleStart = 0;
@@ -639,7 +724,7 @@
       const bots = visibleCards
         ? (isDesktop() ? botSources.slice(0, 1) : botSources).map((source, index) => createBot(layer, source, 'dc-flying-bot', index))
         : [];
-      const smallBotPlans = !visibleCards && (logoReady || titleVisible || qrVisible)
+      const smallBotPlans = !visibleCards && region !== 'footer' && (logoReady || titleVisible || qrVisible)
         ? smallBotSources.map((source, index) => ({ source, index, route: smallBotCornerPoints(index) }))
           .filter((plan) => plan.route.length)
           .slice(0, isDesktop() ? 1 : smallBotSources.length)
@@ -671,6 +756,7 @@
       await Promise.all([
         bots.length ? runCardBots(bots, states) : Promise.resolve(),
         smallBots.length ? runSmallBots(layer, smallBots, states, smallBotRoutes) : Promise.resolve(),
+        region === 'footer' ? runFooterRepairSequence() : Promise.resolve(),
       ]);
     } finally {
       if (layer) layer.remove();

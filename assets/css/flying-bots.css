@@ -42,6 +42,16 @@
   max-height: 28px;
 }
 
+.dc-footer-repair-bot {
+  width: clamp(48px, 6vw, 58px);
+  max-height: 68px;
+  filter: drop-shadow(0 0 7px #16d4ff88);
+}
+
+.dc-footer-repair-bot.is-welding {
+  animation: dcBotWelderGlow 560ms steps(2, end) infinite;
+}
+
 .dc-flying-bot.is-green-flash {
   animation: dcBotGreenFlash 560ms ease-out 1 both;
 }
