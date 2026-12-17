@@ -211,7 +211,7 @@
         { opacity: 0, transform: transformFor({ ...state, scale: .12 }) },
         { opacity: 1, transform },
       ],
-      { duration: 220, easing: 'steps(2, end)', fill: 'forwards' },
+      { duration: 850, easing: 'ease-out', fill: 'forwards' },
     );
     await animation.finished.catch(() => {});
     bot.style.opacity = '1';
@@ -221,7 +221,7 @@
 
   async function vanish(bot) {
     const animation = bot.animate([{ opacity: 1 }, { opacity: 0 }], {
-      duration: 240,
+      duration: 850,
       easing: 'ease-out',
       fill: 'forwards',
     });
@@ -604,12 +604,12 @@
     if (firstSpider.classList.contains('is-launched-up')) {
       firstSpider.classList.remove('is-launched-up');
       firstSpider.classList.add('is-returning-up');
-      returnDuration = Math.max(returnDuration, 740);
+      returnDuration = Math.max(returnDuration, 2800);
     }
     if (secondSpider.classList.contains('is-launched-side')) {
       secondSpider.classList.remove('is-launched-side');
       secondSpider.classList.add('is-returning-side');
-      returnDuration = Math.max(returnDuration, 820);
+      returnDuration = Math.max(returnDuration, 3200);
     }
     if (returnDuration) await pause(returnDuration);
     firstSpider.classList.remove('is-returning-up');
@@ -654,7 +654,7 @@
         const point = repairMarkPoint(spider);
         const target = { ...point, scale: .72, rotation };
         const distance = Math.hypot(target.x - state.x, target.y - state.y);
-        const duration = Math.min(1500, Math.max(620, distance * 1.6));
+        const duration = clamp(distance * 3.2, 2600, 3800);
         state = await animateTransform(helper, state, target, duration, 'cubic-bezier(.18, .72, .2, 1)');
       };
 
@@ -668,7 +668,7 @@
 
       const home = footerQrPoint();
       const returnDistance = Math.hypot(home.x - state.x, home.y - state.y);
-      const returnDuration = Math.min(1500, Math.max(620, returnDistance * 1.6));
+      const returnDuration = clamp(returnDistance * 3.2, 2600, 3800);
       state = await animateTransform(
         helper,
         state,
@@ -685,7 +685,7 @@
       if (layer) layer.remove();
       footerRepairRunning = false;
       if (!document.hidden && isElementVisible(footerTitle)) {
-        scheduleFooterRepair(Math.max(250, 10000 - (Date.now() - lastFooterRepairStart)));
+        scheduleFooterRepair(Math.max(250, 22000 - (Date.now() - lastFooterRepairStart)));
       }
     }
   }

@@ -560,6 +560,9 @@ section[id] {
 .qrqr-end .repair-weld-title{
   color:#fff;
   position:relative;
+  overflow:clip;
+  overflow-clip-margin:40px;
+  overflow-anchor:none;
 }
 .repair-weld-site{
   position:relative;
@@ -579,8 +582,8 @@ section[id] {
   filter:drop-shadow(0 0 5px #00ccff66);
   will-change:transform,opacity;
 }
-.repair-spider-one{left:calc(50% - clamp(62px,calc(40vw - 66px),90px));animation:repairSpiderDrop 1.05s cubic-bezier(.18,.72,.2,1) .25s both}
-.repair-spider-two{left:calc(50% + clamp(62px,calc(40vw - 66px),90px));animation:repairSpiderDrop 1.12s cubic-bezier(.18,.72,.2,1) .9s both}
+.repair-spider-one{left:calc(50% - clamp(62px,calc(40vw - 66px),90px));animation:repairSpiderDrop 2.4s cubic-bezier(.18,.72,.2,1) .25s both}
+.repair-spider-two{left:calc(50% + clamp(62px,calc(40vw - 66px),90px));animation:repairSpiderDrop 2.6s cubic-bezier(.18,.72,.2,1) .9s both}
 .repair-spider-mark{
   display:block;
   width:40px;
@@ -609,7 +612,7 @@ section[id] {
   letter-spacing:.08em;
   opacity:1;
   box-shadow:0 0 8px #00ccff35;
-  animation:repairBadgeGlow .8s ease-in-out infinite alternate;
+  animation:repairBadgeGlow 2.4s ease-in-out infinite alternate;
 }
 .repair-sparks{
   position:absolute;
@@ -629,7 +632,7 @@ section[id] {
   border-radius:50%;
   background:#fff5ae;
   box-shadow:0 0 5px #fff5ae,0 0 12px #ff9d22,0 0 20px #ff6a00;
-  animation:repairWeldFlash .18s steps(2,end) infinite;
+  animation:repairWeldFlash .65s steps(2,end) infinite;
 }
 .repair-sparks i{
   position:absolute;
@@ -642,7 +645,7 @@ section[id] {
   background:linear-gradient(180deg,#fff8bb,#ffc247 62%,#ff6a00);
   box-shadow:0 0 5px #ffb52e;
   opacity:0;
-  animation:repairSparkFall .72s linear infinite;
+  animation:repairSparkFall 1.35s linear infinite;
 }
 .repair-sparks i:nth-child(1){--spark-x:-9px;animation-delay:0s}
 .repair-sparks i:nth-child(2){--spark-x:7px;animation-delay:.12s}
@@ -653,13 +656,13 @@ section[id] {
 .repair-spider .repair-sparks{visibility:hidden}
 .repair-spider.is-being-repaired{
   filter:drop-shadow(0 0 12px #16d4ff);
-  animation:repairWelderShake .16s ease-in-out infinite alternate;
+  animation:repairWelderShake .55s ease-in-out infinite alternate;
 }
 .repair-spider.is-being-repaired .repair-sparks{visibility:visible}
-.repair-spider.is-launched-up{animation:repairLaunchUp .62s cubic-bezier(.12,.9,.2,1) forwards}
-.repair-spider.is-launched-side{animation:repairLaunchSide .68s cubic-bezier(.12,.88,.2,1) forwards}
-.repair-spider.is-returning-up{animation:repairReturnUp .74s cubic-bezier(.16,.78,.2,1) both}
-.repair-spider.is-returning-side{animation:repairReturnSide .82s cubic-bezier(.16,.78,.2,1) both}
+.repair-spider.is-launched-up{animation:repairLaunchUp 2.8s cubic-bezier(.12,.9,.2,1) forwards}
+.repair-spider.is-launched-side{animation:repairLaunchSide 3.2s cubic-bezier(.12,.88,.2,1) forwards}
+.repair-spider.is-returning-up{animation:repairReturnUp 2.8s cubic-bezier(.16,.78,.2,1) both}
+.repair-spider.is-returning-side{animation:repairReturnSide 3.2s cubic-bezier(.16,.78,.2,1) both}
 @keyframes repairWelderShake{
   from{transform:translate3d(-50%,0,0) rotate(-3deg) scale(1)}
   to{transform:translate3d(-50%,0,0) rotate(3deg) scale(1.03)}
