@@ -870,7 +870,7 @@ section[id] {
   .project-card.game-card {
     height: auto;
     min-height: 0;
-    align-self: start;
+    align-self: stretch;
   }
 
   .project-card.game-card .game-card-actions {
