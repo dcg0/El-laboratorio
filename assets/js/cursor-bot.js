@@ -25,18 +25,27 @@
   let y = 0;
   let targetX = 0;
   let targetY = 0;
+  let originX = 0;
+  let originY = 0;
   let contactStartedAt = null;
   let activeCursor = null;
+  let cursorChanges = 0;
+  let returningHome = false;
+  let returnedHome = false;
 
   const paint = () => {
     bot.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
   };
 
   function setCursor(cursorClass) {
-    if (activeCursor === cursorClass) return;
+    if (activeCursor === cursorClass) return false;
     root.classList.remove(HOLD_ARROW, HOLD_HAND);
-    if (cursorClass) root.classList.add(cursorClass);
+    if (cursorClass) {
+      root.classList.add(cursorClass);
+      cursorChanges += 1;
+    }
     activeCursor = cursorClass;
+    return Boolean(cursorClass);
   }
 
   function stop() {
@@ -44,6 +53,7 @@
     frame = 0;
     lastTime = 0;
     contactStartedAt = null;
+    returningHome = false;
     started = false;
     bot.classList.remove('is-visible');
   }
@@ -57,6 +67,32 @@
     if (!lastTime) lastTime = time;
     const seconds = Math.min((time - lastTime) / 1000, .05);
     lastTime = time;
+
+    if (returningHome) {
+      const dx = originX - x;
+      const dy = originY - y;
+      const distance = Math.hypot(dx, dy);
+      const step = Math.min(distance, 150 * seconds, distance * (1 - Math.exp(-4 * seconds)));
+      if (distance > .3) {
+        x += dx / distance * step;
+        y += dy / distance * step;
+        paint();
+        frame = requestAnimationFrame(fly);
+      } else {
+        x = originX;
+        y = originY;
+        paint();
+        returningHome = false;
+        returnedHome = true;
+        started = false;
+        frame = 0;
+        lastTime = 0;
+        contactStartedAt = null;
+        bot.classList.remove('is-visible');
+      }
+      return;
+    }
+
     const dx = targetX - x;
     const dy = targetY - y;
     const distance = Math.hypot(dx, dy);
@@ -81,7 +117,13 @@
     } else {
       if (contactStartedAt === null) contactStartedAt = time;
       const stage = Math.floor((time - contactStartedAt) / CONTACT_INTERVAL) - 1;
-      if (stage >= 0) setCursor(stage % 2 === 0 ? HOLD_ARROW : HOLD_HAND);
+      if (stage >= 0) {
+        const changed = setCursor(stage % 2 === 0 ? HOLD_ARROW : HOLD_HAND);
+        if (changed && cursorChanges >= 2) {
+          returningHome = true;
+          contactStartedAt = null;
+        }
+      }
     }
 
     // Keep sampling while the bot is visible so the contact timer can elapse
@@ -91,12 +133,17 @@
 
   document.addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse' || !mouseAvailable.matches || reduceMotion.matches) return;
+    if (returnedHome) return;
     targetX = event.clientX;
     targetY = event.clientY;
     if (!started) {
       const rect = logo.getBoundingClientRect();
-      x = rect.left + rect.width / 2;
-      y = rect.top + rect.height / 2;
+      originX = rect.left + rect.width / 2;
+      originY = rect.top + rect.height / 2;
+      x = originX;
+      y = originY;
+      cursorChanges = 0;
+      returningHome = false;
       if (!bot.isConnected) document.body.appendChild(bot);
       paint();
       bot.classList.add('is-visible');
