@@ -44,7 +44,6 @@
     frame = 0;
     lastTime = 0;
     contactStartedAt = null;
-    setCursor(null);
     started = false;
     bot.classList.remove('is-visible');
   }
@@ -79,7 +78,6 @@
     const touching = Math.abs(targetX - x) <= halfWidth && Math.abs(targetY - y) <= halfHeight;
     if (!touching) {
       contactStartedAt = null;
-      setCursor(null);
     } else {
       if (contactStartedAt === null) contactStartedAt = time;
       const stage = Math.floor((time - contactStartedAt) / CONTACT_INTERVAL) - 1;
