@@ -658,6 +658,8 @@ section[id] {
 .repair-spider.is-being-repaired .repair-sparks{visibility:visible}
 .repair-spider.is-launched-up{animation:repairLaunchUp .62s cubic-bezier(.12,.9,.2,1) forwards}
 .repair-spider.is-launched-side{animation:repairLaunchSide .68s cubic-bezier(.12,.88,.2,1) forwards}
+.repair-spider.is-returning-up{animation:repairReturnUp .74s cubic-bezier(.16,.78,.2,1) both}
+.repair-spider.is-returning-side{animation:repairReturnSide .82s cubic-bezier(.16,.78,.2,1) both}
 @keyframes repairWelderShake{
   from{transform:translate3d(-50%,0,0) rotate(-3deg) scale(1)}
   to{transform:translate3d(-50%,0,0) rotate(3deg) scale(1.03)}
@@ -674,6 +676,18 @@ section[id] {
   42%{opacity:1;transform:translate3d(calc(-50% + 28vw),-26vh,0) rotate(70deg) scale(.82)}
   72%{opacity:.86;transform:translate3d(calc(-50% + 75vw),10vh,0) rotate(150deg) scale(.55)}
   100%{opacity:0;transform:translate3d(calc(-50% + 140vw),-10vh,0) rotate(240deg) scale(.16)}
+}
+@keyframes repairReturnUp{
+  0%{opacity:0;transform:translate3d(calc(-50% + 12px),-135vh,0) rotate(56deg) scale(.18)}
+  58%{opacity:1;transform:translate3d(calc(-50% - 8px),-12vh,0) rotate(-18deg) scale(1.08)}
+  78%{opacity:1;transform:translate3d(calc(-50% + 3px),3px,0) rotate(5deg) scale(.98)}
+  100%{opacity:1;transform:translate3d(-50%,0,0) rotate(0) scale(1)}
+}
+@keyframes repairReturnSide{
+  0%{opacity:0;transform:translate3d(calc(-50% + 140vw),-10vh,0) rotate(240deg) scale(.16)}
+  58%{opacity:1;transform:translate3d(calc(-50% + 18vw),-16vh,0) rotate(150deg) scale(.82)}
+  82%{opacity:1;transform:translate3d(calc(-50% - 5px),5px,0) rotate(-8deg) scale(1.06)}
+  100%{opacity:1;transform:translate3d(-50%,0,0) rotate(0) scale(1)}
 }
 @keyframes repairSpiderDrop{
   0%{opacity:0;transform:translate3d(-50%,-62px,0) rotate(-13deg) scale(.88)}

@@ -580,7 +580,6 @@
   window.addEventListener('resize', scheduleCardWelderCycle, { passive: true });
 
   let footerRepairRunning = false;
-  let footerRepairCompleted = false;
 
   function footerQrPoint() {
     const rect = documentRect(footerQr.getBoundingClientRect());
@@ -591,6 +590,23 @@
     const mark = spider.querySelector('.repair-spider-mark') || spider;
     const rect = documentRect(mark.getBoundingClientRect());
     return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  }
+
+  async function returnFooterSpiders(firstSpider, secondSpider) {
+    let returnDuration = 0;
+    if (firstSpider.classList.contains('is-launched-up')) {
+      firstSpider.classList.remove('is-launched-up');
+      firstSpider.classList.add('is-returning-up');
+      returnDuration = Math.max(returnDuration, 740);
+    }
+    if (secondSpider.classList.contains('is-launched-side')) {
+      secondSpider.classList.remove('is-launched-side');
+      secondSpider.classList.add('is-returning-side');
+      returnDuration = Math.max(returnDuration, 820);
+    }
+    if (returnDuration) await pause(returnDuration);
+    firstSpider.classList.remove('is-returning-up');
+    secondSpider.classList.remove('is-returning-side');
   }
 
   async function repairFooterSpider(layer, helper, spider) {
@@ -606,7 +622,7 @@
   }
 
   async function runFooterRepairSequence() {
-    if (footerRepairRunning || footerRepairCompleted || !footerQr || !footerTitle) return;
+    if (footerRepairRunning || !footerQr || !footerTitle) return;
     const firstSpider = footerTitle.querySelector('.repair-spider-one');
     const secondSpider = footerTitle.querySelector('.repair-spider-two');
     if (!firstSpider || !secondSpider) return;
@@ -615,6 +631,7 @@
     let layer = null;
     try {
       await waitForVisiblePage();
+      await returnFooterSpiders(firstSpider, secondSpider);
       layer = createCardWelderLayer();
       const helper = createBot(
         layer,
@@ -640,7 +657,6 @@
       await flyTo(secondSpider, 12);
       await repairFooterSpider(layer, helper, secondSpider);
       secondSpider.classList.add('is-launched-side');
-      footerRepairCompleted = true;
 
       const home = footerQrPoint();
       const returnDistance = Math.hypot(home.x - state.x, home.y - state.y);
@@ -766,7 +782,12 @@
       const nextRegion = visibleCycleRegion();
       const rerunForRegionChange = pendingRegionCycle && nextRegion && nextRegion !== currentCycleRegion;
       pendingRegionCycle = false;
-      scheduleCycle(rerunForRegionChange ? 240 : 60000);
+      const nextDelay = rerunForRegionChange
+        ? 240
+        : nextRegion === 'footer'
+          ? Math.max(250, 10000 - (Date.now() - lastCycleStart))
+          : 60000;
+      scheduleCycle(nextDelay);
     }
   }
 
