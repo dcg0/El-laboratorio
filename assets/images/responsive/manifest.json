@@ -1,0 +1,192 @@
+{
+  "DCscanner.png": {
+    "kind": "card",
+    "widths": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "1000051730.png": {
+    "kind": "card",
+    "widths": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "superrasp-card-new.png": {
+    "kind": "card",
+    "widths": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "dcbot-hero.png": {
+    "kind": "card",
+    "widths": [
+      480,
+      800,
+      1280
+    ]
+  },
+  "dcos-hero.png": {
+    "kind": "card",
+    "widths": [
+      480,
+      800,
+      1280
+    ]
+  },
+  "dcvswizz-card-new.png?v=c77f753": {
+    "kind": "card",
+    "widths": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "planet-dc-hero.png": {
+    "kind": "card",
+    "widths": [
+      480,
+      800,
+      1280
+    ]
+  },
+  "assets/dcnconect-cover.png": {
+    "kind": "card",
+    "widths": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "assets/app-art/app-03.png": {
+    "kind": "icon",
+    "widths": [
+      96,
+      192
+    ]
+  },
+  "assets/app-art/app-04.png": {
+    "kind": "icon",
+    "widths": [
+      96,
+      192
+    ]
+  },
+  "assets/app-art/dc-elm327-user-icon.png": {
+    "kind": "icon",
+    "widths": [
+      96,
+      192
+    ]
+  },
+  "assets/app-art/app-06.png": {
+    "kind": "icon",
+    "widths": [
+      96,
+      192
+    ]
+  },
+  "assets/app-art/app-07.png": {
+    "kind": "icon",
+    "widths": [
+      96,
+      192
+    ]
+  },
+  "assets/app-art/septimo.png": {
+    "kind": "icon",
+    "widths": [
+      96,
+      192
+    ]
+  },
+  "assets/app-art/noveno.png": {
+    "kind": "icon",
+    "widths": [
+      96,
+      192
+    ]
+  },
+  "assets/app-art/decimo.png": {
+    "kind": "icon",
+    "widths": [
+      96,
+      192
+    ]
+  },
+  "icono.png": {
+    "kind": "icon",
+    "widths": [
+      96,
+      192
+    ]
+  },
+  "assets/app-art/doceavo.png": {
+    "kind": "icon",
+    "widths": [
+      96,
+      192
+    ]
+  },
+  "assets/app-art/treceavo.png": {
+    "kind": "icon",
+    "widths": [
+      96,
+      192
+    ]
+  },
+  "assets/app-art/catorceavo.png": {
+    "kind": "icon",
+    "widths": [
+      96,
+      192
+    ]
+  },
+  "assets/app-art/quinceavo.png": {
+    "kind": "icon",
+    "widths": [
+      96,
+      192
+    ]
+  },
+  "assets/app-art/16.png": {
+    "kind": "icon",
+    "widths": [
+      96,
+      192
+    ]
+  },
+  "assets/app-art/18.png": {
+    "kind": "icon",
+    "widths": [
+      96,
+      192
+    ]
+  },
+  "assets/app-art/17.png": {
+    "kind": "icon",
+    "widths": [
+      96,
+      192
+    ]
+  },
+  "assets/app-art/poketgame-download-icon.png": {
+    "kind": "icon",
+    "widths": [
+      96,
+      192
+    ]
+  },
+  "assets/app-art/dcnconect-fadal.png": {
+    "kind": "icon",
+    "widths": [
+      96,
+      192
+    ]
+  }
+}

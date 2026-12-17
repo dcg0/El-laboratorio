@@ -883,3 +883,35 @@ section[id] {
     text-shadow: none !important;
   }
 }
+
+
+/* Imágenes responsivas de tarjetas y mosaico de descargas. */
+.project-card > picture.responsive-project-image {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+.project-card > picture.responsive-project-image > img {
+  display: block;
+  width: 100%;
+}
+
+.app-icon-link > picture.responsive-app-icon {
+  display: block;
+  width: 72px;
+  height: 72px;
+}
+
+.app-icon-link > picture.responsive-app-icon > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 720px) {
+  .app-icon-link > picture.responsive-app-icon {
+    width: 62px;
+    height: 62px;
+  }
+}
