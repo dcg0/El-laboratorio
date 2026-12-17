@@ -32,6 +32,8 @@
   let cursorChanges = 0;
   let returningHome = false;
   let returnedHome = false;
+  let botmaloSceneActive = false;
+  let cursorBeforeBotmaloScene = null;
 
   const paint = () => {
     bot.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
@@ -47,6 +49,21 @@
     activeCursor = cursorClass;
     return Boolean(cursorClass);
   }
+
+  document.addEventListener('dc-botmalo-contact', (event) => {
+    botmaloSceneActive = true;
+    cursorBeforeBotmaloScene = event.detail?.cursorClass || activeCursor;
+    activeCursor = null;
+    contactStartedAt = null;
+  });
+
+  document.addEventListener('dc-botmalo-cursor-repaired', (event) => {
+    const cursorClass = event.detail?.cursorClass || cursorBeforeBotmaloScene;
+    if (cursorClass) setCursor(cursorClass);
+    botmaloSceneActive = false;
+    cursorBeforeBotmaloScene = null;
+    contactStartedAt = null;
+  });
 
   function stop() {
     if (frame) cancelAnimationFrame(frame);
@@ -112,7 +129,7 @@
     const halfWidth = bot.offsetWidth / 2;
     const halfHeight = bot.offsetHeight / 2;
     const touching = Math.abs(targetX - x) <= halfWidth && Math.abs(targetY - y) <= halfHeight;
-    if (!touching) {
+    if (botmaloSceneActive || !touching) {
       contactStartedAt = null;
     } else {
       if (contactStartedAt === null) contactStartedAt = time;

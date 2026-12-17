@@ -580,16 +580,26 @@
   window.addEventListener('resize', scheduleCardWelderCycle, { passive: true });
 
   let footerRepairRunning = false;
+  let footerRepairTimer = 0;
+  let lastFooterRepairStart = 0;
+
+  function scheduleFooterRepair(delay) {
+    window.clearTimeout(footerRepairTimer);
+    footerRepairTimer = window.setTimeout(() => {
+      footerRepairTimer = 0;
+      if (!document.hidden && isElementVisible(footerTitle)) runFooterRepairSequence();
+    }, delay);
+  }
 
   function footerQrPoint() {
     const rect = documentRect(footerQr.getBoundingClientRect());
-    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    return { x: (rect.left + rect.right) / 2, y: (rect.top + rect.bottom) / 2 };
   }
 
   function repairMarkPoint(spider) {
     const mark = spider.querySelector('.repair-spider-mark') || spider;
     const rect = documentRect(mark.getBoundingClientRect());
-    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    return { x: (rect.left + rect.right) / 2, y: (rect.top + rect.bottom) / 2 };
   }
 
   async function returnFooterSpiders(firstSpider, secondSpider) {
@@ -628,6 +638,7 @@
     if (!firstSpider || !secondSpider) return;
 
     footerRepairRunning = true;
+    lastFooterRepairStart = Date.now();
     let layer = null;
     try {
       await waitForVisiblePage();
@@ -676,6 +687,9 @@
       secondSpider.classList.remove('is-being-repaired');
       if (layer) layer.remove();
       footerRepairRunning = false;
+      if (!document.hidden && isElementVisible(footerTitle)) {
+        scheduleFooterRepair(Math.max(250, 10000 - (Date.now() - lastFooterRepairStart)));
+      }
     }
   }
 
@@ -704,6 +718,7 @@
   function requestCycleForVisibleRegion() {
     const region = visibleCycleRegion();
     if (!region || document.hidden) return;
+    if (isElementVisible(footerTitle) && !footerRepairRunning) runFooterRepairSequence();
     if (cycleRunning) {
       if (region !== currentCycleRegion) pendingRegionCycle = true;
       return;
