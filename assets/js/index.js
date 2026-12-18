@@ -103,6 +103,7 @@ syncMap()})();
         {short:'3DC',code:['const impresora = { ejes: 3, volumen_mm: "220×220×250",','  material: "PLA", boquilla_mm: 0.4, capa_mm: 0.2 };','console.table(impresora);']},
         {short:'PLANeT-DC',code:['const planeta = { vista: "Tierra", capa: "relieve",','  zoom: 4, rotacion: "activa", satelites: 12 };','console.table(planeta);']},
         {short:'DCNConect',code:['const cnc = { equipo: "Fadal", enlace: "serial",','  baudrate: 9600, buffer_tx: 128, estado: "listo" };','console.table(cnc);']},
+        {short:'DC-LAB',code:['const laboratorio = { tipo: "electrónica visual",','  proyecto: "DC-LAB", entorno: "navegador" };','console.table(laboratorio);']},
         {short:'EN DESARROLLO',code:['const proyecto = { fase: "diseño", siguiente: "integración",','  avance_pct: 72, estado: "en preparación" };','console.table(proyecto);']}
       ];
       let interactiveMode=false;
