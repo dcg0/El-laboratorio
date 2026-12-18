@@ -955,6 +955,11 @@ section[id] {
   object-fit: contain;
 }
 
+.site-header .nav .freecad-nav-button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
 .site-header .nav .freecad-nav-button span {
   position: absolute;
   width: 1px;
