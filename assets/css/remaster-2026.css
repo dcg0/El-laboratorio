@@ -915,3 +915,140 @@ section[id] {
     height: 62px;
   }
 }
+
+
+/* Botón y accesos rápidos de FreeCAD en la barra superior. */
+.site-header .nav .freecad-nav-wrap {
+  position: relative;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+}
+
+.site-header .nav .freecad-nav-button {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid #354154;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #0b1320, #080c14);
+  color: transparent;
+  line-height: 0;
+  cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.site-header .nav .freecad-nav-button img {
+  display: block;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.site-header .nav .freecad-nav-button span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.site-header .nav .freecad-nav-button:hover,
+.site-header .nav .freecad-nav-button:focus-visible,
+.site-header .nav .freecad-nav-button[aria-expanded="true"] {
+  transform: translateY(-1px);
+  border-color: #16d4ff;
+  background: #0b1b28;
+  box-shadow: 0 0 16px #00ccff35;
+  outline: 2px solid #16d4ff66;
+  outline-offset: 2px;
+}
+
+.site-header .nav .freecad-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 120;
+  display: grid;
+  gap: 7px;
+  width: min(280px, calc(100vw - 24px));
+  padding: 12px;
+  border: 1px solid #2b8caf;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #09131df7, #111323f7);
+  box-shadow: 0 20px 60px #000c, 0 0 26px #00ccff24;
+  backdrop-filter: blur(16px);
+}
+
+.site-header .nav .freecad-dropdown[hidden] {
+  display: none !important;
+}
+
+.site-header .nav .freecad-menu-title {
+  margin: 2px 5px 4px;
+  color: #6cddff;
+  font: 700 10px 'DM Mono', monospace;
+  letter-spacing: .12em;
+}
+
+.site-header .nav .freecad-menu-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #203b50;
+  border-radius: 8px;
+  background: #07121cd9;
+  color: #d7e8f4;
+  font: 600 11px 'DM Mono', monospace;
+  letter-spacing: .03em;
+  text-decoration: none;
+  transition: transform .18s ease, border-color .18s ease, background-color .18s ease;
+}
+
+.site-header .nav .freecad-menu-link span {
+  color: #7be5ff;
+  font-size: 14px;
+}
+
+.site-header .nav .freecad-menu-link:hover,
+.site-header .nav .freecad-menu-link:focus-visible {
+  transform: translateY(-1px);
+  border-color: #16d4ff;
+  background: #0b2635;
+  outline: 2px solid #16d4ff66;
+  outline-offset: 1px;
+}
+
+@media (max-width: 768px) {
+  .site-header .nav .freecad-nav-wrap {
+    display: flex;
+    width: 48px;
+    height: 48px;
+  }
+
+  .site-header .nav .freecad-dropdown {
+    position: fixed;
+    top: 88px;
+    right: 12px;
+    width: min(350px, calc(100vw - 24px));
+    max-height: calc(100vh - 108px);
+    overflow-y: auto;
+  }
+}
