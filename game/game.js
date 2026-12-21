@@ -21,6 +21,7 @@
 
 /* ======================= CONSTANTES GLOBALES ============================ */
 
+const GAME_API_VERSION = '1.3.1'; // compatibilidad solicitada para DC vs WiiZ
 const VW = 1280;              // ancho del lienzo
 const VH = 720;               // alto del lienzo
 const GROUND_Y = 566;         // línea de piso (pies del luchador)
@@ -531,18 +532,23 @@ SpecialArt.adrian = new Image();
 SpecialArt.adrian.src = 'assets/specials/adrian-charizard.png';
 SpecialArt.angel.src = 'assets/specials/angel-sprunkys.png';
 SpecialArt.angelSprunki = new Image();
-SpecialArt.angelSprunki.src = 'assets/specials/angel-sprunki-rainbow.png';
+SpecialArt.angelSprunki.src = 'assets/angel-custom/spunky.png';
+SpecialArt.angelBlack = new Image();
+SpecialArt.angelBlack.src = 'assets/angel-custom/spunky.png';
 const Miguel1MoveArt = { attack: new Image() };
 Miguel1MoveArt.attack.src = 'assets/specials/miguel1-can-attack.png';
 const MIGUEL1_AIR_ART = new Image();
 MIGUEL1_AIR_ART.src = 'assets/sprites/miguel1/miguel1-air-impact.png';
-const ProjectileArt = { miguel1: new Image(), miguel1Can: new Image(), craterCow: new Image(), weroProjectile: new Image(), verde: new Image(), angelShark: new Image(), morganHeart: new Image(), dog1: new Image(), dog2: new Image(), dog3: new Image() };
+const ProjectileArt = { miguel1: new Image(), miguel1Can: new Image(), craterCow: new Image(), weroProjectile: new Image(), verde: new Image(), angelShark: new Image(), angelFire: new Image(), angelBomb: new Image(), angelSpider: new Image(), morganHeart: new Image(), dog1: new Image(), dog2: new Image(), dog3: new Image() };
 ProjectileArt.miguel1.src = 'assets/projectiles/miguel-indio-bottle.png';
 ProjectileArt.miguel1Can.src = 'assets/projectiles/miguel-tecate-can.png';
 ProjectileArt.craterCow.src = 'assets/projectiles/crater-cow-skateboard.png';
 ProjectileArt.weroProjectile.src = 'assets/projectiles/wero-projectile.png';
 ProjectileArt.verde.src = 'assets/projectiles/verde.png';
 ProjectileArt.angelShark.src = 'assets/projectiles/angel-shark.png';
+ProjectileArt.angelFire.src = 'assets/angel-custom/fuego.png';
+ProjectileArt.angelBomb.src = 'assets/angel-custom/bomba.png';
+ProjectileArt.angelSpider.src = 'assets/angel-custom/spiderman.png';
 ProjectileArt.morganHeart.src = 'assets/projectiles/morgan-heart.png';
 ProjectileArt.dog1.src = 'assets/projectiles/dog-1.png';
 ProjectileArt.dog2.src = 'assets/projectiles/dog-2.png';
@@ -1300,6 +1306,13 @@ function buildMoves(bank) {
     duo: true, knockdown: true,
   });
   if (profile === 'angel') {
+    set.angelBomb = special({
+      id: 'angelBomb', name: 'BOMBA ANGEL', pose: P.sMK, startup: 3, active: 1, recovery: 12,
+      damage: 0, hitstun: 0, blockstun: 0, hitstop: 0, meter: 0, color: '#151522', fx: 'special', sfx: 'special', boxes: [],
+      proj: { vx: 7.0, vy: -5.0, w: 24, h: 28, renderW: 58, renderH: 72, y: -155, damage: 0, percentMaxHp: 0.20,
+        hitstun: 20, blockstun: 10, hitstop: 5, color: '#151522', life: 130, level: 'mid', pierce: 0, art: 'angelBomb', angelBomb: true, grav: 0.22 },
+      label: 'MK · BOMBA · 20% · EXPLOTA EL FUEGO',
+    });
     set.spRush = special({
       id: 'spRush', name: names.rush, pose: P.specialK, startup: 8, active: 12, recovery: 22,
       damage: 17, hitstun: 24, blockstun: 14, hitstop: 8, meter: 7, color: '#38d9ff',
@@ -1576,6 +1589,8 @@ class Fighter {
     this.angelSprunkiTimer = 0;
     this.angelSprunkiUsed = false;
     this.angelSprunkiMove = null;
+    this.angelFireCooldown = 0;
+    this.angelBombCooldown = 0;
     this.giantFormTimer = 0;
     this.giantFormCooldown = 0;
     this.giantTransformAge = 0;
@@ -1775,6 +1790,7 @@ class Fighter {
 
   /* ---------- Ciclo principal ---------- */
   update(world, input) {
+    // API 1.3.1: los comandos especiales nuevos se mantienen exclusivos de Angel.
     this.prevX = this.x;
     this.prevY = this.y;
     const rival = this.opponent();
@@ -2277,6 +2293,15 @@ class Fighter {
     }
     const freshQcb = mb.qcb() && mb.recent(6);
     const freshDp = mb.dp() && mb.recent(6);
+    /* Angel: comandos directos fáciles de ejecutar. Solo este personaje usa
+     * HP+HK para Sprunky negro y MK para bombas. Acepta toque simultáneo,
+     * botones mantenidos y mando porque Input traduce las tres fuentes igual. */
+    if (!input._ai && this.charId === 'angel' && onGround) {
+      const sprunkiCombo = (tap.hp && (tap.hk || input.btn.hk)) || (tap.hk && (tap.hp || input.btn.hp))
+        || (input.btn.hp && input.btn.hk && (tap.hp || tap.hk));
+      if (sprunkiCombo && !this.angelSprunkiUsed) { mb.clear(); return { id: 'angelSprunki' }; }
+      if (tap.mk && this.angelBombCooldown <= 0) { mb.clear(); return { id: 'angelBomb' }; }
+    }
     /* Raúl consume A + R1 como aumento visual; no inicia un movimiento ni crea hitboxes. */
     if (this.charId === 'raul' && !input._ai && !this.team?.isCPU && onGround
       && ((tap.lp && input.btn.hk) || (tap.hk && input.btn.lp))) {
@@ -2375,25 +2400,36 @@ class Fighter {
   }
   activateAngelSprunki(world) {
     if (this.charId !== 'angel' || this.angelSprunkiUsed || !this.alive) return false;
-    this.angelSprunkiUsed = true; this.angelSprunkiTimer = 10 * 60;
+    this.angelSprunkiUsed = true; this.angelSprunkiTimer = 5 * 60;
     this.angelSprunkiMove = { id: 'angelSprunki', type: 'special', kind: 'normal', angelSprunki: true,
-      startup: 0, active: 600, recovery: 0, boxes: [], damage: 0, hitstun: 0, blockstun: 0, hitstop: 0, color: '#38d9ff' };
+      startup: 0, active: 300, recovery: 0, boxes: [], damage: 0, hitstun: 0, blockstun: 0, hitstop: 0, color: '#151522' };
     this.move = this.angelSprunkiMove; this.moveFrame = 0; this.state = STATE.ATTACK; this.stateFrame = 0;
     this.vx = 0; this.vy = 0; this.onGround = true; this.blocking = false;
-    Audio.sfx.special(); world.announce?.('ÁNGEL · SPRUNKI · 10 SEGUNDOS', 2.0);
-    spawnRing(this.x, this.y - 170, '#38d9ff', 220, 0.58); spawnSpark(this.x, this.y - 180, '#ffffff', 36, 1.35);
+    Audio.sfx.special(); world.announce?.('ÁNGEL · SPRUNKY NEGRO · 5 SEGUNDOS', 2.0);
+    spawnRing(this.x, this.y - 170, '#151522', 220, 0.58); spawnSpark(this.x, this.y - 180, '#ffffff', 36, 1.35);
     return true;
   }
   fireAngelSprunki(world) {
-    const colors = ['#ff3b5f', '#ffd21f', '#38d9ff', '#7dff67', '#b86cff', '#ff8a35', '#ffffff'];
-    const angle = rand(0, Math.PI * 2), speed = rand(4.8, 8.2);
-    const color = colors[this.moveFrame % colors.length];
-    world.spawnProjectile(this, { vx: Math.cos(angle) * speed * this.facing, vy: Math.sin(angle), w: 10, h: 10,
-      spawnX: this.x, spawnY: this.y - 170, damage: 0, percentMaxHp: 0.05, hitstun: 12, blockstun: 8, hitstop: 3,
-      forceColor: color, color, life: 100, level: 'mid', pierce: 0 }, this.move);
-    spawnSpark(this.x, this.y - 170, '#ffffff', 12, 0.7);
+    if (this.angelFireCooldown > 0) return;
+    this.angelFireCooldown = 12;
+    world.spawnProjectile(this, { vx: 8.0, vy: rand(-0.25, 0.25), w: 42, h: 18, renderW: 132, renderH: 32,
+      spawnX: this.x + this.facing * 84, spawnY: this.y - 145, damage: 0, percentMaxHp: 0.20, hitstun: 18, blockstun: 10, hitstop: 4,
+      forceColor: '#ff6a18', color: '#ff6a18', life: 90, level: 'mid', pierce: 0, art: 'angelFire', angelFire: true }, this.move);
+    spawnSpark(this.x + this.facing * 70, this.y - 145, '#ffb52e', 16, 0.9);
+  }
+  fireAngelBomb(world) {
+    if (this.angelBombCooldown > 0) return;
+    this.angelBombCooldown = 18;
+    world.spawnProjectile(this, { vx: 7.0, vy: -5.0, w: 24, h: 28, renderW: 58, renderH: 72,
+      spawnX: this.x + this.facing * 65, spawnY: this.y - 155, damage: 0, percentMaxHp: 0.20, hitstun: 20, blockstun: 10, hitstop: 5,
+      forceColor: '#151522', color: '#151522', life: 130, level: 'mid', pierce: 0, art: 'angelBomb', angelBomb: true, grav: 0.22 }, this.move);
+    spawnSpark(this.x + this.facing * 65, this.y - 155, '#8d8dff', 10, 0.7);
   }
   startMove(world, entry, keepChain) {
+    if (this.charId === 'angel' && entry?.id === 'angelSprunki') {
+      this.activateAngelSprunki(world);
+      return;
+    }
     if (this.charId === 'miguel1' && entry?.id === 'miguelGiant') {
       const giantArt = Art.get('miguel1').giantFrame;
       if (this.giantFormPermanent || this.giantFormTimer > 0 || this.giantFormCooldown > 0
@@ -2783,9 +2819,6 @@ class Fighter {
     if (!this.universalShieldUsed && this.hp > 0 && this.hp / this.maxHp <= 0.90) {
       this.activateUniversalShield(this.team?.world);
     }
-    if (this.charId === 'angel' && !this.angelSprunkiUsed && this.hp > 0 && this.hp / this.maxHp <= 0.10) {
-      this.activateAngelSprunki(this.team?.world); return true;
-    }
     if (this.hp > 0 && this.maxHp > 0 && this.hp / this.maxHp <= 0.30) {
       this.team?.world?.spawnDogSupport(this);
     }
@@ -2950,7 +2983,7 @@ class Fighter {
     /* ADRIAN es un niño: conservar sus sprites, pero representarlo más pequeño
      * en combate sin alterar sus cajas de combate ni sus animaciones. */
     const visualScale = this.charId === 'angel'
-      ? (this.angelSharkTimer > 0 ? 1.08 : 0.82)
+      ? (this.angelSharkTimer > 0 ? 1.14 : 0.82)
       : (this.charId === 'refresh' ? 0.74 : (this.charId === 'adrian' ? 0.78 : 1));
     const h = (giantActive ? (giantPose ? baseH / giantFillY + (giantDrawH - baseH / giantFillY) * giantGrowth
       : baseH + (giantDrawH - baseH) * giantGrowth) : baseH)
@@ -3107,7 +3140,7 @@ class Projectile {
     this.y = Number.isFinite(spec.spawnY) ? spec.spawnY : owner.y + spec.y;
     this.prevY = this.y;
     this.vx = (spec.vx || 0) * owner.facing;
-    this.vy = spec.vy || 0; this.vertical = !!spec.vertical;
+    this.vy = spec.vy || 0; this.gravity = spec.grav || 0; this.vertical = !!spec.vertical;
     this.spiral = !!spec.spiral;
     this.spiralStrength = spec.spiralStrength || 0;
     this.spiralFrequency = spec.spiralFrequency || 0.42;
@@ -3123,6 +3156,10 @@ class Projectile {
     // La variante se decide al crear el apoyo y no cambia durante el combate.
     this.dogVariant = spec.dogVariant || 1;
     this.adrianFireball = !!spec.adrianFireball;
+    this.angelFire = !!spec.angelFire;
+    this.angelBomb = !!spec.angelBomb;
+    this.spiderSupport = !!spec.spiderSupport;
+    this.spiderHasHit = false;
     // Un perro solo puede hacer un impacto de 10%; al adherirse deja de ser dañino.
     this.dogHasHit = false;
     this.hitstun = spec.hitstun; this.blockstun = spec.blockstun;
@@ -3167,6 +3204,7 @@ class Projectile {
       this.vx = DOG_SUPPORT_SPEED * seekDirection;
       this.facing = seekDirection;
     }
+    this.vy += this.gravity;
     this.x += this.vx;
     this.y += this.vy + (this.spiral ? Math.sin(this.age * this.spiralFrequency) * this.spiralStrength : 0);
     this.age++;
@@ -3852,6 +3890,20 @@ class World {
           Audio.sfx.guardPush();
           break;
         }
+      }
+    }
+    /* Angel: una bomba que toca el fuego convierte ambos en una explosión
+     * del 20%. La interacción se limita por propietario a no afectar otros chars. */
+    const angelFire = this.projectiles.filter((p) => p.angelFire && !p.dead);
+    const angelBombs = this.projectiles.filter((p) => p.angelBomb && !p.dead);
+    for (const bomb of angelBombs) {
+      const fire = angelFire.find((flame) => flame.owner?.charId === bomb.owner?.charId && overlap(bomb.box(), flame.box()));
+      if (fire) {
+        bomb.dead = true; fire.dead = true;
+        this.spawnProjectile(bomb.owner, { spawnX: bomb.x, spawnY: bomb.y, vx: 0, vy: 0, w: 150, h: 130,
+          renderW: 180, renderH: 150, damage: 0, percentMaxHp: 0.20, hitstun: 24, blockstun: 10, hitstop: 8,
+          color: '#ff6a18', forceColor: '#ff6a18', life: 3, level: 'mid', pierce: 0, art: 'angelFire', angelFire: true }, { id: 'angelFireExplosion' });
+        spawnRing(bomb.x, bomb.y, '#ffb52e', 150, 0.52); spawnSpark(bomb.x, bomb.y, '#fff1a8', 28, 1.4);
       }
     }
     /* proyectiles */
