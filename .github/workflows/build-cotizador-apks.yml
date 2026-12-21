@@ -2,9 +2,14 @@ name: Build cotizador APKs
 
 on:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: GitHub release tag
+        required: true
+        default: v1.3.2-dc-vs-wizz-release
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -28,7 +33,20 @@ jobs:
       - name: Build S.I.D.C. APK
         working-directory: android-apps/sidc
         run: gradle --no-daemon assembleDebug
-      - name: Build ROJO APK
-        working-directory: android-apps/rojo
-        run: gradle --no-daemon assembleDebug
-      # assembleDebug is validation-only; APKs are not collected or uploaded.
+      - name: Package DC vs Wizz APK
+        working-directory: android-apps/sidc
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk DCvsWizz.apk
+          sha256sum DCvsWizz.apk > DCvsWizz.apk.sha256
+      - name: Publish DC vs Wizz release
+        working-directory: android-apps/sidc
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" \
+              --title "DC vs Wizz 1.3.2" \
+              --notes "Release 1.3.2 de DC vs Wizz para Android."
+          fi
+          gh release upload "$RELEASE_TAG" DCvsWizz.apk DCvsWizz.apk.sha256 --clobber
