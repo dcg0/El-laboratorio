@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; base-uri &#x27;none&#x27;; object-src &#x27;none&#x27;; frame-src &#x27;none&#x27;; form-action &#x27;self&#x27;; script-src &#x27;self&#x27;; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; https://fonts.gstatic.com; img-src &#x27;self&#x27; data: https:; media-src &#x27;self&#x27;; connect-src &#x27;self&#x27;; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#10091a">
+  <title>DCNConect versión Windows XP | Fadal 1 · Fadal 2 · Fadal 3</title>
+  <meta name="description" content="DCNConect versión Windows XP para máquinas CNC Fadal: paquete completo con instalador, kits Fadal 1, Fadal 2 y Fadal 3, guía Windows XP / Armada 110 y programas WinDNC, License Manager y NC Link.">
+  <link rel="canonical" href="https://dcg0.github.io/El-laboratorio/dcnconect-xp.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DC Laboratory">
+  <meta property="og:title" content="DCNConect versión Windows XP | Fadal 1 · Fadal 2 · Fadal 3">
+  <meta property="og:description" content="Paquete completo para Windows XP: instalador .hta, kits Fadal 1, Fadal 2 y Fadal 3, guía Armada 110 y programas originales WinDNC, License Manager y NC Link.">
+  <meta property="og:url" content="https://dcg0.github.io/El-laboratorio/dcnconect-xp.html">
+  <meta property="og:image" content="https://dcg0.github.io/El-laboratorio/assets/dcnconect-xp-logo.png">
+  <meta property="og:image:alt" content="Logo DCNConect Fadal con máquina CNC">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DCNConect versión Windows XP | Fadal 1 · Fadal 2 · Fadal 3">
+  <meta name="twitter:description" content="Paquete completo para Windows XP con kits Fadal 1, Fadal 2 y Fadal 3.">
+  <meta name="twitter:image" content="https://dcg0.github.io/El-laboratorio/assets/dcnconect-xp-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10091a;
+      --panel: rgba(18, 10, 29, .9);
+      --line: rgba(184, 134, 232, .25);
+      --text: #fbf5ff;
+      --muted: #c2b3ce;
+      --cyan: #bd7cff;
+      --cyan-soft: #e4c5ff;
+      --red: #ff6a9e;
+      --green: #75e7bd;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      isolation: isolate;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.7 Manrope, sans-serif;
+    }
+    .page-background { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+    .page-background::before {
+      position: absolute;
+      inset: -2%;
+      background: url('assets/dcnconect-xp-logo.png') center 30% / cover no-repeat;
+      content: '';
+      opacity: .16;
+      filter: saturate(.88);
+      transform: scale(1.02);
+    }
+    .page-background::after {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 76% 8%, rgba(170, 80, 245, .22), transparent 55%),
+        linear-gradient(180deg, rgba(10, 5, 17, .56), rgba(10, 5, 17, .84) 50%, rgba(10, 5, 17, .97));
+      content: '';
+    }
+    a { color: inherit; }
+    .shell { width: min(1120px, calc(100% - 36px)); margin: 0 auto; padding-bottom: 64px; }
+    .back {
+      display: inline-flex;
+      margin: 24px 0 0;
+      color: var(--cyan-soft);
+      font: 500 10px 'DM Mono', monospace;
+      letter-spacing: .14em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .back:hover, .text-link:hover { color: #fff; }
+    .hero { padding: 36px 0 32px; }
+    .eyebrow, .section-kicker, .button-kicker, .spec-label {
+      color: var(--cyan-soft);
+      font: 500 10px 'DM Mono', monospace;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin: 0 9px 1px 0;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 13px var(--green);
+      content: '';
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 920px;
+      margin: 15px 0 15px;
+      font: 900 clamp(48px, 8vw, 96px)/.9 'Barlow Condensed', sans-serif;
+      letter-spacing: -.045em;
+      text-transform: uppercase;
+    }
+    h1 span { color: var(--cyan); }
+    .hero-copy { max-width: 830px; margin-bottom: 22px; color: #d6c8e4; font-size: 16px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+    .badge {
+      padding: 6px 9px;
+      border: 1px solid rgba(211, 166, 255, .3);
+      border-radius: 4px;
+      background: rgba(13, 7, 22, .76);
+      color: #f0ddff;
+      font: 500 9px 'DM Mono', monospace;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 11px; align-items: stretch; }
+    .button {
+      display: flex;
+      min-height: 78px;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      padding: 13px 17px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: rgba(12, 6, 20, .84);
+      color: var(--text);
+      text-decoration: none;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .button:hover, .button:focus-visible { transform: translateY(-3px); border-color: var(--cyan); box-shadow: 0 0 24px rgba(180, 103, 255, .2); outline: none; }
+    .button-primary {
+      min-width: min(100%, 278px);
+      border-color: rgba(189, 124, 255, .85);
+      background: linear-gradient(130deg, rgba(119, 47, 190, .96), rgba(45, 18, 72, .98));
+      box-shadow: 0 0 25px rgba(180, 103, 255, .2);
+    }
+    .button-primary:hover { background: linear-gradient(130deg, rgba(148, 70, 224, .98), rgba(58, 22, 91, .99)); }
+    .button-kicker { color: #eedaff; font-size: 9px; }
+    .button strong { font: 800 25px/1 'Barlow Condensed', sans-serif; letter-spacing: .02em; text-transform: uppercase; }
+    .button small { color: #cdbbd9; font-size: 10px; }
+    .hero-note { margin: 13px 0 0; color: #aa98b9; font-size: 11px; }
+    .hero-logo {
+      display: block;
+      width: min(100%, 340px);
+      height: auto;
+      margin: 0 0 22px;
+      border: 1px solid rgba(211, 166, 255, .3);
+      border-radius: 14px;
+      background: #fff;
+    }
+    .section { margin: 22px 0; padding: clamp(22px, 4vw, 38px); border: 1px solid var(--line); border-radius: 18px; background: var(--panel); box-shadow: 0 20px 60px rgba(0, 0, 0, .22); backdrop-filter: blur(8px); }
+    .section h2 { margin: 5px 0 12px; font: 800 clamp(32px, 5vw, 52px)/.98 'Barlow Condensed', sans-serif; text-transform: uppercase; }
+    .section h2 span { color: var(--cyan); }
+    .section-intro { max-width: 900px; color: var(--muted); }
+    .compatibility {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .spec { padding: 15px 16px; border-left: 2px solid var(--cyan); background: rgba(157, 77, 220, .11); }
+    .spec-label { display: block; margin-bottom: 6px; color: var(--cyan-soft); font-size: 9px; }
+    .spec strong { display: block; font: 700 20px/1.1 'Barlow Condensed', sans-serif; text-transform: uppercase; }
+    .spec span:last-child { display: block; margin-top: 5px; color: #bba9c7; font-size: 11px; line-height: 1.55; }
+    .callout {
+      margin: 20px 0 0;
+      padding: 14px 16px;
+      border-left: 3px solid var(--red);
+      background: rgba(255, 106, 158, .1);
+      color: #cdbed7;
+      font-size: 12px;
+    }
+    .release-box {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+      margin-top: 22px;
+      padding: 19px;
+      border: 1px solid rgba(117, 231, 189, .34);
+      border-radius: 12px;
+      background: linear-gradient(120deg, rgba(28, 15, 42, .78), rgba(12, 6, 20, .78));
+    }
+    .release-box p { margin: 6px 0 0; color: #bca9c7; font-size: 11px; }
+    .release-box code { overflow-wrap: anywhere; }
+    .text-link {
+      color: var(--cyan-soft);
+      font: 500 10px 'DM Mono', monospace;
+      letter-spacing: .06em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .release-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .release-actions .text-link { display: inline-flex; min-height: 38px; align-items: center; padding: 9px 12px; border: 1px solid rgba(183, 131, 224, .28); border-radius: 6px; background: rgba(10, 5, 17, .6); }
+    .steps { margin: 18px 0 0; padding-left: 20px; color: #d6c8e4; }
+    .steps li { margin-bottom: 8px; }
+    .steps code { color: #f0ddff; }
+    .footer { padding: 21px 22px; border: 1px solid var(--line); border-radius: 12px; background: rgba(12, 6, 20, .88); color: #aa98b9; font-size: 11px; line-height: 1.8; }
+    .footer a { color: var(--cyan-soft); }
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 24px, 620px); }
+      .hero { padding-top: 25px; }
+      .compatibility { grid-template-columns: 1fr; }
+      .release-box { grid-template-columns: 1fr; }
+      .release-actions { justify-content: flex-start; }
+      .page-background::before { background-position: 53% center; }
+    }
+    @media (max-width: 460px) {
+      .button-primary { width: 100%; }
+      .actions { display: grid; grid-template-columns: 1fr; }
+      .button { width: 100%; }
+      .section { padding: 21px 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-background" aria-hidden="true"></div>
+  <main class="shell">
+    <a class="back" href="./">← Volver a DC Laboratory</a>
+    <header class="hero">
+      <p class="eyebrow">DC LABORATORY · WINDOWS XP · CNC FADAL</p>
+      <img class="hero-logo" src="assets/dcnconect-xp-logo.png" alt="Logo DCNConect Fadal con máquina CNC" width="1080" height="1078" decoding="async">
+      <h1>DCNConect <span>Windows XP</span></h1>
+      <p class="hero-copy">Paquete completo para Windows XP con instalador automático, menú de apps, fondo CNC Fadal 1024×768, guía Windows XP / Armada 110 y los programas originales WinDNC, License Manager y NC Link Free, sin modificarlos.</p>
+      <div class="badges" aria-label="Contenido principal">
+        <span class="badge">Windows XP</span>
+        <span class="badge">Fadal 1 · Fadal 2 · Fadal 3</span>
+        <span class="badge">WinDNC · License Manager · NC Link</span>
+      </div>
+      <div class="actions">
+        <a class="button button-primary" href="https://github.com/dcg0/El-laboratorio/releases/download/dcnconect-xp-v1/DCNConnect-Fadal-Windows-XP-Paquete-Completo.zip" target="_blank" rel="noopener noreferrer">
+          <span class="button-kicker">PAQUETE COMPLETO · ZIP · 20 MB</span>
+          <strong>Descargar paquete XP ↓</strong>
+          <small>DCNConnect-Fadal-Windows-XP-Paquete-Completo.zip</small>
+        </a>
+        <a class="button" href="https://github.com/dcg0/El-laboratorio/releases/tag/dcnconect-xp-v1" target="_blank" rel="noopener noreferrer">
+          <span class="button-kicker">RELEASE · NOTAS Y HASH</span>
+          <strong>Ver release ↗</strong>
+          <small>Contenido verificado por listado del ZIP</small>
+        </a>
+      </div>
+      <p class="hero-note">Verifica el SHA-256 antes de instalar. Los instaladores de WinDNC y License Manager son originales de terceros: pulsa Siguiente/Aceptar en sus ventanas.</p>
+    </header>
+
+    <section class="section" aria-labelledby="kits-title">
+      <p class="section-kicker">KITS DE MARCA</p>
+      <h2 id="kits-title">Fadal 1 · Fadal 2 · <span>Fadal 3</span></h2>
+      <p class="section-intro">Cada kit incluye su icono <code>.ico</code>, el script para crear el acceso directo en el escritorio y su <code>LEEME.txt</code>. El nombre visible dentro de cada programa original no se modifica.</p>
+      <div class="compatibility" aria-label="Kits Fadal">
+        <div class="spec"><span class="spec-label">KIT 1</span><strong>Fadal 1</strong><span>Icono y acceso directo «Fadal 1» para abrir el programa que elijas.</span></div>
+        <div class="spec"><span class="spec-label">KIT 2</span><strong>Fadal 2</strong><span>Icono y acceso directo «Fadal 2» para abrir el programa que elijas.</span></div>
+        <div class="spec"><span class="spec-label">KIT 3</span><strong>Fadal 3</strong><span>Icono y acceso directo «Fadal 3» para abrir el programa que elijas.</span></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="instalar-title">
+      <p class="section-kicker">INSTALACIÓN EN 5 PASOS</p>
+      <h2 id="instalar-title">Solo para <span>descargar e instalar</span></h2>
+      <ol class="steps">
+        <li>Descarga el ZIP completo y verifica su SHA-256.</li>
+        <li>En Windows XP, clic derecho sobre el ZIP → «Extraer todo…» y descomprime todo en una carpeta (por ejemplo, el Escritorio).</li>
+        <li>Abre la carpeta y haz doble clic en <code>Instalar DCNConnect Fadal.hta</code>. Si XP muestra un aviso de seguridad, pulsa «Sí».</li>
+        <li>Pulsa «INSTALAR TODO»: copia los archivos a <code>C:\DCNConnect Fadal</code>, pone el fondo CNC Fadal y crea los accesos directos. Después abre solo los instaladores de WinDNC y License Manager.</li>
+        <li>En el escritorio abre «DCNConnect Fadal» y añade tus programas con «Añadir app…» o arrastrando el <code>.exe</code>.</li>
+      </ol>
+      <div class="release-box">
+        <div>
+          <span class="spec-label">VERIFICACIÓN DEL PAQUETE COMPLETO</span>
+          <strong>SHA-256: <code>78cfa093651258eedf25b7237810b33e3a7e290e5ef66b4880157ab962a7c8fa</code></strong>
+          <p>20,843,902 bytes · 21 archivos verificados por listado del ZIP: instalador .hta, menú, fondo 1024×768, guía Armada 110, WinDNC, License Manager, NC Link Free y kits Fadal 1/2/3.</p>
+        </div>
+        <div class="release-actions">
+          <a class="text-link" href="https://github.com/dcg0/El-laboratorio/releases/tag/dcnconect-xp-v1" target="_blank" rel="noopener noreferrer">Release oficial ↗</a>
+          <a class="text-link" href="https://dcnconect.github.io/DCNConect/" target="_blank" rel="noopener noreferrer">DCNConect ↗</a>
+        </div>
+      </div>
+      <p class="callout"><strong>Nota:</strong> el instalador de DCNConnect no modifica los programas originales. Si el fondo no cambia al instante: clic derecho en el escritorio → Propiedades → Escritorio → «Fondo CNC Fadal 1024x768».</p>
+    </section>
+
+    <footer class="footer">Ficha de DC Laboratory para DCNConect versión Windows XP. Paquete para Windows XP con programas originales de terceros incluidos tal cual. Consulta la <a href="https://github.com/dcg0/El-laboratorio/releases/tag/dcnconect-xp-v1" target="_blank" rel="noopener noreferrer">release oficial ↗</a> para revisar el contenido y el hash.</footer>
+  </main>
+</body>
+</html>
