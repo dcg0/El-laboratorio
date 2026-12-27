@@ -1,7 +1,7 @@
 /* Robot soldador en Descargas: solo celular, solo últimos 3 iconos redondos.
-   El robot entra desde un lado, recorre lentamente la circunferencia de cada
-   icono con chispas y una silueta naranja que se desvanece, sale de la
-   pantalla y repite la simulación después de 10 segundos.
+   La capa vive dentro de #descargas (absolute + overflow hidden en la
+   sección): el robot entra y sale por los lados de esa misma sección y
+   nunca aparece fuera de ella ni sobre el header/logo de la esquina.
    La animación la controla assets/js/welding-robot.js; este archivo solo
    presenta la capa y el robot (imagen tal cual, sin sustituirla). */
 
@@ -10,11 +10,16 @@
 }
 
 @media (max-width: 720px) {
+  #descargas {
+    position: relative;
+    overflow: hidden;
+  }
+
   .welding-robot-layer {
     display: block;
-    position: fixed;
+    position: absolute;
     inset: 0;
-    z-index: 999;
+    z-index: 2;
     overflow: hidden;
     pointer-events: none;
   }
