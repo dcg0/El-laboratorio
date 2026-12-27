@@ -110,6 +110,10 @@
     wrap.innerHTML = '<span class="dc-scanner-beam"></span>'
       + '<span class="dc-scanner-ring"></span>'
       + '<img class="dc-scanner-robot-img" alt="" draggable="false" decoding="async" src="' + ROBOT_SRC + '">';
+    // Sin foco: al tocar un <button>, el navegador lo enfoca y en el
+    // celular eso DESPLAZA la pantalla hasta el bot. tabindex=-1 evita
+    // que el toque mueva la vista; el clic sigue funcionando igual.
+    wrap.tabIndex = -1;
     layer.appendChild(wrap);
     document.body.appendChild(layer);
     return { layer, wrap, img: wrap.querySelector('img') };
@@ -204,7 +208,6 @@
       wrap.classList.add('is-scanning-run');
       wrap.dataset.scannerRun = String(Number(wrap.dataset.scannerRun || 0) + 1);
       wrap.dataset.scannerScanned = '0';
-      const savedScroll = window.scrollY;
       const homeNow = homePoint();
       let current = { pageX: homeNow.pageX, pageY: homeNow.pageY };
 
@@ -222,8 +225,9 @@
 
       for (const target of ordered) {
         if (document.hidden) await pause(400);
-        // La página nunca se mueve sola: se restaura si algo la desplazó.
-        if (Math.abs(window.scrollY - savedScroll) > 2) window.scrollTo(savedScroll, savedScroll);
+        // NUNCA se desplaza la página: ni scrollTo, ni scrollIntoView,
+        // ni foco. El recorrido es solo el bot y los marcos superpuestos;
+        // window.scrollY queda idéntico de principio a fin.
         if (!target.docWidth) continue;
 
         let hover = {
@@ -271,8 +275,7 @@
       }
 
       // Regresa junto al QR azul, abajo a la izquierda, y ahí se queda
-      // planeando hasta el siguiente clic.
-      if (Math.abs(window.scrollY - savedScroll) > 2) window.scrollTo(savedScroll, savedScroll);
+      // planeando hasta el siguiente clic (sin tocar el scroll).
       const homeEnd = homePoint();
       const distHome = Math.hypot(homeEnd.pageX - current.pageX, homeEnd.pageY - current.pageY);
       await flyTo(wrap, current, homeEnd, clamp(500 + distHome * 0.8, 700, 2000));
@@ -282,6 +285,11 @@
     }
 
     wrap.addEventListener('click', () => {
+      // Si el navegador llegó a enfocar el botón, se retira el foco sin
+      // desplazar la vista (preventScroll evita el salto de pantalla).
+      if (document.activeElement === wrap) {
+        try { wrap.blur({ preventScroll: true }); } catch (e) { wrap.blur(); }
+      }
       runScan().catch((error) => {
         console.error('El robot escáner se detuvo.', error);
         scanning = false;
