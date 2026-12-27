@@ -1,8 +1,8 @@
 /* Robot soldador azul de tarjetas; independiente del robot de Descargas.
- * Recorre una tarjeta visible por vez con la punta sobre el borde y deja
- * una estela azul que se desvanece. Conserva el avance al hacer scroll:
- * espera nuevas tarjetas visibles hasta completar todas, sale de la
- * sección y espera 10 segundos antes de iniciar otro ciclo. La capa se
+ * Recorre todas las tarjetas una a una con la punta sobre el borde y deja
+ * una estela azul que se desvanece. Al completar todas, sale de la sección
+ * y espera 10 segundos antes de iniciar otro ciclo, sin depender del scroll.
+ * Conserva el avance si la sección deja de verse. La capa se
  * recorta en #proyectos, no recibe eventos y respeta movimiento reducido.
  */
 (function () {
@@ -35,7 +35,6 @@
   var canvas = layer.querySelector('.weld-cards-canvas');
   var ctx = canvas.getContext('2d');
   var robot = layer.querySelector('.weld-cards-robot');
-  var header = document.querySelector('.site-header');
 
   var phase = 'await'; /* await | enter | weld | move | exit | cooldown */
   var phaseStart = 0;
@@ -48,6 +47,7 @@
   var canvasHeight = 0;
   var raf = null;
   var sectionVisible = false;
+  var pausedAt = null;
 
   function clamp(t) { return Math.max(0, Math.min(1, t)); }
   function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
@@ -63,22 +63,22 @@
       (point.y - TIP_Y * h).toFixed(1) + 'px,0)';
   }
 
-  function visible(card) {
-    var r = card.getBoundingClientRect();
-    var top = 0;
-    if (header) {
-      var hr = header.getBoundingClientRect();
-      if (hr.top <= 0 && hr.bottom > 0) top = hr.bottom;
+  /* Al iniciar, se elige una tarjeta visible; después se completa la vuelta
+     en el orden del DOM aunque el resto quede fuera de la pantalla. */
+  function firstVisible() {
+    var height = window.innerHeight || document.documentElement.clientHeight;
+    for (var i = 0; i < cards.length; i++) {
+      var r = cards[i].getBoundingClientRect();
+      if (r.width > 40 && Math.min(r.bottom, height) - Math.max(r.top, 0) >= 40) return i;
     }
-    var bottom = window.innerHeight || document.documentElement.clientHeight;
-    return r.width > 40 && r.height > 40 && Math.min(r.bottom, bottom) - Math.max(r.top, top) > 80;
+    return 0;
   }
 
-  /* Orden del DOM, sin repetir una tarjeta hasta terminar las demás. */
   function findNext(after) {
+    if (after < 0 && completed.size === 0) return firstVisible();
     for (var step = 1; step <= cards.length; step++) {
       var i = (after + step + cards.length) % cards.length;
-      if (!completed.has(i) && visible(cards[i])) return i;
+      if (!completed.has(i)) return i;
     }
     return -1;
   }
@@ -204,41 +204,32 @@
         begin('enter', now);
       }
     } else if (phase === 'enter' || phase === 'weld') {
-      if (!visible(cards[current])) {
-        hide(); clearCanvas();
-        begin('await', now); /* retomar luego sin marcar como terminada */
+      g = geometry(cards[current]);
+      if (phase === 'enter') {
+        t = clamp(elapsed / ENTER_MS);
+        end = point(g, 0);
+        var w = robot.offsetWidth || 72;
+        setTip({ x: mix(-(1 - TIP_X) * w - 30, end.x, ease(t)), y: end.y });
+        if (t >= 1) begin('weld', now);
       } else {
-        g = geometry(cards[current]);
-        if (phase === 'enter') {
-          t = clamp(elapsed / ENTER_MS);
-          end = point(g, 0);
-          var w = robot.offsetWidth || 72;
-          setTip({ x: mix(-(1 - TIP_X) * w - 30, end.x, ease(t)), y: end.y });
-          if (t >= 1) begin('weld', now);
-        } else {
-          progress = clamp(elapsed / WELD_MS);
-          setTip(point(g, progress));
-          draw(g, progress, 1, true);
-          if (progress >= 1) {
-            completed.add(current);
-            next = findNext(current);
-            if (next !== -1) begin('move', now);
-            else begin('exit', now);
-          }
+        progress = clamp(elapsed / WELD_MS);
+        setTip(point(g, progress));
+        draw(g, progress, 1, true);
+        if (progress >= 1) {
+          completed.add(current);
+          next = findNext(current);
+          if (next !== -1) begin('move', now);
+          else begin('exit', now);
         }
       }
     } else if (phase === 'move') {
-      if (!visible(cards[next])) {
-        begin('exit', now);
-      } else {
-        g = geometry(cards[current]);
-        target = point(geometry(cards[next]), 0);
-        t = clamp(elapsed / MOVE_MS);
-        end = point(g, 1);
-        setTip({ x: mix(end.x, target.x, ease(t)), y: mix(end.y, target.y, ease(t)) });
-        draw(g, 1, 1 - t, false);
-        if (t >= 1) { current = next; progress = 0; begin('weld', now); }
-      }
+      g = geometry(cards[current]);
+      target = point(geometry(cards[next]), 0);
+      t = clamp(elapsed / MOVE_MS);
+      end = point(g, 1);
+      setTip({ x: mix(end.x, target.x, ease(t)), y: mix(end.y, target.y, ease(t)) });
+      draw(g, 1, 1 - t, false);
+      if (t >= 1) { current = next; progress = 0; begin('weld', now); }
     } else if (phase === 'exit') {
       g = geometry(cards[current]);
       end = point(g, 1);
@@ -257,13 +248,16 @@
 
   function start() {
     if (raf === null && sectionVisible && !reduced.matches && !document.hidden) {
-      /* Si se interrumpió fuera de la pantalla, retomar desde una tarjeta visible. */
-      if (phase !== 'cooldown' && phase !== 'await') begin('await', performance.now());
+      if (pausedAt !== null) {
+        phaseStart += performance.now() - pausedAt;
+        pausedAt = null;
+      }
       raf = window.requestAnimationFrame(frame);
     }
   }
   function stop() {
     if (raf !== null) window.cancelAnimationFrame(raf);
+    if (pausedAt === null) pausedAt = performance.now();
     raf = null; hide(); clearCanvas();
   }
 
