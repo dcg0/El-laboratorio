@@ -141,6 +141,13 @@ for (const question of [
     `falso positivo: inventó o devolvió un enlace; respuesta: ${unknown}`);
 }
 
+// Sin lanzador fijo: Lucy solo se abre desde el botón Info (data-lucy-open)
+check("sin-icono-fijo", !source.includes("lucy-chat-trigger"),
+  "index.js aún referencia el icono fijo circular de Lucy");
+check("sin-icono-fijo", !source.includes("showInvite"),
+  "index.js aún muestra la invitación temporal flotante de Lucy");
+check("sin-icono-fijo", source.includes("data-lucy-open"),
+  "falta la apertura del chat desde el botón Info de la tarjeta");
 if (failures.length) {
   console.error(`lucy-answers.test.cjs: ${failures.length} fallas concretas`);
   for (const failure of failures) console.error(`- ${failure}`);
