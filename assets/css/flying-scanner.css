@@ -1,9 +1,16 @@
-/* Robot volador escáner: fijo en la esquina inferior izquierda.
+/* Robot volador escáner: anclado a la PÁGINA, abajo a la izquierda junto
+   al QR azul del final (no fijo a la pantalla del celular ni del monitor,
+   en versión móvil y en PC). La capa cubre toda la altura de la página:
+   al deslizar hacia arriba el bot se va con la página y sale de la
+   pantalla; al darle clic hace el recorrido de abajo hacia arriba por
+   todas las tarjetas y regresa junto al QR, donde se queda.
    La capa deja pasar todos los toques; solo el propio bot es clicable.
    Nunca mueve la página: el scroll es únicamente de la persona. */
 .dc-scanner-layer {
-  position: fixed;
-  inset: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
   z-index: 95;
   overflow: hidden;
   pointer-events: none;
