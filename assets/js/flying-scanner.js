@@ -4,12 +4,10 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (typeof Element.prototype.animate !== 'function') return;
 
-  const START_DELAY_MS = 10000;
   const ROBOT_SRC = 'assets/flying-scanner/scanner-robot.png';
   const header = document.querySelector('.site-header');
   const logo = document.querySelector('.site-header .brand img, .site-header .brand picture img');
-  const terminal = document.querySelector('.mini-term');
-  if (!terminal) return;
+  if (!header) return;
 
   const pause = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
   const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
@@ -24,11 +22,25 @@
   };
 
   const headerBottom = () => {
-    if (!header) return 0;
     const r = header.getBoundingClientRect();
     return r.bottom > 0 ? r.bottom : 0;
   };
   const logoRect = () => (logo ? logo.getBoundingClientRect() : null);
+  const robotWidth = () => (window.innerWidth <= 640 ? 74 : 94);
+
+  // Posición fija del bot: esquina inferior izquierda de la pantalla.
+  // Nunca mueve la página: el scroll es solo de la persona.
+  function homePoint() {
+    const w = robotWidth();
+    const halfW = w / 2;
+    const halfH = (w * 0.64) / 2;
+    return {
+      x: halfW + 18,
+      y: window.innerHeight - halfH - 22,
+      halfW,
+      halfH,
+    };
+  }
 
   function pointBlockedByChrome(x, y, halfW, halfH) {
     const hb = headerBottom();
@@ -42,8 +54,6 @@
     return false;
   }
 
-  const robotWidth = () => (window.innerWidth <= 640 ? 74 : 94);
-
   function collectTargets() {
     const byRect = new Map();
     const add = (el, kind) => {
@@ -52,14 +62,17 @@
       if (!r.width || !r.height) return;
       const key = `${Math.round(r.left)}|${Math.round(r.top)}|${Math.round(r.width)}|${Math.round(r.height)}`;
       const prev = byRect.get(key);
-      if (!prev || kind === 'download') byRect.set(key, { el, kind, rect: r });
+      if (!prev || kind === 'download') byRect.set(key, { el, kind });
     };
     document.querySelectorAll('#proyectos .project-card').forEach((el) => add(el, 'card'));
     document.querySelectorAll('#descargas .app-icon-link').forEach((el) => add(el, 'download'));
     document.querySelectorAll('#servicios .service').forEach((el) => add(el, 'card'));
     document.querySelectorAll('.qrqr-end').forEach((el) => add(el, 'card'));
     return Array.from(byRect.values())
-      .map((t) => ({ ...t, docTop: t.rect.top + window.scrollY, docLeft: t.rect.left + window.scrollX }))
+      .map((t) => {
+        const r = t.el.getBoundingClientRect();
+        return { ...t, docTop: r.top + window.scrollY, docLeft: r.left + window.scrollX };
+      })
       .sort((a, b) => a.docTop - b.docTop || a.docLeft - b.docLeft);
   }
 
@@ -67,8 +80,10 @@
     const layer = document.createElement('div');
     layer.className = 'dc-scanner-layer';
     layer.setAttribute('aria-hidden', 'true');
-    const wrap = document.createElement('div');
+    const wrap = document.createElement('button');
+    wrap.type = 'button';
     wrap.className = 'dc-scanner-robot-wrap';
+    wrap.setAttribute('aria-label', 'Robot escáner: tocar para escanear la página');
     wrap.innerHTML = '<span class="dc-scanner-beam"></span>'
       + '<span class="dc-scanner-ring"></span>'
       + '<img class="dc-scanner-robot-img" alt="" draggable="false" decoding="async" src="' + ROBOT_SRC + '">';
@@ -87,14 +102,11 @@
     });
   }
 
-  function transformFor(x, y, w) {
-    return `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
-  }
+  const transformFor = (x, y) => `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
 
   function flyTo(wrap, from, to, duration, easing) {
-    const w = robotWidth();
-    const fromT = transformFor(from.x, from.y, w);
-    const toT = transformFor(to.x, to.y, w);
+    const fromT = transformFor(from.x, from.y);
+    const toT = transformFor(to.x, to.y);
     wrap.style.transform = fromT;
     const anim = wrap.animate([{ transform: fromT }, { transform: toT }], {
       duration, easing: easing || 'cubic-bezier(.22,.68,.2,1)', fill: 'forwards',
@@ -111,7 +123,6 @@
     const pad = 8;
     const frame = document.createElement('span');
     frame.className = 'dc-scan-frame';
-    // La capa es fija: el marco usa coordenadas de la ventana, no del documento.
     frame.style.left = `${r.left - pad}px`;
     frame.style.top = `${r.top - pad}px`;
     frame.style.width = `${r.width + pad * 2}px`;
@@ -128,116 +139,107 @@
     return { x: r.left + r.width / 2, y: r.top + r.height * 0.32 };
   }
 
-  async function run() {
+  async function init() {
     const { layer, wrap, img } = createScene();
     await waitForImage(img);
     if (!img.naturalWidth) { layer.remove(); return; }
 
     const w = robotWidth();
-    const halfW = w / 2;
-    const halfH = (w * 0.64) / 2;
-
-    // Aparece justo en la sección de la terminal, sin tapar header ni logo.
-    const termRect = terminal.getBoundingClientRect();
-    let start = {
-      x: clamp(termRect.right - 56, halfW + 8, window.innerWidth - halfW - 8),
-      y: clamp(termRect.top + 30, headerBottom() + halfH + 10, window.innerHeight - halfH - 8),
-    };
-    if (pointBlockedByChrome(start.x, start.y, halfW, halfH)) {
-      start = {
-        x: clamp(window.innerWidth - halfW - 18, halfW + 8, window.innerWidth - halfW - 8),
-        y: clamp(termRect.top + 34, headerBottom() + halfH + 10, window.innerHeight - halfH - 8),
-      };
-    }
-
     wrap.style.width = `${w}px`;
     wrap.style.left = '0';
     wrap.style.top = '0';
-    wrap.style.transform = transformFor(start.x, start.y, w);
-    const appear = wrap.animate(
-      [{ opacity: 0 }, { opacity: 1 }],
-      { duration: 700, easing: 'ease-out', fill: 'forwards' },
-    );
+    const home = homePoint();
+    wrap.style.transform = transformFor(home.x, home.y);
+    const appear = wrap.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: 700, easing: 'ease-out', fill: 'forwards',
+    });
     await appear.finished.catch(() => {});
     wrap.style.opacity = '1';
     appear.cancel();
+    wrap.dataset.scannerReady = 'true';
 
-    // Se queda un momento en la terminal antes de iniciar el recorrido.
-    await pause(1800);
+    let scanning = false;
 
-    let current = { ...start };
-    const targets = collectTargets();
-    // Orden de lectura (arriba -> abajo); dentro de cada fila el azar manda.
-    const rows = [];
-    for (const t of targets) {
-      const last = rows[rows.length - 1];
-      if (last && Math.abs(t.docTop - last[0].docTop) < 90) last.push(t);
-      else rows.push([t]);
-    }
-    const ordered = [];
-    for (const row of rows) ordered.push(...shuffle(row));
-    // Se escanea una selección al azar: ~2 de cada 3 elementos.
-    const toScan = new Set(ordered.filter(() => Math.random() < 0.55));
+    async function runScan() {
+      if (scanning) return;
+      scanning = true;
+      wrap.classList.add('is-scanning-run');
+      wrap.dataset.scannerRun = String(Number(wrap.dataset.scannerRun || 0) + 1);
+      const savedScroll = window.scrollY;
+      const homeNow = homePoint();
+      let current = { x: homeNow.x, y: homeNow.y };
 
-    for (const target of ordered) {
-      if (document.hidden) await pause(400);
-      let r = target.el.getBoundingClientRect();
-      if (!r.width) continue;
-      // Si la persona ya bajó más allá de esta tarjeta, se omite: el recorrido
-      // continúa desde lo que sigue visible, sin regresar hacia arriba.
-      if (r.bottom < headerBottom() + 30) continue;
-      // Si el siguiente punto quedó fuera de la ventana, la página baja con el
-      // robot para que el recorrido completo se vea en pantalla.
-      if (r.top < headerBottom() + 16 || r.bottom > window.innerHeight - 70) {
-        const destY = Math.max(0, r.top + window.scrollY - headerBottom() - 44);
-        window.scrollTo({ top: destY, behavior: 'smooth' });
-        await pause(650);
-        r = target.el.getBoundingClientRect();
-        if (!r.width || r.bottom < headerBottom() + 30) continue;
+      const targets = collectTargets();
+      // De abajo hacia arriba: primero lo que está más abajo en la página.
+      const rows = [];
+      for (const t of targets) {
+        const last = rows[rows.length - 1];
+        if (last && Math.abs(t.docTop - last[0].docTop) < 90) last.push(t);
+        else rows.push([t]);
       }
-      const shouldScan = toScan.has(target);
-      const hover = {
-        x: clamp(r.left + r.width * randomBetween(0.3, 0.7), halfW + 6, window.innerWidth - halfW - 6),
-        y: clamp(r.top + r.height * 0.16, headerBottom() + halfH + 8, window.innerHeight - halfH - 6),
-      };
-      const dist = Math.hypot(hover.x - current.x, hover.y - current.y);
-      const duration = clamp(340 + dist * 0.75, 440, 1150);
-      current = await flyTo(wrap, current, hover, duration);
-      if (shouldScan) {
-        const anchor = frameFor(layer, target);
-        // El haz apunta a la tarjeta: pequeño ajuste sobre ella.
-        if (Math.abs(anchor.x - current.x) > 4 || Math.abs(anchor.y - current.y) > 26) {
+      const ordered = [];
+      for (let i = rows.length - 1; i >= 0; i -= 1) ordered.push(...shuffle(rows[i]));
+      const toScan = new Set(ordered.filter(() => Math.random() < 0.55));
+
+      for (const target of ordered) {
+        if (document.hidden) await pause(400);
+        // La página nunca se mueve sola: se restaura si algo la desplazó.
+        if (Math.abs(window.scrollY - savedScroll) > 2) window.scrollTo(savedScroll, savedScroll);
+        const r = target.el.getBoundingClientRect();
+        if (!r.width) continue;
+        // Solo se revisa lo que está en pantalla ahora mismo.
+        if (r.bottom < headerBottom() + 24 || r.top > window.innerHeight - 60) continue;
+        const shouldScan = toScan.has(target);
+        const hover = {
+          x: clamp(r.left + r.width * randomBetween(0.3, 0.7), homeNow.halfW + 6, window.innerWidth - homeNow.halfW - 6),
+          y: clamp(r.top + r.height * 0.16, headerBottom() + homeNow.halfH + 8, window.innerHeight - homeNow.halfH - 6),
+        };
+        if (pointBlockedByChrome(hover.x, hover.y, homeNow.halfW, homeNow.halfH)) continue;
+        const dist = Math.hypot(hover.x - current.x, hover.y - current.y);
+        current = await flyTo(wrap, current, hover, clamp(300 + dist * 0.7, 400, 1050));
+        if (shouldScan) {
+          const anchor = frameFor(layer, target);
           const near = {
-            x: clamp(anchor.x, halfW + 6, window.innerWidth - halfW - 6),
-            y: clamp(anchor.y - 86, headerBottom() + halfH + 8, window.innerHeight - halfH - 6),
+            x: clamp(anchor.x, homeNow.halfW + 6, window.innerWidth - homeNow.halfW - 6),
+            y: clamp(anchor.y - 86, headerBottom() + homeNow.halfH + 8, window.innerHeight - homeNow.halfH - 6),
           };
-          current = await flyTo(wrap, current, near, 320, 'ease-out');
+          if (!pointBlockedByChrome(near.x, near.y, homeNow.halfW, homeNow.halfH)) {
+            current = await flyTo(wrap, current, near, 300, 'ease-out');
+          }
+          wrap.classList.add('is-scanning');
+          await pause(950);
+          wrap.classList.remove('is-scanning');
+        } else {
+          await pause(120);
         }
-        wrap.classList.add('is-scanning');
-        await pause(950);
-        wrap.classList.remove('is-scanning');
-      } else {
-        await pause(120);
       }
+
+      // Regresa a su esquina inferior izquierda y se queda planeando ahí.
+      if (Math.abs(window.scrollY - savedScroll) > 2) window.scrollTo(savedScroll, savedScroll);
+      const homeEnd = homePoint();
+      const distHome = Math.hypot(homeEnd.x - current.x, homeEnd.y - current.y);
+      await flyTo(wrap, current, homeEnd, clamp(500 + distHome * 0.9, 700, 2200));
+      wrap.classList.remove('is-scanning-run');
+      wrap.dataset.scannerDone = 'true';
+      scanning = false;
     }
 
-    // Cierre del recorrido: queda planeando en el inferior derecho, en su sitio.
-    const home = {
-      x: window.innerWidth - halfW - 22,
-      y: window.innerHeight - halfH - 64,
-    };
-    const distHome = Math.hypot(home.x - current.x, home.y - current.y);
-    current = await flyTo(wrap, current, home, clamp(700 + distHome * 1.1, 900, 2600));
-    wrap.classList.add('is-hovering');
-    wrap.dataset.scannerDone = 'true';
-    // Se queda ahí, planeando en el mismo lugar (la animación CSS de balanceo sigue).
+    wrap.addEventListener('click', () => {
+      runScan().catch((error) => {
+        console.error('El robot escáner se detuvo.', error);
+        scanning = false;
+        wrap.classList.remove('is-scanning', 'is-scanning-run');
+      });
+    });
+
+    // Si cambia el tamaño de la ventana, el bot vuelve a su esquina sin tocar el scroll.
+    window.addEventListener('resize', () => {
+      if (scanning) return;
+      const h = homePoint();
+      wrap.style.width = `${robotWidth()}px`;
+      wrap.style.transform = transformFor(h.x, h.y);
+    }, { passive: true });
   }
 
-  let started = false;
-  const begin = () => {
-    if (started) return;
-    started = true;
-    run().catch((error) => console.error('El robot escáner se detuvo.', error));
-  };
-  window.setTimeout(begin, START_DELAY_MS);
+  init().catch((error) => console.error('El robot escáner no pudo iniciar.', error));
 })();

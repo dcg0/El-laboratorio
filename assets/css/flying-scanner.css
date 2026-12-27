@@ -1,6 +1,6 @@
-/* Robot volador escáner: capa decorativa aislada, no interactiva.
-   Aparece una sola vez por carga, escanea tarjetas y descargas y
-   queda planeando en la esquina inferior derecha. */
+/* Robot volador escáner: fijo en la esquina inferior izquierda.
+   La capa deja pasar todos los toques; solo el propio bot es clicable.
+   Nunca mueve la página: el scroll es únicamente de la persona. */
 .dc-scanner-layer {
   position: fixed;
   inset: 0;
@@ -14,8 +14,14 @@
   top: 0;
   left: 0;
   width: 94px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   opacity: 0;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   user-select: none;
   will-change: transform, opacity;
 }
@@ -30,9 +36,10 @@
   filter: drop-shadow(0 6px 14px rgba(0, 229, 255, .35));
   transform-origin: 50% 60%;
   animation: dcScannerBob 2.8s ease-in-out infinite;
+  pointer-events: none;
 }
 
-.dc-scanner-robot-wrap.is-hovering .dc-scanner-robot-img {
+.dc-scanner-robot-wrap.is-scanning-run .dc-scanner-robot-img {
   animation-duration: 2.2s;
 }
 
