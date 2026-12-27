@@ -27,6 +27,7 @@ const helperSource = [
   "const catalog=window.LUCY_CATALOG;",
   source.slice(helperStart, helperEnd),
   "globalThis.__lucyReply=lucyReply;",
+  "globalThis.__lucyAnswerFor=lucyAnswerFor;",
 ].join("\n");
 const replyContext = { window: { LUCY_CATALOG: catalog } };
 vm.runInNewContext(helperSource, replyContext, {
@@ -41,6 +42,18 @@ const failures = [];
 const check = (label, condition, detail) => {
   if (!condition) failures.push(`${label}: ${detail}`);
 };
+check("seguridad/salida HTML", !source.includes("item.innerHTML"),
+  "las respuestas de Lucy no deben insertarse con innerHTML");
+check("seguridad/salida HTML", source.includes("escapeHtml"),
+  "falta el escape de datos del catálogo antes de crear enlaces");
+const maliciousEntry = {name: 'A<img src=x onerror=alert(1)>', card: 'x" onclick="alert(1)',
+  desc: '<img src=x onerror=alert(1)>', platform: 'Web', needs: '<svg onload=alert(1)>',
+  links: [['<img src=x onerror=alert(1)>', 'https://example.com/" onclick="alert(1)', 1]]};
+for (const intent of ['download', 'need', 'what']) {
+  const result = replyContext.__lucyAnswerFor(maliciousEntry, intent);
+  check(`seguridad/${intent}`, !result.includes('<img') && !result.includes('<svg') && !result.includes('" onclick='),
+    `texto del catálogo no escapado: ${result}`);
+}
 const rawAnswer = (question) => String(reply(question));
 const answer = (question) => stripHtml(rawAnswer(question));
 
