@@ -35,6 +35,7 @@
     expanded.classList.remove('reveal');
     expanded.classList.add('project-card-expanded');
     expanded.removeAttribute('tabindex');
+    expanded.removeAttribute('id');
     expanded.removeAttribute('aria-haspopup');
     expanded.removeAttribute('aria-describedby');
     expanded.querySelectorAll('[id]').forEach((element) => element.removeAttribute('id'));
