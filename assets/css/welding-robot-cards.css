@@ -1,0 +1,46 @@
+/* Robot soldador de tarjetas, independiente del robot de Descargas. */
+#proyectos {
+  position: relative;
+}
+
+.weld-cards-layer {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .weld-cards-layer {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .weld-cards-canvas,
+  .weld-cards-robot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+  }
+
+  .weld-cards-robot {
+    width: clamp(60px, 14vw, 92px);
+    will-change: transform;
+  }
+
+  .weld-cards-robot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weld-cards-layer {
+    display: none !important;
+  }
+}
