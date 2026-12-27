@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; base-uri &#x27;none&#x27;; object-src &#x27;none&#x27;; frame-src &#x27;none&#x27;; form-action &#x27;self&#x27;; script-src &#x27;self&#x27;; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; https://fonts.gstatic.com; img-src &#x27;self&#x27; data: https:; media-src &#x27;self&#x27;; connect-src &#x27;self&#x27;; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#10091a">
+  <meta name="theme-color" content="#07182b">
   <title>DCNConect versión Windows XP | Fadal 1 · Fadal 2 · Fadal 3</title>
   <meta name="description" content="DCNConect versión Windows XP para máquinas CNC Fadal: paquete completo con instalador, kits Fadal 1, Fadal 2 y Fadal 3, guía Windows XP / Armada 110 y programas WinDNC, License Manager y NC Link.">
   <link rel="canonical" href="https://dcg0.github.io/El-laboratorio/dcnconect-xp.html">
@@ -27,15 +27,15 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #10091a;
-      --panel: rgba(18, 10, 29, .9);
-      --line: rgba(184, 134, 232, .25);
-      --text: #fbf5ff;
-      --muted: #c2b3ce;
-      --cyan: #bd7cff;
-      --cyan-soft: #e4c5ff;
-      --red: #ff6a9e;
-      --green: #75e7bd;
+      --bg: #07182b;
+      --panel: rgba(11, 34, 58, .92);
+      --line: rgba(96, 165, 250, .28);
+      --text: #f2f8ff;
+      --muted: #b3c6da;
+      --cyan: #5ea9ff;
+      --cyan-soft: #bcd9ff;
+      --red: #38bdf8;
+      --green: #38bdf8;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 20px; }
@@ -62,8 +62,8 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse at 76% 8%, rgba(170, 80, 245, .22), transparent 55%),
-        linear-gradient(180deg, rgba(10, 5, 17, .56), rgba(10, 5, 17, .84) 50%, rgba(10, 5, 17, .97));
+        radial-gradient(ellipse at 76% 8%, rgba(56, 130, 246, .24), transparent 55%),
+        linear-gradient(180deg, rgba(4, 15, 29, .56), rgba(4, 15, 29, .84) 50%, rgba(4, 15, 29, .97));
       content: '';
     }
     a { color: inherit; }
@@ -104,14 +104,14 @@
       text-transform: uppercase;
     }
     h1 span { color: var(--cyan); }
-    .hero-copy { max-width: 830px; margin-bottom: 22px; color: #d6c8e4; font-size: 16px; }
+    .hero-copy { max-width: 830px; margin-bottom: 22px; color: #c3d5e8; font-size: 16px; }
     .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
     .badge {
       padding: 6px 9px;
-      border: 1px solid rgba(211, 166, 255, .3);
+      border: 1px solid rgba(125, 184, 255, .32);
       border-radius: 4px;
-      background: rgba(13, 7, 22, .76);
-      color: #f0ddff;
+      background: rgba(7, 22, 40, .78);
+      color: #dbeafe;
       font: 500 9px 'DM Mono', monospace;
       letter-spacing: .08em;
       text-transform: uppercase;
@@ -126,29 +126,29 @@
       padding: 13px 17px;
       border: 1px solid var(--line);
       border-radius: 9px;
-      background: rgba(12, 6, 20, .84);
+      background: rgba(8, 24, 43, .86);
       color: var(--text);
       text-decoration: none;
       transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
     }
-    .button:hover, .button:focus-visible { transform: translateY(-3px); border-color: var(--cyan); box-shadow: 0 0 24px rgba(180, 103, 255, .2); outline: none; }
+    .button:hover, .button:focus-visible { transform: translateY(-3px); border-color: var(--cyan); box-shadow: 0 0 24px rgba(59, 130, 246, .28); outline: none; }
     .button-primary {
       min-width: min(100%, 278px);
-      border-color: rgba(189, 124, 255, .85);
-      background: linear-gradient(130deg, rgba(119, 47, 190, .96), rgba(45, 18, 72, .98));
-      box-shadow: 0 0 25px rgba(180, 103, 255, .2);
+      border-color: rgba(96, 165, 250, .85);
+      background: linear-gradient(130deg, rgba(7, 76, 131, .96), rgba(10, 32, 58, .98));
+      box-shadow: 0 0 25px rgba(59, 130, 246, .28);
     }
-    .button-primary:hover { background: linear-gradient(130deg, rgba(148, 70, 224, .98), rgba(58, 22, 91, .99)); }
-    .button-kicker { color: #eedaff; font-size: 9px; }
+    .button-primary:hover { background: linear-gradient(130deg, rgba(10, 95, 165, .98), rgba(14, 44, 74, .99)); }
+    .button-kicker { color: #cfe6ff; font-size: 9px; }
     .button strong { font: 800 25px/1 'Barlow Condensed', sans-serif; letter-spacing: .02em; text-transform: uppercase; }
-    .button small { color: #cdbbd9; font-size: 10px; }
-    .hero-note { margin: 13px 0 0; color: #aa98b9; font-size: 11px; }
+    .button small { color: #b9cfe6; font-size: 10px; }
+    .hero-note { margin: 13px 0 0; color: #93a9c0; font-size: 11px; }
     .hero-logo {
       display: block;
       width: min(100%, 340px);
       height: auto;
       margin: 0 0 22px;
-      border: 1px solid rgba(211, 166, 255, .3);
+      border: 1px solid rgba(125, 184, 255, .32);
       border-radius: 14px;
       background: #fff;
     }
@@ -162,16 +162,16 @@
       gap: 12px;
       margin-top: 24px;
     }
-    .spec { padding: 15px 16px; border-left: 2px solid var(--cyan); background: rgba(157, 77, 220, .11); }
+    .spec { padding: 15px 16px; border-left: 2px solid var(--cyan); background: rgba(56, 130, 246, .14); }
     .spec-label { display: block; margin-bottom: 6px; color: var(--cyan-soft); font-size: 9px; }
     .spec strong { display: block; font: 700 20px/1.1 'Barlow Condensed', sans-serif; text-transform: uppercase; }
-    .spec span:last-child { display: block; margin-top: 5px; color: #bba9c7; font-size: 11px; line-height: 1.55; }
+    .spec span:last-child { display: block; margin-top: 5px; color: #a9bfd6; font-size: 11px; line-height: 1.55; }
     .callout {
       margin: 20px 0 0;
       padding: 14px 16px;
       border-left: 3px solid var(--red);
-      background: rgba(255, 106, 158, .1);
-      color: #cdbed7;
+      background: rgba(56, 189, 248, .12);
+      color: #b8c9dd;
       font-size: 12px;
     }
     .release-box {
@@ -181,11 +181,11 @@
       align-items: center;
       margin-top: 22px;
       padding: 19px;
-      border: 1px solid rgba(117, 231, 189, .34);
+      border: 1px solid rgba(96, 165, 250, .38);
       border-radius: 12px;
-      background: linear-gradient(120deg, rgba(28, 15, 42, .78), rgba(12, 6, 20, .78));
+      background: linear-gradient(120deg, rgba(11, 34, 58, .82), rgba(7, 22, 40, .82));
     }
-    .release-box p { margin: 6px 0 0; color: #bca9c7; font-size: 11px; }
+    .release-box p { margin: 6px 0 0; color: #a9bfd6; font-size: 11px; }
     .release-box code { overflow-wrap: anywhere; }
     .text-link {
       color: var(--cyan-soft);
@@ -195,11 +195,11 @@
       text-transform: uppercase;
     }
     .release-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
-    .release-actions .text-link { display: inline-flex; min-height: 38px; align-items: center; padding: 9px 12px; border: 1px solid rgba(183, 131, 224, .28); border-radius: 6px; background: rgba(10, 5, 17, .6); }
-    .steps { margin: 18px 0 0; padding-left: 20px; color: #d6c8e4; }
+    .release-actions .text-link { display: inline-flex; min-height: 38px; align-items: center; padding: 9px 12px; border: 1px solid rgba(125, 184, 255, .3); border-radius: 6px; background: rgba(4, 15, 29, .65); }
+    .steps { margin: 18px 0 0; padding-left: 20px; color: #c3d5e8; }
     .steps li { margin-bottom: 8px; }
-    .steps code { color: #f0ddff; }
-    .footer { padding: 21px 22px; border: 1px solid var(--line); border-radius: 12px; background: rgba(12, 6, 20, .88); color: #aa98b9; font-size: 11px; line-height: 1.8; }
+    .steps code { color: #dbeafe; }
+    .footer { padding: 21px 22px; border: 1px solid var(--line); border-radius: 12px; background: rgba(8, 24, 43, .9); color: #93a9c0; font-size: 11px; line-height: 1.8; }
     .footer a { color: var(--cyan-soft); }
     @media (max-width: 760px) {
       .shell { width: min(100% - 24px, 620px); }
