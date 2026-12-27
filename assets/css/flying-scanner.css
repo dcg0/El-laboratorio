@@ -1,0 +1,164 @@
+/* Robot volador escáner: capa decorativa aislada, no interactiva.
+   Aparece una sola vez por carga, escanea tarjetas y descargas y
+   queda planeando en la esquina inferior derecha. */
+.dc-scanner-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dc-scanner-robot-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 94px;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+.dc-scanner-robot-img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(0, 229, 255, .35));
+  transform-origin: 50% 60%;
+  animation: dcScannerBob 2.8s ease-in-out infinite;
+}
+
+.dc-scanner-robot-wrap.is-hovering .dc-scanner-robot-img {
+  animation-duration: 2.2s;
+}
+
+/* Cono de luz del escáner: nace bajo el robot y llega a la tarjeta. */
+.dc-scanner-beam {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 74%;
+  width: 56%;
+  height: 64%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(64, 240, 255, .55), rgba(64, 240, 255, .18) 55%, rgba(64, 240, 255, .02));
+  clip-path: polygon(36% 0, 64% 0, 100% 100%, 0 100%);
+  filter: blur(1px);
+  opacity: 0;
+  transition: opacity .25s ease;
+  pointer-events: none;
+}
+
+.dc-scanner-robot-wrap.is-scanning .dc-scanner-beam {
+  opacity: 1;
+  animation: dcScannerBeamFlicker .18s steps(2, end) infinite;
+}
+
+/* Anillo donde el haz toca la tarjeta o la descarga. */
+.dc-scanner-ring {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 137%;
+  width: 74%;
+  aspect-ratio: 3.1 / 1;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(94, 246, 255, .95);
+  border-radius: 50%;
+  box-shadow: 0 0 14px rgba(46, 230, 255, .8), inset 0 0 12px rgba(46, 230, 255, .45);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dc-scanner-robot-wrap.is-scanning .dc-scanner-ring {
+  opacity: 1;
+  animation: dcScannerRingPulse .9s ease-out infinite;
+}
+
+/* Marco de escaneo sobre el elemento revisado. */
+.dc-scan-frame {
+  position: absolute;
+  border: 2px solid rgba(64, 240, 255, .95);
+  border-radius: 12px;
+  background: rgba(46, 230, 255, .05);
+  box-shadow: 0 0 0 1px rgba(64, 240, 255, .35), 0 0 22px rgba(46, 230, 255, .55), inset 0 0 24px rgba(46, 230, 255, .14);
+  pointer-events: none;
+  animation: dcScanFrameIn .95s ease-out both;
+}
+
+.dc-scan-frame::before {
+  content: '';
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 6%;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, #7df6ff, #ffffff, #7df6ff, transparent);
+  box-shadow: 0 0 12px #2ee6ff;
+  animation: dcScanSweep .95s linear both;
+}
+
+/* Etiqueta breve que confirma qué se está escaneando. */
+.dc-scan-chip {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -100%);
+  font: 600 10px/1 'DM Mono', ui-monospace, monospace;
+  letter-spacing: .04em;
+  color: #c8fbff;
+  background: rgba(3, 24, 32, .9);
+  border: 1px solid rgba(94, 246, 255, .75);
+  border-radius: 999px;
+  padding: 4px 9px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: dcScanChip .95s ease-out both;
+}
+
+@keyframes dcScannerBob {
+  0%, 100% { transform: translateY(0) rotate(-1.1deg); }
+  50% { transform: translateY(-5px) rotate(1.1deg); }
+}
+
+@keyframes dcScannerBeamFlicker {
+  0%, 100% { filter: blur(1px) brightness(1); }
+  50% { filter: blur(1px) brightness(1.35); }
+}
+
+@keyframes dcScannerRingPulse {
+  0% { transform: translate(-50%, -50%) scale(.72); opacity: .95; }
+  100% { transform: translate(-50%, -50%) scale(1.08); opacity: .25; }
+}
+
+@keyframes dcScanFrameIn {
+  0% { opacity: 0; transform: scale(1.05); }
+  18% { opacity: 1; transform: scale(1); }
+  82% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+@keyframes dcScanSweep {
+  0% { top: 6%; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { top: 94%; opacity: 0; }
+}
+
+@keyframes dcScanChip {
+  0% { opacity: 0; margin-top: 6px; }
+  20% { opacity: 1; }
+  100% { opacity: 0; margin-top: -8px; }
+}
+
+@media (max-width: 640px) {
+  .dc-scanner-robot-wrap { width: 74px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-scanner-layer { display: none !important; }
+}
