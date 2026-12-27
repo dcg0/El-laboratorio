@@ -5,8 +5,13 @@
  *  2. Recorre muy lentamente toda la circunferencia de cada icono (uno tras
  *     otro), con la punta sobre el borde: chispas animadas en la punta y una
  *     silueta naranja sobre la orilla que se desvanece detrás de la punta.
- *  3. Al terminar el tercer icono, sale de la pantalla por la derecha.
+ *  3. Al terminar el tercer icono, sale por la derecha de la propia
+ *     sección de descargas (la capa vive dentro de #descargas).
  *  4. Espera 10 segundos y repite la simulación.
+ *
+ * La capa está dentro de #descargas (position:absolute; overflow:hidden
+ * en la sección), así que el robot nunca aparece fuera de ella ni sobre
+ * el header o el logo de la esquina.
  *
  * No se tocan enlaces, imágenes, textos ni ningún otro icono. En escritorio
  * y con prefers-reduced-motion no se ejecuta.
@@ -53,7 +58,7 @@
     '<img alt="" aria-hidden="true" decoding="async" draggable="false" ' +
     'src="assets/welding-robot-original.png">' +
     '</div>';
-  document.body.appendChild(layer);
+  section.appendChild(layer);
 
   var canvas = layer.querySelector('.welding-robot-canvas');
   var ctx = canvas.getContext('2d');
@@ -64,20 +69,26 @@
   var dpr = 1;
 
   function resize() {
+    /* Coordenadas relativas a la sección de descargas, nunca a la ventana */
+    var rect = section.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    viewW = window.innerWidth;
-    viewH = window.innerHeight;
-    canvas.width = Math.round(viewW * dpr);
-    canvas.height = Math.round(viewH * dpr);
+    viewW = rect.width;
+    viewH = rect.height;
+    canvas.width = Math.max(1, Math.round(viewW * dpr));
+    canvas.height = Math.max(1, Math.round(viewH * dpr));
   }
   resize();
   window.addEventListener('resize', resize, { passive: true });
   window.addEventListener('orientationchange', resize, { passive: true });
 
-  function iconGeom(el) {
+  function iconGeom(el, sectionRect) {
     var img = el.querySelector('img');
     var r = (img || el).getBoundingClientRect();
-    return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, r: r.width / 2 };
+    return {
+      cx: r.left - sectionRect.left + r.width / 2,
+      cy: r.top - sectionRect.top + r.height / 2,
+      r: r.width / 2
+    };
   }
 
   function pointOnIcon(geom, angle) {
@@ -113,7 +124,7 @@
   }
 
   function hideRobot() {
-    robot.style.transform = 'translate3d(-400px,-400px,0)';
+    robot.style.transform = 'translate3d(-600px,-600px,0)';
   }
 
   function resetCycle(now) {
@@ -216,7 +227,8 @@
     var dt = lastFrame ? Math.min(now - lastFrame, 100) : 16;
     lastFrame = now;
 
-    var geoms = targets.map(iconGeom);
+    var sectionRect = section.getBoundingClientRect();
+    var geoms = targets.map(function (el) { return iconGeom(el, sectionRect); });
     var tip = null;
     var welding = false;
     var elapsed = now - phaseStart;
