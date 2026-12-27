@@ -48,4 +48,9 @@ assert.ok(js.includes("LUCY_CATALOG"), "index.js no usa el catálogo");
 assert.ok(js.includes("data-lucy-open"), "index.js no abre el chat desde Info");
 assert.ok(js.includes("lucy-suggestion") || js.includes("seedSuggestions"), "preguntas sugeridas ausentes");
 
+// Sin lanzador fijo de Lucy: el chat solo se abre desde el botón Info de su tarjeta
+assert.ok(!html.includes('id="lucy-chat-trigger"'), "icono fijo circular de Lucy sigue presente");
+assert.ok(!html.includes('id="lucy-invite"'), "invitación flotante de Lucy sigue presente");
+assert.ok(!js.includes("lucy-chat-trigger"), "index.js aún referencia el icono fijo de Lucy");
+assert.ok(!js.includes("showInvite"), "index.js aún muestra la invitación temporal de Lucy");
 console.log(`lucy-catalog.test.cjs OK (${catalog.length} entradas)`);
