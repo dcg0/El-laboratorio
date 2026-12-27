@@ -695,6 +695,9 @@
   let lastCycleStart = 0;
   let currentCycleRegion = '';
   let pendingRegionCycle = false;
+  // En escritorio ya había solo uno: conservarlo y mostrarlo en ciclos alternos
+  // reduce a la mitad sus apariciones sin eliminarlo ni modificarlo.
+  let desktopCardCycle = 0;
 
   function visibleCycleRegion() {
     if (cards.some(isCardVisible)) return 'cards';
@@ -749,9 +752,16 @@
       layer = document.createElement('div');
       layer.className = 'dc-flying-bots-layer';
       layer.setAttribute('aria-hidden', 'true');
-      const bots = visibleCards
-        ? (isDesktop() ? botSources.slice(0, 1) : botSources).map((source, index) => createBot(layer, source, 'dc-flying-bot', index))
-        : [];
+      let sources = [];
+      if (visibleCards) {
+        if (isDesktop()) {
+          desktopCardCycle += 1;
+          sources = desktopCardCycle % 2 ? botSources.slice(0, 1) : [];
+        } else {
+          sources = botSources.slice(0, 2);
+        }
+      }
+      const bots = sources.map((source, index) => createBot(layer, source, 'dc-flying-bot', index));
       document.body.appendChild(layer);
       stopQrGuards.push(...bots.map(keepQrCodesClear));
 
