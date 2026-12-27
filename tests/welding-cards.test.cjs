@@ -9,16 +9,23 @@ const layer={style:{},setAttribute(){},querySelector:s=>s.includes('canvas')?can
 const cards=Array.from({length:26},(_,i)=>({i,getBoundingClientRect:()=>rect(20+(i%3)*220,120+Math.floor(i/3)*180,200,160)}));
 const section={querySelectorAll:()=>cards,appendChild(){},getBoundingClientRect:()=>rect(0,0,700,3000)};
 const header={getBoundingClientRect:()=>rect(0,0,700,80)};
-const windowObj={innerHeight:3000,devicePixelRatio:2,matchMedia:()=>({get matches(){return reduce},addEventListener(){}}),getComputedStyle:()=>({borderTopLeftRadius:'18px'}),requestAnimationFrame(cb){callback=cb;return 1},cancelAnimationFrame(){callback=null}};
-const document={hidden:false,documentElement:{clientHeight:3000},getElementById:()=>section,querySelector:()=>header,createElement:()=>layer,addEventListener(){}};
+const windowObj={innerHeight:200,devicePixelRatio:2,matchMedia:()=>({get matches(){return reduce},addEventListener(){}}),getComputedStyle:()=>({borderTopLeftRadius:'18px'}),requestAnimationFrame(cb){callback=cb;return 1},cancelAnimationFrame(){callback=null}};
+const document={hidden:false,documentElement:{clientHeight:200},getElementById:()=>section,querySelector:()=>header,createElement:()=>layer,addEventListener(){}};
 const sandbox={window:windowObj,document,performance:{now:()=>now},Set,Math,console};
 let src=fs.readFileSync(require('path').join(__dirname, '../assets/js/welding-robot-cards.js'),'utf8');
-src=src.replace(/\}\)\(\);\s*$/, 'window.__test = {state:()=>({phase,completed:completed.size,current,next,progress,phaseStart}),point,geometry,findNext};})();');
+src=src.replace(/\}\)\(\);\s*$/, 'window.__test = {state:()=>({phase,completed:completed.size,current,next,progress,phaseStart}),point,geometry,findNext,start,stop};})();');
 vm.runInNewContext(src,sandbox);
 const test=windowObj.__test;
 assert(test,'test instrumentation');
+// Avanza un poco, pausa la sección y comprueba que no se salta la tarjeta.
+for(now=0;now<=2500;now+=100){let cb=callback;callback=null;cb(now)}
+const beforePause=test.state(); test.stop(); now+=5000; test.start();
+{let cb=callback;callback=null;cb(now)}
+const afterPause=test.state();
+assert.equal(afterPause.current,beforePause.current);
+assert(Math.abs(afterPause.progress-beforePause.progress)<0.03,'resume must preserve progress');
 let last=-1, finished=[]; let cooldownAt=null;
-for(now=0;now<400000;now+=100){assert(callback,'RAF should be scheduled');let cb=callback;callback=null;cb(now);let s=test.state();if(s.completed!==last){if(s.completed>0)finished.push(s.current);last=s.completed;}if(s.phase==='cooldown'){cooldownAt=now;break}}
+for(now+=100;now<400000;now+=100){assert(callback,'RAF should be scheduled');let cb=callback;callback=null;cb(now);let s=test.state();if(s.completed!==last){if(s.completed>0)finished.push(s.current);last=s.completed;}if(s.phase==='cooldown'){cooldownAt=now;break}}
 assert.equal(test.state().completed,26);assert.deepEqual(finished,Array.from({length:26},(_,i)=>i));
 assert.equal(test.state().phase,'cooldown');assert.equal(robot.style.transform,'translate3d(-1000px,-1000px,0)');
 const before=cooldownAt+9900; now=before; {let cb=callback;callback=null;cb(now)};assert.equal(test.state().phase,'cooldown');
