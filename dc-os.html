@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="Conoce DC-OS y descarga en un único paquete su personalizador del instalador, guía y comandos. Instaladores para DC-OS: Calamares 3.3.14 con identidad azul, comando y ZIP en una sola descarga.">
+  <meta name="description" content="Instaladores DC-OS: tres instaladores en una sola descarga cada uno — personalizador Gazelle, Calamares 3.3.14 y MX Chrome Boot para GRUB — con guía y comandos.">
   <link rel="canonical" href="https://dcg0.github.io/El-laboratorio/dc-os.html">
   <title>Instaladores DC-OS | DC Laboratory</title>
   <style>
@@ -36,20 +36,32 @@
     .item { padding: 19px; border: 1px solid var(--line); border-radius: 12px; background: #07111b; }
     .item strong { display: block; color: #eaf7ff; font-size: 13px; margin-bottom: 7px; }
     .item p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
-    .package { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 15px 30px; padding: 20px 0 32px; border-top: 1px solid #132433; }
+    .package { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 15px 30px; padding: 20px 0 32px; border-top: 3px solid #0874c9; }
     .package-copy { max-width: 70ch; }
-    .package h2 { margin: 0 0 8px; font-size: 18px; }
+    .package h2 { margin: 0 0 8px; font-size: 18px; color: #6fc3ff; }
     .package p { margin: 0; color: #aebed0; font-size: 12px; line-height: 1.7; }
     .package code { color: #8fd9ff; overflow-wrap: anywhere; font-size: 10px; }
+    .package .tag { display: inline-block; margin: 0 0 10px; padding: 3px 9px; border: 1px solid #0874c9; border-radius: 999px; color: #8fd9ff; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
     .hash { max-width: 42ch; }
-    .instaladores { padding: 24px 0 34px; border-top: 1px solid #132433; }
-    .instaladores h2 { margin: 0 0 8px; font-size: 22px; }
+    .instaladores { padding: 24px 0 34px; border-top: 3px solid #00b8c4; }
+    .instaladores h2 { margin: 0 0 8px; font-size: 22px; color: #4fe0e8; }
     .instaladores p { margin: 0; max-width: 72ch; color: #aebed0; font-size: 12px; line-height: 1.7; }
-    .cmd { margin: 15px 0 0; padding: 13px 15px; border: 1px solid #123350; border-radius: 10px; background: #050b12; color: #8fd9ff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
+    .instaladores .tag { display: inline-block; margin: 0 0 10px; padding: 3px 9px; border: 1px solid #00b8c4; border-radius: 999px; color: #4fe0e8; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .cmd { margin: 15px 0 0; padding: 13px 15px; border: 1px solid #0b3a40; border-left: 4px solid #00b8c4; border-radius: 10px; background: #041014; color: #7fe8f0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
     .instaladores .download { margin-top: 18px; }
     .instaladores .hash { margin-top: 12px; }
     .instaladores .hash p { font-size: 11px; }
     .instaladores code { overflow-wrap: anywhere; }
+    .chromeboot { padding: 24px 0 34px; border-top: 3px solid #3d5bff; }
+    .chromeboot h2 { margin: 0 0 8px; font-size: 22px; color: #8fa6ff; }
+    .chromeboot p { margin: 0; max-width: 72ch; color: #aebed0; font-size: 12px; line-height: 1.7; }
+    .chromeboot .tag { display: inline-block; margin: 0 0 10px; padding: 3px 9px; border: 1px solid #3d5bff; border-radius: 999px; color: #8fa6ff; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .chromeboot .cmd { border-color: #1b2660; border-left-color: #3d5bff; background: #05081a; color: #aebeff; }
+    .chromeboot .download { margin-top: 18px; background: #2438c9; border-color: #5b74ff; box-shadow: 0 8px 32px #2438c940; }
+    .chromeboot .download:hover { background: #2f47e0; }
+    .chromeboot .hash { margin-top: 12px; }
+    .chromeboot .hash p { font-size: 11px; }
+    .chromeboot code { overflow-wrap: anywhere; }
     footer { border-top: 1px solid #132433; padding: 20px 0 28px; color: #71869a; font-size: 11px; }
     @media (max-width: 760px) {
       .wrap { width: min(100% - 32px, 570px); }
@@ -67,6 +79,7 @@
       .item { padding: 15px; }
       .package { padding-bottom: 26px; }
       .instaladores { padding-bottom: 28px; }
+      .chromeboot { padding-bottom: 28px; }
     }
   </style>
 </head>
@@ -93,17 +106,28 @@
     </section>
     <section class="package" aria-labelledby="paquete">
       <div class="package-copy">
+        <p class="tag">1 · Personalizador Gazelle</p>
         <h2 id="paquete">Todo en un solo archivo</h2>
         <p>Incluye el personalizador real del instalador Gazelle de MX Linux 23 y 25, la guía, los comandos y la suma del personalizador. El personalizador cambia la apariencia: <strong>no es una ISO ni el sistema operativo completo</strong>.</p>
       </div>
       <div class="hash"><p>ZIP · 538.693 bytes<br>SHA-256<br><code>2649175577987638a0692bfb15559a07e0b312ae005ac7b3253c04ec67025a42</code></p></div>
     </section>
     <section class="instaladores" aria-labelledby="instaladores">
+      <p class="tag">2 · Calamares</p>
       <h2 id="instaladores">Instaladores para DC-OS</h2>
       <p>Instalador Calamares 3.3.14 con la identidad azul de DC-OS, en <strong>una sola descarga</strong> con el instalador, el script de aplicación y la guía. Probado en un rootfs simulado; pendiente la prueba en la ISO real y en una VM, en BIOS y UEFI. <strong>No es la ISO completa.</strong></p>
       <p class="cmd">sudo bash ~/Descargas/aplicar-dcos-calamares.sh --rootfs /</p>
       <a class="download" href="downloads/DC-OS-instaladores-calamares.zip" download="DC-OS-instaladores-calamares.zip">Descargar instaladores Calamares ↓</a>
       <div class="hash"><p>ZIP único · 5.335.821 bytes<br>SHA-256<br><code>c42d9a0e216093e009ae27d1b7c9b8316dd1246afeead4a0a93a6e7b7c035559</code></p></div>
+    </section>
+    <section class="chromeboot" aria-labelledby="chromeboot">
+      <p class="tag">3 · MX Chrome Boot</p>
+      <h2 id="chromeboot">MX Chrome Boot para GRUB</h2>
+      <p>Personaliza la pantalla de bienvenida de GRUB en MX Linux y Debian con un fondo azul cromo, en <strong>una sola descarga</strong> con el instalador y la guía. Un comando; no cambia tus sistemas operativos ni el kernel.</p>
+      <p class="cmd">curl -fsSL https://qbboc9ihe6u5rg4sl5gsft0v.macaly.app/install.sh | sudo bash</p>
+      <p class="cmd">sudo bash ~/Descargas/mx-chrome-boot-installer.sh<br>sudo mx-chrome-boot restore</p>
+      <a class="download" href="downloads/DC-OS-mx-chrome-boot.zip" download="DC-OS-mx-chrome-boot.zip">Descargar MX Chrome Boot ↓</a>
+      <div class="hash"><p>ZIP único · 4.329.017 bytes<br>SHA-256<br><code>80286770eddd1fe33b56439e58b5500971eb99eae122efa803c1490b41b0ff68</code></p></div>
     </section>
   </main>
   <footer><div class="wrap">DC-OS · DC Laboratory</div></footer>
