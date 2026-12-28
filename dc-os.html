@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="Conoce DC-OS y descarga en un único paquete su personalizador del instalador, guía y comandos.">
+  <meta name="description" content="Conoce DC-OS y descarga en un único paquete su personalizador del instalador, guía y comandos. Instaladores para DC-OS: Calamares 3.3.14 con identidad azul, comando y ZIP en una sola descarga.">
   <link rel="canonical" href="https://dcg0.github.io/El-laboratorio/dc-os.html">
   <title>DC-OS | DC Laboratory</title>
   <style>
@@ -42,6 +42,14 @@
     .package p { margin: 0; color: #aebed0; font-size: 12px; line-height: 1.7; }
     .package code { color: #8fd9ff; overflow-wrap: anywhere; font-size: 10px; }
     .hash { max-width: 42ch; }
+    .instaladores { padding: 24px 0 34px; border-top: 1px solid #132433; }
+    .instaladores h2 { margin: 0 0 8px; font-size: 22px; }
+    .instaladores p { margin: 0; max-width: 72ch; color: #aebed0; font-size: 12px; line-height: 1.7; }
+    .cmd { margin: 15px 0 0; padding: 13px 15px; border: 1px solid #123350; border-radius: 10px; background: #050b12; color: #8fd9ff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
+    .instaladores .download { margin-top: 18px; }
+    .instaladores .hash { margin-top: 12px; }
+    .instaladores .hash p { font-size: 11px; }
+    .instaladores code { overflow-wrap: anywhere; }
     footer { border-top: 1px solid #132433; padding: 20px 0 28px; color: #71869a; font-size: 11px; }
     @media (max-width: 760px) {
       .wrap { width: min(100% - 32px, 570px); }
@@ -58,6 +66,7 @@
       .strip { grid-template-columns: 1fr; gap: 9px; padding-bottom: 25px; }
       .item { padding: 15px; }
       .package { padding-bottom: 26px; }
+      .instaladores { padding-bottom: 28px; }
     }
   </style>
 </head>
@@ -88,6 +97,13 @@
         <p>Incluye el personalizador real del instalador Gazelle de MX Linux 23 y 25, la guía, los comandos y la suma del personalizador. El personalizador cambia la apariencia: <strong>no es una ISO ni el sistema operativo completo</strong>.</p>
       </div>
       <div class="hash"><p>ZIP · 538.693 bytes<br>SHA-256<br><code>2649175577987638a0692bfb15559a07e0b312ae005ac7b3253c04ec67025a42</code></p></div>
+    </section>
+    <section class="instaladores" aria-labelledby="instaladores">
+      <h2 id="instaladores">Instaladores para DC-OS</h2>
+      <p>Instalador Calamares 3.3.14 con la identidad azul de DC-OS, en <strong>una sola descarga</strong> con el instalador, el script de aplicación y la guía. Probado en un rootfs simulado; pendiente la prueba en la ISO real y en una VM, en BIOS y UEFI. <strong>No es la ISO completa.</strong></p>
+      <p class="cmd">sudo bash ~/Descargas/aplicar-dcos-calamares.sh --rootfs /</p>
+      <a class="download" href="downloads/DC-OS-instaladores-calamares.zip" download="DC-OS-instaladores-calamares.zip">Descargar instaladores Calamares ↓</a>
+      <div class="hash"><p>ZIP único · 5.335.821 bytes<br>SHA-256<br><code>c42d9a0e216093e009ae27d1b7c9b8316dd1246afeead4a0a93a6e7b7c035559</code></p></div>
     </section>
   </main>
   <footer><div class="wrap">DC-OS · DC Laboratory</div></footer>
