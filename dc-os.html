@@ -62,6 +62,8 @@
     .chromeboot .hash { margin-top: 12px; }
     .chromeboot .hash p { font-size: 11px; }
     .chromeboot code { overflow-wrap: anywhere; }
+    .chromeboot .cmd-label { margin: 15px 0 0; color: #8fa6ff; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .chromeboot .cmd-quick { margin-top: 7px; padding: 15px; border: 1px solid #3d5bff; border-left: 5px solid #8fa6ff; border-radius: 10px; background: #0a1030; color: #dbe4ff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
     footer { border-top: 1px solid #132433; padding: 20px 0 28px; color: #71869a; font-size: 11px; }
     @media (max-width: 760px) {
       .wrap { width: min(100% - 32px, 570px); }
@@ -124,8 +126,10 @@
       <p class="tag">3 · MX Chrome Boot</p>
       <h2 id="chromeboot">MX Chrome Boot para GRUB</h2>
       <p>Personaliza la pantalla de bienvenida de GRUB en MX Linux y Debian con un fondo azul cromo, en <strong>una sola descarga</strong> con el instalador y la guía. Un comando; no cambia tus sistemas operativos ni el kernel.</p>
+      <p class="cmd-label">Comando rápido para instalar</p>
+      <p class="cmd-quick">sudo bash ~/Descargas/mx-chrome-boot-installer.sh</p>
       <p class="cmd">curl -fsSL https://qbboc9ihe6u5rg4sl5gsft0v.macaly.app/install.sh | sudo bash</p>
-      <p class="cmd">sudo bash ~/Descargas/mx-chrome-boot-installer.sh<br>sudo mx-chrome-boot restore</p>
+      <p class="cmd">sudo mx-chrome-boot restore</p>
       <a class="download" href="downloads/DC-OS-mx-chrome-boot.zip" download="DC-OS-mx-chrome-boot.zip">Descargar MX Chrome Boot ↓</a>
       <div class="hash"><p>ZIP único · 4.329.017 bytes<br>SHA-256<br><code>80286770eddd1fe33b56439e58b5500971eb99eae122efa803c1490b41b0ff68</code></p></div>
     </section>
