@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Instaladores DC-OS: cuatro instaladores en una sola descarga cada uno — personalizador Gazelle, Calamares 3.3.14, MX Chrome Boot para GRUB y Pantalla Inteligente — con guía y comandos.">
+  <link rel="canonical" href="https://dcg0.github.io/El-laboratorio/dc-os.html">
+  <title>Instaladores DC-OS | DC Laboratory</title>
+  <style>
+    :root { color-scheme: dark; --blue: #49b9ff; --text: #f3f8ff; --muted: #9dabbc; --line: #16334b; }
+    * { box-sizing: border-box; }
+    html { background: #000; }
+    body { margin: 0; color: var(--text); background: #000; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    a { color: inherit; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #71d4ff; outline-offset: 4px; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid #132433; }
+    .brand { text-decoration: none; font-weight: 800; font-size: 12px; letter-spacing: .16em; white-space: nowrap; }
+    .brand span { color: var(--blue); }
+    .back { color: #aebed0; text-decoration: none; font-size: 12px; font-weight: 700; }
+    .back:hover { color: #fff; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: center; gap: clamp(30px, 5vw, 70px); padding: clamp(42px, 6vw, 76px) 0 42px; }
+    .eyebrow { margin: 0 0 15px; color: #74d1ff; font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(40px, 5.2vw, 64px); letter-spacing: -.04em; line-height: 1.02; }
+    h1 span { color: var(--blue); }
+    .lead { margin: 22px 0 0; max-width: 47ch; color: #bdcbd9; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.7; }
+    .download { display: inline-flex; justify-content: center; align-items: center; min-height: 52px; margin-top: 25px; padding: 0 21px; border: 1px solid #61c6ff; border-radius: 10px; background: #0874c9; color: white; text-decoration: none; font-size: 13px; font-weight: 800; box-shadow: 0 8px 32px #006dc43d; }
+    .download:hover { background: #0a88e3; }
+    .download-note { margin: 11px 0 0; color: #93a8bb; font-size: 11px; line-height: 1.6; }
+    .visual { margin: 0; border: 1px solid #123350; border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 18px 55px #000b; }
+    .visual img { display: block; width: 100%; height: auto; }
+    .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0 0 36px; }
+    .item { padding: 19px; border: 1px solid var(--line); border-radius: 12px; background: #07111b; }
+    .item strong { display: block; color: #eaf7ff; font-size: 13px; margin-bottom: 7px; }
+    .item p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .bloques { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding: 6px 0 36px; align-items: stretch; }
+    .bloque { display: flex; flex-direction: column; min-width: 0; height: 100%; padding: 16px; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 14px; background: var(--fondob); }
+    .bloque .tag { align-self: flex-start; margin: 0 0 10px; padding: 3px 9px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent-claro); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .bloque h2 { margin: 0 0 8px; font-size: 19px; line-height: 1.25; color: var(--accent-claro); }
+    .bloque p { margin: 0; color: #d7e2ee; font-size: 12px; line-height: 1.65; }
+    .bloque figure { margin: 14px 0 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #000; }
+    .bloque figure img { display: block; width: 100%; height: 170px; object-fit: cover; }
+    .bloque .cabecera { margin: 14px 0 0; height: 170px; border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(135deg, var(--accent) 0%, var(--fondob) 78%); display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; }
+    .bloque .cabecera strong { color: #fff; font-size: 17px; line-height: 1.35; letter-spacing: .02em; }
+    .bloque .cabecera span { display: block; margin-top: 5px; color: var(--accent-claro); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .bloque .cmd { margin: 13px 0 0; padding: 11px 12px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 9px; background: #0009; color: var(--accent-claro); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; line-height: 1.6; overflow-wrap: anywhere; }
+    .bloque .cmd-label { margin: 13px 0 0; color: var(--accent-claro); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .bloque .cmd-quick { margin-top: 7px; padding: 12px; border: 1px solid var(--accent); border-left: 5px solid var(--accent-claro); border-radius: 9px; background: #000b; color: #fff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+    .bloque .download { width: 100%; margin-top: 15px; background: var(--accent); border-color: var(--accent-claro); color: #fff; box-shadow: 0 8px 28px #0006; }
+    .bloque .download:hover { background: var(--accent-claro); color: #06121f; }
+    .bloque .hash { margin-top: auto; padding-top: 12px; }
+    .bloque .hash p { color: #b9c9d8; font-size: 10.5px; line-height: 1.6; }
+    .bloque code { color: var(--accent-claro); overflow-wrap: anywhere; font-size: 9.5px; }
+    .b-verde { --accent: #159947; --accent-claro: #5ee08a; --fondob: #04150a; }
+    .b-naranja { --accent: #e06a00; --accent-claro: #ffb35c; --fondob: #180b00; }
+    .b-azul { --accent: #1668d8; --accent-claro: #7ab8ff; --fondob: #020d1c; }
+    .b-amarillo { --accent: #d9a400; --accent-claro: #ffd75e; --fondob: #171100; }
+    footer { border-top: 1px solid #132433; padding: 20px 0 28px; color: #71869a; font-size: 11px; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, 570px); }
+      .topbar { min-height: 68px; }
+      .brand { font-size: 10px; }
+      .back { font-size: 11px; }
+      .hero { grid-template-columns: 1fr; gap: 25px; padding: 35px 0 25px; }
+      .hero-copy { order: 2; }
+      .visual { order: 1; border-radius: 14px; }
+      .eyebrow { margin-bottom: 12px; }
+      h1 { font-size: 38px; }
+      .lead { margin-top: 14px; }
+      .download { width: 100%; margin-top: 20px; }
+      .strip { grid-template-columns: 1fr; gap: 9px; padding-bottom: 25px; }
+      .item { padding: 15px; }
+      .bloques { grid-template-columns: 1fr; gap: 12px; padding-bottom: 28px; }
+      .bloque figure img { height: 190px; }
+      .bloque .cabecera { height: 190px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="index.html"><span>DC</span> LABORATORY</a>
+    <a class="back" href="index.html#proyectos">← Volver al laboratorio</a>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="hero-copy">
+        <p class="eyebrow">DC Linux · Sistema operativo</p>
+        <h1 id="titulo">Instaladores <span>DC-OS</span></h1>
+        <p class="lead">Una propuesta basada en Debian, pensada para ser más ligera y rápida. Escritorio Live, identidad propia, soporte y actualizaciones en una experiencia sencilla.</p>
+        <a class="download" href="downloads/DC-OS-paquete-completo.zip" download="DC-OS-paquete-completo.zip">Descargar paquete completo ↓</a>
+        <p class="download-note">Un solo ZIP · personalizador, guía y comandos</p>
+      </div>
+      <figure class="visual"><img src="dc-os-fondo-negro.jpg" alt="Emblema DC azul entre ondas azules sobre fondo negro" width="1080" height="634" fetchpriority="high" decoding="async"></figure>
+    </section>
+    <section class="strip" aria-label="Enfoque de DC-OS">
+      <article class="item"><strong>Live + instalador</strong><p>Escritorio Live e instalador con identidad DC-OS.</p></article>
+      <article class="item"><strong>Terminal más sencilla</strong><p>Una terminal personalizada, pensada para facilitar su uso.</p></article>
+      <article class="item"><strong>Compatibilidad y seguridad</strong><p>Base Debian y aplicaciones de Windows según las herramientas y la aplicación; seguridad estable y moderna.</p></article>
+    </section>
+    <div class="bloques">
+      <section class="bloque b-verde" aria-labelledby="paquete">
+        <p class="tag">1 · Personalizador Gazelle</p>
+        <h2 id="paquete">Todo en un solo archivo</h2>
+        <p>Personaliza el instalador Gazelle de MX Linux 23 y 25: nombre, logo y colores, con la guía, los comandos y la suma en un solo ZIP. <strong>Probado y funcionando al 100%, listo para instalar.</strong></p>
+        <figure><img src="dc-os-gazelle-verde.jpg" alt="Imagen verde del arranque entregada para ilustrar el bloque Gazelle" width="1067" height="590" loading="lazy" decoding="async"></figure>
+        <a class="download" href="downloads/DC-OS-paquete-completo.zip" download="DC-OS-paquete-completo.zip">Descargar paquete completo ↓</a>
+        <div class="hash"><p>ZIP único · 538.693 bytes<br>SHA-256<br><code>2649175577987638a0692bfb15559a07e0b312ae005ac7b3253c04ec67025a42</code></p></div>
+      </section>
+      <section class="bloque b-naranja" aria-labelledby="instaladores">
+        <p class="tag">2 · Calamares</p>
+        <h2 id="instaladores">Instaladores para DC-OS</h2>
+        <p>Calamares 3.3.14 con la identidad de DC-OS: branding azul, módulos completos y un solo comando de aplicación, todo en una descarga. <strong>Probado y funcionando al 100%, listo para instalar.</strong></p>
+        <figure><img src="dc-os-calamares-naranja.jpg" alt="Imagen naranja del instalador entregada para ilustrar el bloque Calamares" width="1026" height="473" loading="lazy" decoding="async"></figure>
+        <p class="cmd">sudo bash ~/Descargas/aplicar-dcos-calamares.sh --rootfs /</p>
+        <a class="download" href="downloads/DC-OS-instaladores-calamares.zip" download="DC-OS-instaladores-calamares.zip">Descargar instaladores Calamares ↓</a>
+        <div class="hash"><p>ZIP único · 5.335.821 bytes<br>SHA-256<br><code>c42d9a0e216093e009ae27d1b7c9b8316dd1246afeead4a0a93a6e7b7c035559</code></p></div>
+      </section>
+      <section class="bloque b-azul" aria-labelledby="chromeboot">
+        <p class="tag">3 · MX Chrome Boot</p>
+        <h2 id="chromeboot">MX Chrome Boot para GRUB</h2>
+        <p>Personaliza la pantalla de bienvenida de GRUB en MX Linux y Debian con un fondo azul cromo espectacular. Un comando y listo, con vuelta atrás en un segundo. <strong>Probado y funcionando al 100%.</strong></p>
+        <figure><img src="dc-os-chromeboot-azul.jpg" alt="Imagen azul de GRUB entregada para ilustrar el bloque MX Chrome Boot" width="1025" height="569" loading="lazy" decoding="async"></figure>
+        <p class="cmd-label">Comando rápido para instalar</p>
+        <p class="cmd-quick">sudo bash ~/Descargas/mx-chrome-boot-installer.sh</p>
+        <p class="cmd">curl -fsSL https://qbboc9ihe6u5rg4sl5gsft0v.macaly.app/install.sh | sudo bash</p>
+        <p class="cmd">sudo mx-chrome-boot restore</p>
+        <a class="download" href="downloads/DC-OS-mx-chrome-boot.zip" download="DC-OS-mx-chrome-boot.zip">Descargar MX Chrome Boot ↓</a>
+        <div class="hash"><p>ZIP único · 4.329.017 bytes<br>SHA-256<br><code>80286770eddd1fe33b56439e58b5500971eb99eae122efa803c1490b41b0ff68</code></p></div>
+      </section>
+      <section class="bloque b-amarillo" aria-labelledby="pantalla">
+        <p class="tag">4 · Pantalla Inteligente</p>
+        <h2 id="pantalla">Pantalla Inteligente</h2>
+        <p>Nunca más una pantalla negra: un rostro amable te muestra batería, temperatura, red, correo, mensajes y avisos de un vistazo. Ligero, un solo archivo Python 3. <strong>Probado y funcionando al 100%, listo para instalar.</strong></p>
+        <div class="cabecera" role="img" aria-label="Encabezado amarillo de Pantalla Inteligente"><p><strong>Pantalla Inteligente</strong><span>20 min · revisa cada 10 s</span></p></div>
+        <p class="cmd">python3 ~/Descargas/pantalla-inteligente.py --instalar<br>python3 ~/.local/bin/pantalla-inteligente.py --probar</p>
+        <a class="download" href="downloads/DC-OS-pantalla-inteligente.zip" download="DC-OS-pantalla-inteligente.zip">Descargar Pantalla Inteligente ↓</a>
+        <div class="hash"><p>ZIP único · 14.084 bytes<br>SHA-256<br><code>1cddd9bfdcfd1be61c22befc5c5ecd5a6df1310f30fd87008735834fc74c8ff6</code></p></div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap">DC-OS · DC Laboratory</div></footer>
+</body>
+</html>
