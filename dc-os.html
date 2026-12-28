@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="Instaladores DC-OS: tres instaladores en una sola descarga cada uno — personalizador Gazelle, Calamares 3.3.14 y MX Chrome Boot para GRUB — con guía y comandos.">
+  <meta name="description" content="Instaladores DC-OS: cuatro instaladores en una sola descarga cada uno — personalizador Gazelle, Calamares 3.3.14, MX Chrome Boot para GRUB y Pantalla Inteligente — con guía y comandos.">
   <link rel="canonical" href="https://dcg0.github.io/El-laboratorio/dc-os.html">
   <title>Instaladores DC-OS | DC Laboratory</title>
   <style>
@@ -36,13 +36,16 @@
     .item { padding: 19px; border: 1px solid var(--line); border-radius: 12px; background: #07111b; }
     .item strong { display: block; color: #eaf7ff; font-size: 13px; margin-bottom: 7px; }
     .item p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
-    .bloques { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 6px 0 36px; align-items: stretch; }
+    .bloques { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding: 6px 0 36px; align-items: stretch; }
     .bloque { display: flex; flex-direction: column; min-width: 0; height: 100%; padding: 16px; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 14px; background: var(--fondob); }
     .bloque .tag { align-self: flex-start; margin: 0 0 10px; padding: 3px 9px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent-claro); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
     .bloque h2 { margin: 0 0 8px; font-size: 19px; line-height: 1.25; color: var(--accent-claro); }
     .bloque p { margin: 0; color: #d7e2ee; font-size: 12px; line-height: 1.65; }
     .bloque figure { margin: 14px 0 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #000; }
     .bloque figure img { display: block; width: 100%; height: 170px; object-fit: cover; }
+    .bloque .cabecera { margin: 14px 0 0; height: 170px; border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(135deg, var(--accent) 0%, var(--fondob) 78%); display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; }
+    .bloque .cabecera strong { color: #fff; font-size: 17px; line-height: 1.35; letter-spacing: .02em; }
+    .bloque .cabecera span { display: block; margin-top: 5px; color: var(--accent-claro); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
     .bloque .cmd { margin: 13px 0 0; padding: 11px 12px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 9px; background: #0009; color: var(--accent-claro); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; line-height: 1.6; overflow-wrap: anywhere; }
     .bloque .cmd-label { margin: 13px 0 0; color: var(--accent-claro); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
     .bloque .cmd-quick { margin-top: 7px; padding: 12px; border: 1px solid var(--accent); border-left: 5px solid var(--accent-claro); border-radius: 9px; background: #000b; color: #fff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
@@ -54,6 +57,7 @@
     .b-verde { --accent: #159947; --accent-claro: #5ee08a; --fondob: #04150a; }
     .b-naranja { --accent: #e06a00; --accent-claro: #ffb35c; --fondob: #180b00; }
     .b-azul { --accent: #1668d8; --accent-claro: #7ab8ff; --fondob: #020d1c; }
+    .b-amarillo { --accent: #d9a400; --accent-claro: #ffd75e; --fondob: #171100; }
     footer { border-top: 1px solid #132433; padding: 20px 0 28px; color: #71869a; font-size: 11px; }
     @media (max-width: 760px) {
       .wrap { width: min(100% - 32px, 570px); }
@@ -71,6 +75,7 @@
       .item { padding: 15px; }
       .bloques { grid-template-columns: 1fr; gap: 12px; padding-bottom: 28px; }
       .bloque figure img { height: 190px; }
+      .bloque .cabecera { height: 190px; }
     }
   </style>
 </head>
@@ -124,6 +129,15 @@
         <p class="cmd">sudo mx-chrome-boot restore</p>
         <a class="download" href="downloads/DC-OS-mx-chrome-boot.zip" download="DC-OS-mx-chrome-boot.zip">Descargar MX Chrome Boot ↓</a>
         <div class="hash"><p>ZIP único · 4.329.017 bytes<br>SHA-256<br><code>80286770eddd1fe33b56439e58b5500971eb99eae122efa803c1490b41b0ff68</code></p></div>
+      </section>
+      <section class="bloque b-amarillo" aria-labelledby="pantalla">
+        <p class="tag">4 · Pantalla Inteligente</p>
+        <h2 id="pantalla">Pantalla Inteligente</h2>
+        <p>Nunca más una pantalla negra: un rostro amable te muestra batería, temperatura, red, correo, mensajes y avisos de un vistazo. Ligero, un solo archivo Python 3. <strong>Probado y funcionando al 100%, listo para instalar.</strong></p>
+        <div class="cabecera" role="img" aria-label="Encabezado amarillo de Pantalla Inteligente"><p><strong>Pantalla Inteligente</strong><span>20 min · revisa cada 10 s</span></p></div>
+        <p class="cmd">python3 ~/Descargas/pantalla-inteligente.py --instalar<br>python3 ~/.local/bin/pantalla-inteligente.py --probar</p>
+        <a class="download" href="downloads/DC-OS-pantalla-inteligente.zip" download="DC-OS-pantalla-inteligente.zip">Descargar Pantalla Inteligente ↓</a>
+        <div class="hash"><p>ZIP único · 14.084 bytes<br>SHA-256<br><code>1cddd9bfdcfd1be61c22befc5c5ecd5a6df1310f30fd87008735834fc74c8ff6</code></p></div>
       </section>
     </div>
   </main>
