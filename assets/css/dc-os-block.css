@@ -1,4 +1,4 @@
-/* Bloque compacto DC-OS junto a la primera tarjeta, sin alterar las demás. */
+/* Bloque compacto DC-OS. */
 .dc-os-block {
   display: grid;
   grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
@@ -54,6 +54,8 @@
 .dc-os-block-details p { font-size: 11px; margin-top: 8px; }
 .dc-os-block-details code { color: #9fd8ff; font: 10px 'DM Mono', monospace; overflow-wrap: anywhere; }
 .dc-os-block a:focus-visible, .dc-os-block summary:focus-visible { outline: 3px solid #69d8ff; outline-offset: 3px; }
+/* Al fondo de la parrilla, antes de ¿PRÓXIMAMENTE?: ancho completo sin romper las tarjetas. */
+.project-grid > .dc-os-block { grid-column: 1 / -1; margin: 0; }
 @media (max-width: 820px) { .dc-os-block { grid-template-columns: 1fr; } }
 @media (max-width: 560px) {
   .dc-os-block-copy { padding: 17px 16px 19px; }
