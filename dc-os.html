@@ -36,34 +36,24 @@
     .item { padding: 19px; border: 1px solid var(--line); border-radius: 12px; background: #07111b; }
     .item strong { display: block; color: #eaf7ff; font-size: 13px; margin-bottom: 7px; }
     .item p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
-    .package { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 15px 30px; padding: 20px 0 32px; border-top: 3px solid #0874c9; }
-    .package-copy { max-width: 70ch; }
-    .package h2 { margin: 0 0 8px; font-size: 18px; color: #6fc3ff; }
-    .package p { margin: 0; color: #aebed0; font-size: 12px; line-height: 1.7; }
-    .package code { color: #8fd9ff; overflow-wrap: anywhere; font-size: 10px; }
-    .package .tag { display: inline-block; margin: 0 0 10px; padding: 3px 9px; border: 1px solid #0874c9; border-radius: 999px; color: #8fd9ff; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-    .hash { max-width: 42ch; }
-    .instaladores { padding: 24px 0 34px; border-top: 3px solid #00b8c4; }
-    .instaladores h2 { margin: 0 0 8px; font-size: 22px; color: #4fe0e8; }
-    .instaladores p { margin: 0; max-width: 72ch; color: #aebed0; font-size: 12px; line-height: 1.7; }
-    .instaladores .tag { display: inline-block; margin: 0 0 10px; padding: 3px 9px; border: 1px solid #00b8c4; border-radius: 999px; color: #4fe0e8; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-    .cmd { margin: 15px 0 0; padding: 13px 15px; border: 1px solid #0b3a40; border-left: 4px solid #00b8c4; border-radius: 10px; background: #041014; color: #7fe8f0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
-    .instaladores .download { margin-top: 18px; }
-    .instaladores .hash { margin-top: 12px; }
-    .instaladores .hash p { font-size: 11px; }
-    .instaladores code { overflow-wrap: anywhere; }
-    .chromeboot { padding: 24px 0 34px; border-top: 3px solid #3d5bff; }
-    .chromeboot h2 { margin: 0 0 8px; font-size: 22px; color: #8fa6ff; }
-    .chromeboot p { margin: 0; max-width: 72ch; color: #aebed0; font-size: 12px; line-height: 1.7; }
-    .chromeboot .tag { display: inline-block; margin: 0 0 10px; padding: 3px 9px; border: 1px solid #3d5bff; border-radius: 999px; color: #8fa6ff; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-    .chromeboot .cmd { border-color: #1b2660; border-left-color: #3d5bff; background: #05081a; color: #aebeff; }
-    .chromeboot .download { margin-top: 18px; background: #2438c9; border-color: #5b74ff; box-shadow: 0 8px 32px #2438c940; }
-    .chromeboot .download:hover { background: #2f47e0; }
-    .chromeboot .hash { margin-top: 12px; }
-    .chromeboot .hash p { font-size: 11px; }
-    .chromeboot code { overflow-wrap: anywhere; }
-    .chromeboot .cmd-label { margin: 15px 0 0; color: #8fa6ff; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-    .chromeboot .cmd-quick { margin-top: 7px; padding: 15px; border: 1px solid #3d5bff; border-left: 5px solid #8fa6ff; border-radius: 10px; background: #0a1030; color: #dbe4ff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+    .bloques { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 6px 0 36px; align-items: stretch; }
+    .bloque { display: flex; flex-direction: column; min-width: 0; height: 100%; padding: 16px; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 14px; background: var(--fondob); }
+    .bloque .tag { align-self: flex-start; margin: 0 0 10px; padding: 3px 9px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent-claro); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .bloque h2 { margin: 0 0 8px; font-size: 19px; line-height: 1.25; color: var(--accent-claro); }
+    .bloque p { margin: 0; color: #d7e2ee; font-size: 12px; line-height: 1.65; }
+    .bloque figure { margin: 14px 0 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #000; }
+    .bloque figure img { display: block; width: 100%; height: 170px; object-fit: cover; }
+    .bloque .cmd { margin: 13px 0 0; padding: 11px 12px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 9px; background: #0009; color: var(--accent-claro); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; line-height: 1.6; overflow-wrap: anywhere; }
+    .bloque .cmd-label { margin: 13px 0 0; color: var(--accent-claro); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .bloque .cmd-quick { margin-top: 7px; padding: 12px; border: 1px solid var(--accent); border-left: 5px solid var(--accent-claro); border-radius: 9px; background: #000b; color: #fff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+    .bloque .download { width: 100%; margin-top: 15px; background: var(--accent); border-color: var(--accent-claro); color: #fff; box-shadow: 0 8px 28px #0006; }
+    .bloque .download:hover { background: var(--accent-claro); color: #06121f; }
+    .bloque .hash { margin-top: auto; padding-top: 12px; }
+    .bloque .hash p { color: #b9c9d8; font-size: 10.5px; line-height: 1.6; }
+    .bloque code { color: var(--accent-claro); overflow-wrap: anywhere; font-size: 9.5px; }
+    .b-verde { --accent: #159947; --accent-claro: #5ee08a; --fondob: #04150a; }
+    .b-naranja { --accent: #e06a00; --accent-claro: #ffb35c; --fondob: #180b00; }
+    .b-azul { --accent: #1668d8; --accent-claro: #7ab8ff; --fondob: #020d1c; }
     footer { border-top: 1px solid #132433; padding: 20px 0 28px; color: #71869a; font-size: 11px; }
     @media (max-width: 760px) {
       .wrap { width: min(100% - 32px, 570px); }
@@ -79,9 +69,8 @@
       .download { width: 100%; margin-top: 20px; }
       .strip { grid-template-columns: 1fr; gap: 9px; padding-bottom: 25px; }
       .item { padding: 15px; }
-      .package { padding-bottom: 26px; }
-      .instaladores { padding-bottom: 28px; }
-      .chromeboot { padding-bottom: 28px; }
+      .bloques { grid-template-columns: 1fr; gap: 12px; padding-bottom: 28px; }
+      .bloque figure img { height: 190px; }
     }
   </style>
 </head>
@@ -106,33 +95,37 @@
       <article class="item"><strong>Terminal más sencilla</strong><p>Una terminal personalizada, pensada para facilitar su uso.</p></article>
       <article class="item"><strong>Compatibilidad y seguridad</strong><p>Base Debian y aplicaciones de Windows según las herramientas y la aplicación; seguridad estable y moderna.</p></article>
     </section>
-    <section class="package" aria-labelledby="paquete">
-      <div class="package-copy">
+    <div class="bloques">
+      <section class="bloque b-verde" aria-labelledby="paquete">
         <p class="tag">1 · Personalizador Gazelle</p>
         <h2 id="paquete">Todo en un solo archivo</h2>
-        <p>Incluye el personalizador real del instalador Gazelle de MX Linux 23 y 25, la guía, los comandos y la suma del personalizador. El personalizador cambia la apariencia: <strong>no es una ISO ni el sistema operativo completo</strong>.</p>
-      </div>
-      <div class="hash"><p>ZIP · 538.693 bytes<br>SHA-256<br><code>2649175577987638a0692bfb15559a07e0b312ae005ac7b3253c04ec67025a42</code></p></div>
-    </section>
-    <section class="instaladores" aria-labelledby="instaladores">
-      <p class="tag">2 · Calamares</p>
-      <h2 id="instaladores">Instaladores para DC-OS</h2>
-      <p>Instalador Calamares 3.3.14 con la identidad azul de DC-OS, en <strong>una sola descarga</strong> con el instalador, el script de aplicación y la guía. Probado en un rootfs simulado; pendiente la prueba en la ISO real y en una VM, en BIOS y UEFI. <strong>No es la ISO completa.</strong></p>
-      <p class="cmd">sudo bash ~/Descargas/aplicar-dcos-calamares.sh --rootfs /</p>
-      <a class="download" href="downloads/DC-OS-instaladores-calamares.zip" download="DC-OS-instaladores-calamares.zip">Descargar instaladores Calamares ↓</a>
-      <div class="hash"><p>ZIP único · 5.335.821 bytes<br>SHA-256<br><code>c42d9a0e216093e009ae27d1b7c9b8316dd1246afeead4a0a93a6e7b7c035559</code></p></div>
-    </section>
-    <section class="chromeboot" aria-labelledby="chromeboot">
-      <p class="tag">3 · MX Chrome Boot</p>
-      <h2 id="chromeboot">MX Chrome Boot para GRUB</h2>
-      <p>Personaliza la pantalla de bienvenida de GRUB en MX Linux y Debian con un fondo azul cromo, en <strong>una sola descarga</strong> con el instalador y la guía. Un comando; no cambia tus sistemas operativos ni el kernel.</p>
-      <p class="cmd-label">Comando rápido para instalar</p>
-      <p class="cmd-quick">sudo bash ~/Descargas/mx-chrome-boot-installer.sh</p>
-      <p class="cmd">curl -fsSL https://qbboc9ihe6u5rg4sl5gsft0v.macaly.app/install.sh | sudo bash</p>
-      <p class="cmd">sudo mx-chrome-boot restore</p>
-      <a class="download" href="downloads/DC-OS-mx-chrome-boot.zip" download="DC-OS-mx-chrome-boot.zip">Descargar MX Chrome Boot ↓</a>
-      <div class="hash"><p>ZIP único · 4.329.017 bytes<br>SHA-256<br><code>80286770eddd1fe33b56439e58b5500971eb99eae122efa803c1490b41b0ff68</code></p></div>
-    </section>
+        <p>Personaliza el instalador Gazelle de MX Linux 23 y 25: nombre, logo y colores. Incluye la guía, los comandos y la suma. <strong>No es una ISO ni el sistema completo.</strong></p>
+        <figure><img src="dc-os-gazelle-verde.jpg" alt="Imagen verde del arranque entregada para ilustrar el bloque Gazelle" width="1067" height="590" loading="lazy" decoding="async"></figure>
+        <a class="download" href="downloads/DC-OS-paquete-completo.zip" download="DC-OS-paquete-completo.zip">Descargar paquete completo ↓</a>
+        <div class="hash"><p>ZIP único · 538.693 bytes<br>SHA-256<br><code>2649175577987638a0692bfb15559a07e0b312ae005ac7b3253c04ec67025a42</code></p></div>
+      </section>
+      <section class="bloque b-naranja" aria-labelledby="instaladores">
+        <p class="tag">2 · Calamares</p>
+        <h2 id="instaladores">Instaladores para DC-OS</h2>
+        <p>Calamares 3.3.14 con la identidad de DC-OS, en una sola descarga con el instalador, el script y la guía. Probado en rootfs simulado; pendiente ISO real y VM en BIOS y UEFI. <strong>No es la ISO completa.</strong></p>
+        <figure><img src="dc-os-calamares-naranja.jpg" alt="Imagen naranja del instalador entregada para ilustrar el bloque Calamares" width="1026" height="473" loading="lazy" decoding="async"></figure>
+        <p class="cmd">sudo bash ~/Descargas/aplicar-dcos-calamares.sh --rootfs /</p>
+        <a class="download" href="downloads/DC-OS-instaladores-calamares.zip" download="DC-OS-instaladores-calamares.zip">Descargar instaladores Calamares ↓</a>
+        <div class="hash"><p>ZIP único · 5.335.821 bytes<br>SHA-256<br><code>c42d9a0e216093e009ae27d1b7c9b8316dd1246afeead4a0a93a6e7b7c035559</code></p></div>
+      </section>
+      <section class="bloque b-azul" aria-labelledby="chromeboot">
+        <p class="tag">3 · MX Chrome Boot</p>
+        <h2 id="chromeboot">MX Chrome Boot para GRUB</h2>
+        <p>Personaliza la pantalla de bienvenida de GRUB en MX Linux y Debian con un fondo azul cromo. Un comando; no cambia sistemas operativos ni kernel.</p>
+        <figure><img src="dc-os-chromeboot-azul.jpg" alt="Imagen azul de GRUB entregada para ilustrar el bloque MX Chrome Boot" width="1025" height="569" loading="lazy" decoding="async"></figure>
+        <p class="cmd-label">Comando rápido para instalar</p>
+        <p class="cmd-quick">sudo bash ~/Descargas/mx-chrome-boot-installer.sh</p>
+        <p class="cmd">curl -fsSL https://qbboc9ihe6u5rg4sl5gsft0v.macaly.app/install.sh | sudo bash</p>
+        <p class="cmd">sudo mx-chrome-boot restore</p>
+        <a class="download" href="downloads/DC-OS-mx-chrome-boot.zip" download="DC-OS-mx-chrome-boot.zip">Descargar MX Chrome Boot ↓</a>
+        <div class="hash"><p>ZIP único · 4.329.017 bytes<br>SHA-256<br><code>80286770eddd1fe33b56439e58b5500971eb99eae122efa803c1490b41b0ff68</code></p></div>
+      </section>
+    </div>
   </main>
   <footer><div class="wrap">DC-OS · DC Laboratory</div></footer>
 </body>
