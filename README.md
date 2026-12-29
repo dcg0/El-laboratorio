@@ -38,3 +38,4 @@ Información y contacto
 EL LABORATORIO DC · Una división de DC Laboratory.
 
 Hecho en México.
+> **Nota:** el `.gitignore` de este repositorio sigue el estándar universal de DC-LAB, adaptado a este proyecto conservando sus reglas específicas.
