@@ -88,6 +88,9 @@
     .copy-btn:hover{filter:brightness(1.08)}
     .copy-btn.copied{background:linear-gradient(135deg,#2e9e63,#1f7a4c)}
     .install-note{margin-top:14px;font-size:13.5px;color:var(--muted2);line-height:1.6}
+    .install-alt{margin-top:22px;padding-top:20px;border-top:1px solid var(--line-soft)}
+    .install-alt h3{margin:0 0 8px;font-size:16.5px}
+    .cmd-alt code{white-space:normal;word-break:break-all;line-height:1.55}
     /* states */
     .states{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
     .state-card{background:var(--panel2);border:1px solid var(--line-soft);border-radius:18px;overflow:hidden}
@@ -214,6 +217,15 @@
           <button type="button" class="copy-btn" data-copy-target="cmd-instalar">Copiar</button>
         </div>
         <p class="install-note">Crea el comando <strong>lucy-ai</strong>, el acceso en el menú y el inicio automático. Pregunta antes de tocar el apagado de pantalla. Si tu carpeta se llama <em>Downloads</em>, cambia esa parte de la ruta en el comando.</p>
+        <div class="install-alt">
+          <h3>Si el comando anterior no funcionó</h3>
+          <p style="margin-bottom:14px">Prueba este otro: descomprime el ZIP directamente en Descargas y ejecuta el instalador en el mismo paso. Es el mismo protector de pantalla, LUCY AI 2.0.</p>
+          <div class="cmdrow">
+            <div class="cmd cmd-alt"><span class="folder">Descargas / Downloads</span><code id="cmd-instalar-alt">unzip -o ~/Descargas/LUCY-AI-2.0.zip -d ~/Descargas/ &amp;&amp; python3 ~/Descargas/LUCY-AI-2.0/lucy-ai.py --instalar</code></div>
+            <button type="button" class="copy-btn" data-copy-target="cmd-instalar-alt">Copiar</button>
+          </div>
+          <p class="install-note">Si tu carpeta se llama <em>Downloads</em>, cambia <strong>Descargas</strong> por <strong>Downloads</strong> en todas las rutas. La opción <strong>-o</strong> sobrescribe los archivos existentes al descomprimir.</p>
+        </div>
         <div class="actions" style="margin-top:18px">
           <a class="button button-primary" href="assets/pantalla-lucy/LUCY-AI-2.0.zip" download>↓ Descargar ZIP</a>
         </div>
