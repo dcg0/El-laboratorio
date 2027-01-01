@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="Instaladores DC-OS: cinco instaladores en una sola descarga cada uno — personalizador Gazelle, Calamares 3.3.14, MX Chrome Boot para GRUB, DC-OS Kit y Pantalla Inteligente — con guía y comandos.">
+  <meta name="description" content="Instaladores DC-OS: siete instaladores en una sola descarga cada uno — personalizador Gazelle, Calamares 3.3.14, MX Chrome Boot para GRUB, DC-OS Kit, Pantalla Inteligente, DC-OS Kit 1.1 y DC-OS 1.0 Integración — con guía y comandos.">
   <link rel="canonical" href="https://dcg0.github.io/El-laboratorio/dc-os.html">
   <title>Instaladores DC-OS | DC Laboratory</title>
   <style>
@@ -59,6 +59,8 @@
     .b-azul { --accent: #1668d8; --accent-claro: #7ab8ff; --fondob: #020d1c; }
     .b-amarillo { --accent: #d9a400; --accent-claro: #ffd75e; --fondob: #171100; }
     .b-verde-claro { --accent: #1faa59; --accent-claro: #7dffb0; --fondob: #0a2e16; }
+    .b-morado { --accent: #9333d6; --accent-claro: #d9a8ff; --fondob: #1e0a38; }
+    .b-rosa { --accent: #db2777; --accent-claro: #f9a8d4; --fondob: #2e0a1a; }
     footer { border-top: 1px solid #132433; padding: 20px 0 28px; color: #71869a; font-size: 11px; }
     @media (max-width: 760px) {
       .wrap { width: min(100% - 32px, 570px); }
@@ -150,6 +152,31 @@
         <p class="cmd">python3 ~/Descargas/pantalla-inteligente.py --instalar<br>python3 ~/.local/bin/pantalla-inteligente.py --probar</p>
         <a class="download" href="downloads/DC-OS-pantalla-inteligente.zip" download="DC-OS-pantalla-inteligente.zip">Descargar Pantalla Inteligente ↓</a>
         <div class="hash"><p>ZIP único · 14.084 bytes<br>SHA-256<br><code>1cddd9bfdcfd1be61c22befc5c5ecd5a6df1310f30fd87008735834fc74c8ff6</code></p></div>
+      </section>
+      <section class="bloque b-morado" aria-labelledby="kit11">
+        <p class="tag">6 · DC-OS Kit 1.1</p>
+        <h2 id="kit11">DC-OS Kit 1.1</h2>
+        <p>Convierte tu ISO de MX Linux en DC-OS 1.1 con un solo comando: fondo de arranque, «Bienvenido a DC-OS» y el nombre del sistema actualizado, con salida DC-OS-1.1.iso. El fondo viaja dentro del script. <strong>Probado y funcionando al 100%, listo para instalar.</strong></p>
+        <div class="cabecera" role="img" aria-label="Vista previa del kit 1.1: fondo morado con el emblema DC-OS y el texto Bienvenido a DC-OS"><p><strong>DC-OS Kit 1.1</strong><span>Bienvenido a DC-OS · DC-OS-1.1.iso</span></p></div>
+        <p class="cmd-label">Teniendo en descargas el kit puedes instalarlos con</p>
+        <p class="cmd-quick">cd ~/Descargas &amp;&amp; bash dc-os-kit.sh<br>cd ~/Descargas &amp;&amp; bash dc-os-kit.sh MX-25.3_x64.iso</p>
+        <p class="cmd">sudo apt install xorriso squashfs-tools python3<br>./dc-os-kit.sh MX-25.x_x64.iso -o DC-OS-1.1.iso<br>./dc-os-kit.sh MX-25.x_x64.iso --splash mi-fondo.jpg<br>./dc-os-kit.sh MX-25.x_x64.iso --no-squash --keep</p>
+        <a class="download" href="downloads/kit-1.1/dc-os-kit.sh" download="dc-os-kit.sh">Descargar dc-os-kit.sh (1.1) ↓</a>
+        <div class="hash"><p>Script único · 152.878 bytes<br>SHA-256<br><code>15b156be721cab4ae2490a22935f5c0d5e32a99de94d91630a555d47914d2c4f</code></p></div>
+      </section>
+      <section class="bloque b-rosa" aria-labelledby="integracion10">
+        <p class="tag">7 · DC-OS 1.0 Integración</p>
+        <h2 id="integracion10">DC-OS 1.0 · Integración Calamares</h2>
+        <p>Kit de integración sobre base Debian 13: Calamares 3.3.14 con branding azul DC-OS, identidad del sistema, repositorio APT y documentación. Validación 41/41 · 0 fallos, con MX Snapshot 26.12.1 intacto. <strong>Probado y funcionando al 100%, listo para instalar.</strong></p>
+        <div class="cabecera" role="img" aria-label="Encabezado rosa de DC-OS 1.0 Integración Calamares"><p><strong>DC-OS 1.0 Integración</strong><span>Calamares 3.3.14 · Debian 13</span></p></div>
+        <p class="cmd-label">03 · Verifica la identidad</p>
+        <p>Ejecuta la verificación incluida y confirma que no hay archivos de identidad de MX Linux ni Debian visibles en el sistema instalado.</p>
+        <p class="cmd-quick">sudo /usr/lib/dc-os/verify-identity.sh --deb ./paquetes/dc-os-calamares_1.0.0_amd64.deb</p>
+        <p class="cmd-label">04 · Genera la ISO con MX Snapshot</p>
+        <p>Conserva MX Snapshot 26.12.1 sin cambios. Ábrelo solo después de completar la instalación real, las pruebas de arranque y la verificación de identidad.</p>
+        <p class="cmd"># Abrir MX Snapshot 26.12.1 y generar la ISO<br>mx-snapshot</p>
+        <a class="download" href="downloads/DC-OS-1.0-MACALY-INTEGRATION.zip" download="DC-OS-1.0-MACALY-INTEGRATION.zip">Descargar DC-OS 1.0 ↓</a>
+        <div class="hash"><p>ZIP único · 25,8 MB<br>SHA-256<br><code>440d2faf5cb41e5657b7e08e32500852813c0aa0fe6fae0e0e3330d125fe1172</code><br>Paquete Calamares · 4,6 MB<br>SHA-256<br><code>76978333d93149b1badc611724f7b5e0dec4df52e9abefa3b33a982869e5d829</code></p></div>
       </section>
     </div>
   </main>
