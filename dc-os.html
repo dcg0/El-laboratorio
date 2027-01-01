@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="Instaladores DC-OS: cuatro instaladores en una sola descarga cada uno — personalizador Gazelle, Calamares 3.3.14, MX Chrome Boot para GRUB y Pantalla Inteligente — con guía y comandos.">
+  <meta name="description" content="Instaladores DC-OS: cinco instaladores en una sola descarga cada uno — personalizador Gazelle, Calamares 3.3.14, MX Chrome Boot para GRUB, DC-OS Kit y Pantalla Inteligente — con guía y comandos.">
   <link rel="canonical" href="https://dcg0.github.io/El-laboratorio/dc-os.html">
   <title>Instaladores DC-OS | DC Laboratory</title>
   <style>
@@ -58,6 +58,7 @@
     .b-naranja { --accent: #e06a00; --accent-claro: #ffb35c; --fondob: #180b00; }
     .b-azul { --accent: #1668d8; --accent-claro: #7ab8ff; --fondob: #020d1c; }
     .b-amarillo { --accent: #d9a400; --accent-claro: #ffd75e; --fondob: #171100; }
+    .b-verde-claro { --accent: #1faa59; --accent-claro: #7dffb0; --fondob: #0a2e16; }
     footer { border-top: 1px solid #132433; padding: 20px 0 28px; color: #71869a; font-size: 11px; }
     @media (max-width: 760px) {
       .wrap { width: min(100% - 32px, 570px); }
@@ -130,8 +131,19 @@
         <a class="download" href="downloads/DC-OS-mx-chrome-boot.zip" download="DC-OS-mx-chrome-boot.zip">Descargar MX Chrome Boot ↓</a>
         <div class="hash"><p>ZIP único · 4.329.017 bytes<br>SHA-256<br><code>80286770eddd1fe33b56439e58b5500971eb99eae122efa803c1490b41b0ff68</code></p></div>
       </section>
+      <section class="bloque b-verde-claro" aria-labelledby="kit">
+        <p class="tag">4 · DC-OS Kit</p>
+        <h2 id="kit">DC-OS Kit</h2>
+        <p>Convierte tu ISO de MX Linux en DC-OS con un solo comando: fondo de arranque azul con el emblema DC-OS, «Bienvenido a DC-OS» en el menú y el nombre del sistema actualizado. El fondo viaja dentro del script. <strong>Probado y funcionando al 100%, listo para instalar.</strong></p>
+        <div class="cabecera" role="img" aria-label="Vista previa del menú de arranque DC-OS: fondo azul con ondas de luz, emblema circular DC-OS a la izquierda y menú de arranque a la derecha"><p><strong>Bienvenido a DC-OS</strong><span>DC-OS · arranque UEFI y BIOS</span></p></div>
+        <p class="cmd-label">Comando rápido</p>
+        <p class="cmd-quick">$ chmod +x dc-os-kit.sh &amp;&amp; ./dc-os-kit.sh MX-25.3_x64.iso</p>
+        <p class="cmd">$ sudo apt install xorriso squashfs-tools cpio<br>./dc-os-kit.sh MX.iso --splash mi-fondo.jpg<br>./dc-os-kit.sh MX.iso --no-squash</p>
+        <a class="download" href="dc-os-kit.sh" download="dc-os-kit.sh">Descargar dc-os-kit.sh ↓</a>
+        <div class="hash"><p>Script único · 123.316 bytes<br>SHA-256<br><code>d4848e406d092bdbd081d22426a166fe77693863c90459d3aa6464c151fa0606</code></p></div>
+      </section>
       <section class="bloque b-amarillo" aria-labelledby="pantalla">
-        <p class="tag">4 · Pantalla Inteligente</p>
+        <p class="tag">5 · Pantalla Inteligente</p>
         <h2 id="pantalla">Pantalla Inteligente</h2>
         <p>Nunca más una pantalla negra: un rostro amable te muestra batería, temperatura, red, correo, mensajes y avisos de un vistazo. Ligero, un solo archivo Python 3. <strong>Probado y funcionando al 100%, listo para instalar.</strong></p>
         <div class="cabecera" role="img" aria-label="Encabezado amarillo de Pantalla Inteligente"><p><strong>Pantalla Inteligente</strong><span>20 min · revisa cada 10 s</span></p></div>
