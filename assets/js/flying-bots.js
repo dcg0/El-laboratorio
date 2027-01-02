@@ -752,15 +752,10 @@
       layer = document.createElement('div');
       layer.className = 'dc-flying-bots-layer';
       layer.setAttribute('aria-hidden', 'true');
-      let sources = [];
-      if (visibleCards) {
-        if (isDesktop()) {
-          desktopCardCycle += 1;
-          sources = desktopCardCycle % 2 ? botSources.slice(0, 1) : [];
-        } else {
-          sources = botSources.slice(0, 2);
-        }
-      }
+      // Robots voladores mini rápidos retirados: robot-1.png y robot-2.png
+      // eran los dos únicos modelos activos en esta capa. Quedan intactos el
+      // soldador de tarjetas, el ayudante del pie, el escáner y el resto.
+      const sources = [];
       const bots = sources.map((source, index) => createBot(layer, source, 'dc-flying-bot', index));
       document.body.appendChild(layer);
       stopQrGuards.push(...bots.map(keepQrCodesClear));
