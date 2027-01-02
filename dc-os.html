@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="Instaladores DC-OS: siete instaladores en una sola descarga cada uno — personalizador Gazelle, Calamares 3.3.14, MX Chrome Boot para GRUB, DC-OS Kit, Pantalla Inteligente, DC-OS Kit 1.1 y DC-OS 1.0 Integración — con guía y comandos.">
+  <meta name="description" content="Instaladores DC-OS: ocho instaladores en una sola descarga cada uno — personalizador Gazelle, Calamares 3.3.14, MX Chrome Boot para GRUB, DC-OS Kit, Pantalla Inteligente, DC-OS Kit 1.1, DC-OS 1.0 Integración y DC-OS Snapshot — con guía y comandos.">
   <link rel="canonical" href="https://dcg0.github.io/El-laboratorio/dc-os.html">
   <title>Instaladores DC-OS | DC Laboratory</title>
   <style>
@@ -61,6 +61,19 @@
     .b-verde-claro { --accent: #1faa59; --accent-claro: #7dffb0; --fondob: #0a2e16; }
     .b-morado { --accent: #9333d6; --accent-claro: #d9a8ff; --fondob: #1e0a38; }
     .b-rosa { --accent: #db2777; --accent-claro: #f9a8d4; --fondob: #2e0a1a; }
+    .b-blanco { --accent: #e8edf2; --accent-claro: #ffffff; --fondob: #f4f6f8; }
+    .b-blanco p, .b-blanco .hash p { color: #334155; }
+    .b-blanco h2 { color: #0f172a; }
+    .b-blanco .tag { color: #334155; }
+    .b-blanco .cmd-label { color: #334155; }
+    .b-blanco .cmd-quick { background: #0f172a; color: #fff; border-color: #0f172a; border-left-color: #64748b; }
+    .b-blanco .cmd { background: #e2e8f0; color: #0f172a; border-color: #cbd5e1; border-left-color: #94a3b8; }
+    .b-blanco .download { background: #ffffff; border-color: #94a3b8; color: #0f172a; }
+    .b-blanco .download:hover { background: #0f172a; color: #fff; }
+    .b-blanco .cabecera { background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 78%); }
+    .b-blanco .cabecera strong { color: #0f172a; }
+    .b-blanco .cabecera span { color: #475569; }
+    .b-blanco code { color: #334155; }
     footer { border-top: 1px solid #132433; padding: 20px 0 28px; color: #71869a; font-size: 11px; }
     @media (max-width: 760px) {
       .wrap { width: min(100% - 32px, 570px); }
@@ -177,6 +190,18 @@
         <p class="cmd"># Abrir MX Snapshot 26.12.1 y generar la ISO<br>mx-snapshot</p>
         <a class="download" href="downloads/DC-OS-1.0-MACALY-INTEGRATION.zip" download="DC-OS-1.0-MACALY-INTEGRATION.zip">Descargar DC-OS 1.0 ↓</a>
         <div class="hash"><p>ZIP único · 25,8 MB<br>SHA-256<br><code>440d2faf5cb41e5657b7e08e32500852813c0aa0fe6fae0e0e3330d125fe1172</code><br>Paquete Calamares · 4,6 MB<br>SHA-256<br><code>76978333d93149b1badc611724f7b5e0dec4df52e9abefa3b33a982869e5d829</code></p></div>
+      </section>
+      <section class="bloque b-blanco" aria-labelledby="snapshot">
+        <p class="tag">8 · DC-OS Snapshot</p>
+        <h2 id="snapshot">DC-OS Snapshot</h2>
+        <p>Tu sistema, en una ISO arrancable: personaliza MX Snapshot con el nombre y el icono de DC-OS, usando el mismo motor en <code>/usr/bin/mx-snapshot</code>. Sin sudo y sin tocar archivos del sistema: se instala solo para tu usuario. <strong>Probado y funcionando al 100%, listo para instalar.</strong></p>
+        <div class="cabecera" role="img" aria-label="Encabezado blanco de DC-OS Snapshot: crea la imagen ISO arrancable de tu sistema instalado"><p><strong>DC-OS Snapshot</strong><span>Crea tu ISO arrancable · MX Snapshot</span></p></div>
+        <p class="cmd-label">Comando rápido para instalar</p>
+        <p class="cmd-quick">unzip DC-OS-Snapshot-instalador.zip<br>cd DC-OS-Snapshot<br>chmod +x instalar.sh<br>./instalar.sh</p>
+        <p class="cmd">cd DC-OS-Snapshot &amp;&amp; ./desinstalar.sh<br>sha256sum -c SHA256SUMS.txt</p>
+        <p>Descomprime el ZIP y ejecuta el instalador en tu equipo DC-OS. Después abre «DC-OS Snapshot» desde el menú de aplicaciones. Necesitas MX Snapshot instalado; funciona sin internet una vez instalado.</p>
+        <a class="download" href="downloads/DC-OS-Snapshot-instalador.zip" download="DC-OS-Snapshot-instalador.zip">Descargar DC-OS Snapshot (.zip) ↓</a>
+        <div class="hash"><p>ZIP único · 404.056 bytes<br>SHA-256<br><code>53bdc4afddedda8201af055d644608b3db2dd8248c0350fd25118ee7c4c45dfb</code></p></div>
       </section>
     </div>
   </main>
